@@ -5,7 +5,181 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tres Viae — 行動互動預覽（繪圖與成交量工具版）</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232962FF'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='white'%3ETV%3C/text%3E%3C/svg%3E" />
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="tw-inline">
+*, ::before, ::after { box-sizing: border-box; border: 0 solid #2A2E39; }
+html, body { margin: 0; padding: 0; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; line-height: inherit; color: inherit; background-color: transparent; padding: 0; margin: 0; }
+button { cursor: pointer; -webkit-appearance: button; background-image: none; }
+svg, canvas { display: block; vertical-align: middle; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.absolute { position: absolute; }
+.bg-\[\#0B0E14\] { background-color: #0B0E14; }
+.bg-\[\#0B0E14\]\/95 { background-color: rgba(11, 14, 20, 0.95); }
+.bg-\[\#0F131D\] { background-color: #0F131D; }
+.bg-\[\#10B981\] { background-color: #10B981; }
+.bg-\[\#10B981\]\/20 { background-color: rgba(16, 185, 129, 0.20); }
+.bg-\[\#10B981\]\/25 { background-color: rgba(16, 185, 129, 0.25); }
+.bg-\[\#131722\] { background-color: #131722; }
+.bg-\[\#131722\]\/90 { background-color: rgba(19, 23, 34, 0.90); }
+.bg-\[\#181C27\] { background-color: #181C27; }
+.bg-\[\#1E222D\] { background-color: #1E222D; }
+.bg-\[\#2962FF\] { background-color: #2962FF; }
+.bg-\[\#EF4444\] { background-color: #EF4444; }
+.bg-\[\#EF4444\]\/20 { background-color: rgba(239, 68, 68, 0.20); }
+.bg-\[\#EF4444\]\/25 { background-color: rgba(239, 68, 68, 0.25); }
+.bg-transparent { background-color: transparent; }
+.block { display: block; }
+.border { border-width: 1px; }
+.border-\[\#10B981\]\/50 { border-color: rgba(16, 185, 129, 0.50); }
+.border-\[\#2962FF\] { border-color: #2962FF; }
+.border-\[\#2962FF\]\/50 { border-color: rgba(41, 98, 255, 0.50); }
+.border-\[\#2A2E39\] { border-color: #2A2E39; }
+.border-\[\#2A2E39\]\/70 { border-color: rgba(42, 46, 57, 0.70); }
+.border-\[\#2A2E39\]\/80 { border-color: rgba(42, 46, 57, 0.80); }
+.border-\[\#38BDF8\]\/50 { border-color: rgba(56, 189, 248, 0.50); }
+.border-\[\#A78BFA\]\/50 { border-color: rgba(167, 139, 250, 0.50); }
+.border-\[\#EF4444\]\/50 { border-color: rgba(239, 68, 68, 0.50); }
+.border-\[\#F59E0B\]\/50 { border-color: rgba(245, 158, 11, 0.50); }
+.border-b { border-bottom-width: 1px; }
+.border-r { border-right-width: 1px; }
+.border-t { border-top-width: 1px; }
+.border-transparent { border-color: transparent; }
+.bottom-0 { bottom: 0px; }
+.cursor-crosshair { cursor: crosshair; }
+.cursor-pointer { cursor: pointer; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.focus\:border-\[\#2962FF\]:focus { border-color: #2962FF; }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.font-bold { font-weight: 700; }
+.font-medium { font-weight: 500; }
+.font-normal { font-weight: 400; }
+.font-semibold { font-weight: 600; }
+.gap-0\.5 { gap: 0.125rem; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-\[1px\] { gap: 1px; }
+.gap-\[2px\] { gap: 2px; }
+.grid { display: grid; }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.h-1\.5 { height: 0.375rem; }
+.h-11 { height: 2.75rem; }
+.h-3\.5 { height: 0.875rem; }
+.h-4 { height: 1rem; }
+.h-\[1\.5px\] { height: 1.5px; }
+.h-full { height: 100%; }
+.hover\:bg-\[\#181C27\]:hover { background-color: #181C27; }
+.hover\:border-\[\#10B981\]:hover { border-color: #10B981; }
+.hover\:text-\[\#D1D4DC\]:hover { color: #D1D4DC; }
+.hover\:text-white:hover { color: #ffffff; }
+.inline-flex { display: inline-flex; }
+.inset-0 { inset: 0px; }
+.inset-y-0 { top: 0px; bottom: 0px; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.leading-none { line-height: 1; }
+.leading-tight { line-height: 1.25; }
+.left-0 { left: 0px; }
+.m-0 { margin: 0px; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.min-w-0 { min-width: 0px; }
+.ml-auto { margin-left: auto; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-\[1px\] { margin-top: 1px; }
+.mt-auto { margin-top: auto; }
+.opacity-40 { opacity: 0.40; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.p-0 { padding: 0px; }
+.p-0\.5 { padding: 0.125rem; }
+.p-1 { padding: 0.25rem; }
+.p-1\.5 { padding: 0.375rem; }
+.p-2 { padding: 0.5rem; }
+.p-\[1px\] { padding: 1px; }
+.p-\[2px\] { padding: 2px; }
+.placeholder-\[\#6A6E7A\]::placeholder { color: #6A6E7A; }
+.pointer-events-none { pointer-events: none; }
+.px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.py-\[0\.5px\] { padding-top: 0.5px; padding-bottom: 0.5px; }
+.py-\[1\.5px\] { padding-top: 1.5px; padding-bottom: 1.5px; }
+.py-\[1px\] { padding-top: 1px; padding-bottom: 1px; }
+.py-\[2px\] { padding-top: 2px; padding-bottom: 2px; }
+.py-\[3px\] { padding-top: 3px; padding-bottom: 3px; }
+.relative { position: relative; }
+.right-0 { right: 0px; }
+.rounded { border-radius: 0.25rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-sm { border-radius: 0.125rem; }
+.rounded-t { border-top-left-radius: 0.25rem; border-top-right-radius: 0.25rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.select-none { user-select: none; }
+.shrink-0 { flex-shrink: 0; }
+.space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-\[2px\] > :not([hidden]) ~ :not([hidden]) { margin-top: 2px; }
+.space-y-\[3px\] > :not([hidden]) ~ :not([hidden]) { margin-top: 3px; }
+.text-\[\#0B0E14\] { color: #0B0E14; }
+.text-\[\#10B981\] { color: #10B981; }
+.text-\[\#38BDF8\] { color: #38BDF8; }
+.text-\[\#6A6E7A\] { color: #6A6E7A; }
+.text-\[\#868993\] { color: #868993; }
+.text-\[\#94A3B8\] { color: #94A3B8; }
+.text-\[\#A78BFA\] { color: #A78BFA; }
+.text-\[\#D1D4DC\] { color: #D1D4DC; }
+.text-\[\#EF4444\] { color: #EF4444; }
+.text-\[\#F59E0B\] { color: #F59E0B; }
+.text-\[10\.5px\] { font-size: 10.5px; }
+.text-\[10px\] { font-size: 10px; }
+.text-\[11\.5px\] { font-size: 11.5px; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[8\.5px\] { font-size: 8.5px; }
+.text-\[8px\] { font-size: 8px; }
+.text-\[9\.5px\] { font-size: 9.5px; }
+.text-\[9px\] { font-size: 9px; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-white { color: #ffffff; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.touch-none { touch-action: none; }
+.transition-colors { transition-property: color, background-color, border-color; transition-duration: 150ms; }
+.transition-opacity { transition-property: opacity; transition-duration: 150ms; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-10 { width: 2.5rem; }
+.w-3\.5 { width: 0.875rem; }
+.w-4 { width: 1rem; }
+.w-5 { width: 1.25rem; }
+.w-\[30px\] { width: 30px; }
+.w-\[34px\] { width: 34px; }
+.w-full { width: 100%; }
+.whitespace-nowrap { white-space: nowrap; }
+.z-30 { z-index: 30; }
+  </style>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -513,20 +687,13 @@
       const hud = document.getElementById('m-candle-hud');
       if (!hud) return;
       const s = STOCKS[state.symbol];
-      const ind = INDICATORS[state.symbol];
-      const subBadge = state.subPane === 'rsi'
-        ? `<span class="font-num text-[#A78BFA] ml-auto">RSI ${ind.lastRsi.toFixed(1)}</span>`
-        : state.subPane === 'kd'
-        ? `<span class="font-num text-[#38BDF8] ml-auto">K${ind.lastK.toFixed(0)}/D${ind.lastD.toFixed(0)}</span>`
-        : `<span class="font-num ml-auto ${ind.lastOsc >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'}">OSC ${ind.lastOsc >= 0 ? '+' : ''}${ind.lastOsc.toFixed(1)}</span>`;
-
       if (!info) {
         const last = s.bars[s.bars.length - 1];
         hud.innerHTML = `
           <span class="text-[#868993] font-num">${last.date.slice(5)}</span>
           <span class="font-num"><span class="text-[#6A6E7A]">高</span> <span class="text-[#10B981]">${fmtS(last.h, s.currency)}</span></span>
           <span class="font-num"><span class="text-[#6A6E7A]">低</span> <span class="text-[#EF4444]">${fmtS(last.l, s.currency)}</span></span>
-          ${subBadge}
+          <span class="text-[9.5px] text-[#6A6E7A] ml-auto">滑動雙圖連動</span>
         `;
       } else if (info.isFuture) {
         hud.innerHTML = `
@@ -543,6 +710,27 @@
           <span class="font-num"><span class="text-[#6A6E7A]">最低</span> <span class="text-[#EF4444] font-semibold">${fmtS(info.l, s.currency)}</span></span>
           <span class="font-num ml-auto ${up ? 'text-[#10B981]' : 'text-[#EF4444]'}">收 ${fmtS(info.c, s.currency)}</span>
         `;
+      }
+      updateIndicatorReadout(info);
+    }
+
+    function updateIndicatorReadout(info) {
+      const el = document.getElementById('m-indicator-readout');
+      if (!el) return;
+      const s = STOCKS[state.symbol];
+      const ind = INDICATORS[state.symbol];
+      const toneColor = (t) => t === 'bull' ? '#10B981' : t === 'bear' ? '#EF4444' : t === 'amber' ? '#F59E0B' : '#94A3B8';
+      const idx = (info && !info.isFuture && state.hoverSlot != null && state.hoverSlot < s.bars.length)
+        ? state.hoverSlot
+        : s.bars.length - 1;
+      if (state.subPane === 'rsi') {
+        const v = ind.rsi[idx];
+        el.innerHTML = `<span class="font-num text-[#A78BFA]">RSI(14) ${v.toFixed(1)}</span><span class="px-1 rounded bg-[#181C27] font-semibold" style="color:${toneColor(ind.rsiSignal.tone)}">${ind.rsiSignal.text}</span>`;
+      } else if (state.subPane === 'kd') {
+        el.innerHTML = `<span class="font-num text-[#38BDF8]">K ${ind.k[idx].toFixed(1)} <span class="text-[#F59E0B]">D ${ind.d[idx].toFixed(1)}</span></span><span class="px-1 rounded bg-[#181C27] font-semibold" style="color:${toneColor(ind.kdSignal.tone)}">${ind.kdSignal.text}</span>`;
+      } else {
+        const osc = ind.osc[idx], dif = ind.dif[idx];
+        el.innerHTML = `<span class="font-num text-[#38BDF8]">DIF ${dif.toFixed(1)} <span class="${osc >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'}">OSC ${osc >= 0 ? '+' : ''}${osc.toFixed(1)}</span></span><span class="px-1 rounded bg-[#181C27] font-semibold" style="color:${toneColor(ind.macdSignal.tone)}">${ind.macdSignal.text}</span>`;
       }
     }
 
@@ -629,7 +817,7 @@
       const canvas = document.getElementById('m-chart');
       if (!canvas) return;
       const w = canvas.parentElement.clientWidth || 300;
-      const h = 130;
+      const h = 98;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -639,7 +827,6 @@
 
       const s = STOCKS[state.symbol];
       const hz = s.horizons[state.horizon];
-      const ind = INDICATORS[state.symbol];
       const tools = getTools(state.symbol);
       const bars = s.bars;
       const steps = 16;
@@ -655,11 +842,9 @@
         });
       }
 
-      const padL = 6, padR = 52, padT = 4, padB = 12;
-      const subGap = 4, subH = 28;
+      const padL = 6, padR = 52, padT = 5, padB = 5;
       const plotW = w - padL - padR;
-      const plotH = h - padT - padB - subGap - subH;
-      const subTop = padT + plotH + subGap;
+      const plotH = h - padT - padB;
       let minP = Infinity, maxP = -Infinity;
       bars.forEach(b => { minP = Math.min(minP, b.l); maxP = Math.max(maxP, b.h); });
       traj.forEach(p => { minP = Math.min(minP, p.bear); maxP = Math.max(maxP, p.bull); });
@@ -682,18 +867,6 @@
       for (let i = 0; i <= 2; i++) {
         const y = Math.round(padT + (plotH / 2) * i) + 0.5;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
-      }
-
-      // X axis dates
-      const stepX = Math.max(10, Math.floor(total / 4));
-      for (let i = 0; i < total; i += stepX) {
-        const x = xAt(i);
-        const dStr = i < bars.length ? bars[i].date : traj[i - bars.length].date;
-        ctx.fillStyle = '#6A6E7A';
-        ctx.font = '9.5px "JetBrains Mono", monospace';
-        ctx.textBaseline = 'top';
-        ctx.textAlign = x < padL + 20 ? 'left' : x > padL + plotW - 20 ? 'right' : 'center';
-        ctx.fillText(dStr.slice(5), x < padL + 20 ? padL + 2 : x, h - padB + 2);
       }
 
       // Clip plot area
@@ -909,66 +1082,9 @@
 
       ctx.restore(); // end clip
 
-      // --- LIVE INDICATOR SUB-PANE (MACD / RSI / KD) ---
+      // Right axis line & price flags (pure K-line main chart)
       ctx.strokeStyle = '#2A2E39';
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(padL, subTop - 2.5); ctx.lineTo(w, subTop - 2.5); ctx.stroke();
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(padL, subTop, plotW, subH);
-      ctx.clip();
-
-      if (state.subPane === 'macd') {
-        let maxAbs = 0.01;
-        for (let i = 0; i < bars.length; i++) {
-          maxAbs = Math.max(maxAbs, Math.abs(ind.dif[i]), Math.abs(ind.dea[i]), Math.abs(ind.osc[i]));
-        }
-        const ySub = v => subTop + subH / 2 - (v / (maxAbs * 1.15)) * (subH / 2 - 2);
-        const yZero = ySub(0);
-        ctx.strokeStyle = 'rgba(148,163,184,0.35)';
-        ctx.beginPath(); ctx.moveTo(padL, yZero); ctx.lineTo(padL + plotW, yZero); ctx.stroke();
-        // OSC histogram
-        bars.forEach((_, i) => {
-          const v = ind.osc[i];
-          const x = xAt(i), y = ySub(v);
-          ctx.fillStyle = v >= 0 ? 'rgba(16,185,129,0.65)' : 'rgba(239,68,68,0.65)';
-          ctx.fillRect(x - cw / 2, Math.min(yZero, y), cw, Math.max(1, Math.abs(y - yZero)));
-        });
-        // DIF (#38BDF8) & DEA (#F59E0B)
-        [['dif', '#38BDF8'], ['dea', '#F59E0B']].forEach(([k, col]) => {
-          ctx.strokeStyle = col; ctx.lineWidth = 1.1; ctx.beginPath();
-          ind[k].forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
-          ctx.stroke();
-        });
-      } else if (state.subPane === 'rsi') {
-        const ySub = v => subTop + ((100 - v) / 100) * subH;
-        [70, 30].forEach(lvl => {
-          ctx.strokeStyle = 'rgba(167,139,250,0.35)'; ctx.setLineDash([2, 2]);
-          ctx.beginPath(); ctx.moveTo(padL, ySub(lvl)); ctx.lineTo(padL + plotW, ySub(lvl)); ctx.stroke();
-        });
-        ctx.setLineDash([]);
-        ctx.strokeStyle = '#A78BFA'; ctx.lineWidth = 1.3; ctx.beginPath();
-        ind.rsi.forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
-        ctx.stroke();
-      } else {
-        const ySub = v => subTop + ((100 - v) / 100) * subH;
-        [80, 20].forEach(lvl => {
-          ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.setLineDash([2, 2]);
-          ctx.beginPath(); ctx.moveTo(padL, ySub(lvl)); ctx.lineTo(padL + plotW, ySub(lvl)); ctx.stroke();
-        });
-        ctx.setLineDash([]);
-        [['k', '#38BDF8'], ['d', '#F59E0B']].forEach(([k, col]) => {
-          ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath();
-          ind[k].forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
-          ctx.stroke();
-        });
-      }
-      ctx.restore();
-
-      // Right axis line & price flags (clamped inside main K-line plot)
-      ctx.strokeStyle = '#2A2E39';
-      ctx.beginPath(); ctx.moveTo(padL + plotW + 0.5, 0); ctx.lineTo(padL + plotW + 0.5, h - padB); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL + plotW + 0.5, 0); ctx.lineTo(padL + plotW + 0.5, h); ctx.stroke();
       const flags = [
         { v: hz.bull[0], bg: '#10B981', fg: '#07130E' },
         { v: hz.base[0], bg: '#64748B', fg: '#FFF' },
@@ -992,20 +1108,6 @@
         ctx.fillText(fmtS(f.v, s.currency), padL + plotW + 5, y + 0.5);
       });
 
-      // Right axis indicator badge in sub-pane
-      ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      if (state.subPane === 'rsi') {
-        ctx.fillStyle = '#A78BFA';
-        ctx.fillText(`RSI ${ind.lastRsi.toFixed(0)}`, padL + plotW + 4, subTop + subH / 2);
-      } else if (state.subPane === 'kd') {
-        ctx.fillStyle = '#38BDF8';
-        ctx.fillText(`K${ind.lastK.toFixed(0)} D${ind.lastD.toFixed(0)}`, padL + plotW + 4, subTop + subH / 2);
-      } else {
-        ctx.fillStyle = ind.lastOsc >= 0 ? '#10B981' : '#EF4444';
-        ctx.fillText(`${ind.lastOsc >= 0 ? '+' : ''}${ind.lastOsc.toFixed(1)}`, padL + plotW + 4, subTop + subH / 2);
-      }
-
       // Crosshair & Floating K-line Tooltip (Date + High + Low)
       let hoveredInfo = null;
       if (state.hoverSlot != null && state.hoverSlot >= 0 && state.hoverSlot < total) {
@@ -1018,9 +1120,9 @@
 
         const isFut = state.hoverSlot >= bars.length;
         const tipW = 120;
-        const tipH = 50;
+        const tipH = 48;
         const tipX = hx > padL + plotW / 2 ? Math.max(padL + 4, hx - tipW - 10) : Math.min(padL + plotW - tipW - 4, hx + 10);
-        const tipY = padT + 4;
+        const tipY = padT + 2;
 
         ctx.setLineDash([]);
         ctx.fillStyle = 'rgba(24, 28, 39, 0.95)';
@@ -1042,34 +1144,159 @@
           ctx.font = 'bold 10px "JetBrains Mono", monospace';
           ctx.fillStyle = '#38BDF8';
           ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-          ctx.fillText(b.date, tipX + 7, tipY + 5);
+          ctx.fillText(b.date, tipX + 7, tipY + 4);
 
           ctx.font = '10px "JetBrains Mono", monospace';
-          ctx.fillStyle = '#868993'; ctx.fillText('最高', tipX + 7, tipY + 20);
-          ctx.fillStyle = '#10B981'; ctx.textAlign = 'right'; ctx.fillText(fmtS(b.h, s.currency), tipX + tipW - 7, tipY + 20);
+          ctx.fillStyle = '#868993'; ctx.fillText('最高', tipX + 7, tipY + 19);
+          ctx.fillStyle = '#10B981'; ctx.textAlign = 'right'; ctx.fillText(fmtS(b.h, s.currency), tipX + tipW - 7, tipY + 19);
 
-          ctx.textAlign = 'left'; ctx.fillStyle = '#868993'; ctx.fillText('最低', tipX + 7, tipY + 34);
-          ctx.fillStyle = '#EF4444'; ctx.textAlign = 'right'; ctx.fillText(fmtS(b.l, s.currency), tipX + tipW - 7, tipY + 34);
+          ctx.textAlign = 'left'; ctx.fillStyle = '#868993'; ctx.fillText('最低', tipX + 7, tipY + 33);
+          ctx.fillStyle = '#EF4444'; ctx.textAlign = 'right'; ctx.fillText(fmtS(b.l, s.currency), tipX + tipW - 7, tipY + 33);
         } else {
           const fp = traj[state.hoverSlot - bars.length];
           hoveredInfo = { isFuture: true, ...fp };
           ctx.font = 'bold 10px "JetBrains Mono", monospace';
           ctx.fillStyle = '#38BDF8';
           ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-          ctx.fillText(fp.date + ' 預測', tipX + 7, tipY + 5);
+          ctx.fillText(fp.date + ' 預測', tipX + 7, tipY + 4);
 
           ctx.font = '10px "JetBrains Mono", monospace';
-          ctx.fillStyle = '#10B981'; ctx.fillText('樂觀', tipX + 7, tipY + 20);
-          ctx.textAlign = 'right'; ctx.fillText(fmtS(fp.bull, s.currency), tipX + tipW - 7, tipY + 20);
+          ctx.fillStyle = '#10B981'; ctx.fillText('樂觀', tipX + 7, tipY + 19);
+          ctx.textAlign = 'right'; ctx.fillText(fmtS(fp.bull, s.currency), tipX + tipW - 7, tipY + 19);
 
-          ctx.textAlign = 'left'; ctx.fillStyle = '#EF4444'; ctx.fillText('悲觀', tipX + 7, tipY + 34);
-          ctx.textAlign = 'right'; ctx.fillText(fmtS(fp.bear, s.currency), tipX + tipW - 7, tipY + 34);
+          ctx.textAlign = 'left'; ctx.fillStyle = '#EF4444'; ctx.fillText('悲觀', tipX + 7, tipY + 33);
+          ctx.textAlign = 'right'; ctx.fillText(fmtS(fp.bear, s.currency), tipX + tipW - 7, tipY + 33);
         }
         ctx.restore();
       }
 
-      canvas._geom = { padL, plotW, total, slotW, histLen: bars.length };
+      const geom = { padL, padR, plotW, total, slotW, histLen: bars.length, cw, traj };
+      canvas._geom = geom;
+      drawIndicatorChart(geom);
       updateCandleHud(hoveredInfo);
+    }
+
+    function drawIndicatorChart(geom) {
+      const indCanvas = document.getElementById('m-indicator-chart');
+      if (!indCanvas || !geom) return;
+      const w = indCanvas.parentElement.clientWidth || 300;
+      const h = 38;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      indCanvas.width = w * dpr;
+      indCanvas.height = h * dpr;
+      indCanvas.style.height = h + 'px';
+      const ctx = indCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const s = STOCKS[state.symbol];
+      const ind = INDICATORS[state.symbol];
+      const bars = s.bars;
+      const { padL, padR, total, cw, traj } = geom;
+      const plotW = w - padL - padR;
+      const slotW = plotW / total;
+      const xAt = i => padL + (i + 0.5) * slotW;
+      const padT = 3, padB = 11;
+      const plotH = h - padT - padB;
+
+      ctx.fillStyle = '#0F131D';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(padL, padT, plotW, plotH);
+      ctx.clip();
+
+      if (state.subPane === 'macd') {
+        let maxAbs = 0.01;
+        for (let i = 0; i < bars.length; i++) {
+          maxAbs = Math.max(maxAbs, Math.abs(ind.dif[i]), Math.abs(ind.dea[i]), Math.abs(ind.osc[i]));
+        }
+        const ySub = v => padT + plotH / 2 - (v / (maxAbs * 1.15)) * (plotH / 2 - 2);
+        const yZero = ySub(0);
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+        ctx.beginPath(); ctx.moveTo(padL, yZero); ctx.lineTo(padL + plotW, yZero); ctx.stroke();
+        bars.forEach((_, i) => {
+          const v = ind.osc[i];
+          const x = xAt(i), y = ySub(v);
+          ctx.fillStyle = v >= 0 ? 'rgba(16,185,129,0.68)' : 'rgba(239,68,68,0.68)';
+          ctx.fillRect(x - cw / 2, Math.min(yZero, y), cw, Math.max(1, Math.abs(y - yZero)));
+        });
+        [['dif', '#38BDF8'], ['dea', '#F59E0B']].forEach(([k, col]) => {
+          ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath();
+          ind[k].forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+          ctx.stroke();
+        });
+      } else if (state.subPane === 'rsi') {
+        const ySub = v => padT + ((100 - v) / 100) * plotH;
+        ctx.fillStyle = 'rgba(167,139,250,0.08)';
+        ctx.fillRect(padL, ySub(70), plotW, ySub(30) - ySub(70));
+        [70, 30].forEach(lvl => {
+          ctx.strokeStyle = 'rgba(167,139,250,0.38)'; ctx.setLineDash([2, 2]);
+          ctx.beginPath(); ctx.moveTo(padL, ySub(lvl)); ctx.lineTo(padL + plotW, ySub(lvl)); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#A78BFA'; ctx.lineWidth = 1.3; ctx.beginPath();
+        ind.rsi.forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+      } else {
+        const ySub = v => padT + ((100 - v) / 100) * plotH;
+        [80, 20].forEach(lvl => {
+          ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.setLineDash([2, 2]);
+          ctx.beginPath(); ctx.moveTo(padL, ySub(lvl)); ctx.lineTo(padL + plotW, ySub(lvl)); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        [['k', '#38BDF8'], ['d', '#F59E0B']].forEach(([k, col]) => {
+          ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath();
+          ind[k].forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+          ctx.stroke();
+        });
+      }
+
+      // Vertical divider at today
+      const x0 = xAt(bars.length - 1);
+      ctx.strokeStyle = 'rgba(148,163,184,0.4)'; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(x0, padT); ctx.lineTo(x0, padT + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Synchronized Crosshair with main K-line chart
+      if (state.hoverSlot != null && state.hoverSlot >= 0 && state.hoverSlot < total) {
+        const hx = Math.round(xAt(state.hoverSlot)) + 0.5;
+        ctx.strokeStyle = 'rgba(209, 212, 220, 0.5)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + plotH); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+
+      // Right axis divider & value
+      ctx.strokeStyle = '#2A2E39';
+      ctx.beginPath(); ctx.moveTo(padL + plotW + 0.5, 0); ctx.lineTo(padL + plotW + 0.5, h - padB); ctx.stroke();
+      ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      if (state.subPane === 'rsi') {
+        ctx.fillStyle = '#A78BFA';
+        ctx.fillText(`RSI ${ind.lastRsi.toFixed(0)}`, padL + plotW + 4, padT + plotH / 2);
+      } else if (state.subPane === 'kd') {
+        ctx.fillStyle = '#38BDF8';
+        ctx.fillText(`K${ind.lastK.toFixed(0)} D${ind.lastD.toFixed(0)}`, padL + plotW + 4, padT + plotH / 2);
+      } else {
+        ctx.fillStyle = ind.lastOsc >= 0 ? '#10B981' : '#EF4444';
+        ctx.fillText(`${ind.lastOsc >= 0 ? '+' : ''}${ind.lastOsc.toFixed(1)}`, padL + plotW + 4, padT + plotH / 2);
+      }
+
+      // Shared X axis dates at bottom of indicator banner
+      const stepX = Math.max(10, Math.floor(total / 4));
+      for (let i = 0; i < total; i += stepX) {
+        const x = xAt(i);
+        const dStr = i < bars.length ? bars[i].date : traj[i - bars.length].date;
+        ctx.fillStyle = '#6A6E7A';
+        ctx.font = '9px "JetBrains Mono", monospace';
+        ctx.textBaseline = 'top';
+        ctx.textAlign = x < padL + 20 ? 'left' : x > padL + plotW - 20 ? 'right' : 'center';
+        ctx.fillText(dStr.slice(5), x < padL + 20 ? padL + 2 : x, h - padB + 1);
+      }
+
+      indCanvas._geom = { padL, plotW, total, slotW, histLen: bars.length };
     }
 
     function applyAnchorClick(slot) {
@@ -1100,53 +1327,60 @@
     }
 
     function bindChartEvents() {
-      const canvas = document.getElementById('m-chart');
-      if (!canvas) return;
-      const slotFromClientX = (clientX) => {
-        const g = canvas._geom;
-        if (!g) return null;
-        const rect = canvas.getBoundingClientRect();
-        const x = clientX - rect.left;
-        if (x < g.padL || x > g.padL + g.plotW) return null;
-        return Math.max(0, Math.min(g.total - 1, Math.floor((x - g.padL) / g.slotW)));
-      };
+      const mainCanvas = document.getElementById('m-chart');
+      const indCanvas = document.getElementById('m-indicator-chart');
+      const targets = [mainCanvas, indCanvas].filter(Boolean);
+      if (!targets.length) return;
 
-      canvas.onmousemove = (e) => {
-        const slot = slotFromClientX(e.clientX);
-        if (slot !== null && slot !== state.hoverSlot) {
-          state.hoverSlot = slot;
-          drawChart();
-        }
-      };
-      canvas.onmouseleave = () => {
-        if (state.hoverSlot !== null) {
-          state.hoverSlot = null;
-          drawChart();
-        }
-      };
-      canvas.onclick = (e) => {
-        const slot = slotFromClientX(e.clientX);
-        if (slot !== null) applyAnchorClick(slot);
-      };
-      canvas.ontouchstart = (e) => {
-        if (e.touches.length === 1) {
-          const slot = slotFromClientX(e.touches[0].clientX);
-          if (slot !== null) {
-            state.hoverSlot = slot;
-            drawChart();
-          }
-        }
-      };
-      canvas.ontouchmove = (e) => {
-        if (e.touches.length === 1) {
-          e.preventDefault();
-          const slot = slotFromClientX(e.touches[0].clientX);
+      targets.forEach((cv, idx) => {
+        const slotFromClientX = (clientX) => {
+          const g = cv._geom;
+          if (!g) return null;
+          const rect = cv.getBoundingClientRect();
+          const x = clientX - rect.left;
+          if (x < g.padL || x > g.padL + g.plotW) return null;
+          return Math.max(0, Math.min(g.total - 1, Math.floor((x - g.padL) / g.slotW)));
+        };
+
+        cv.onmousemove = (e) => {
+          const slot = slotFromClientX(e.clientX);
           if (slot !== null && slot !== state.hoverSlot) {
             state.hoverSlot = slot;
             drawChart();
           }
+        };
+        cv.onmouseleave = () => {
+          if (state.hoverSlot !== null) {
+            state.hoverSlot = null;
+            drawChart();
+          }
+        };
+        if (idx === 0) {
+          cv.onclick = (e) => {
+            const slot = slotFromClientX(e.clientX);
+            if (slot !== null) applyAnchorClick(slot);
+          };
         }
-      };
+        cv.ontouchstart = (e) => {
+          if (e.touches.length === 1) {
+            const slot = slotFromClientX(e.touches[0].clientX);
+            if (slot !== null) {
+              state.hoverSlot = slot;
+              drawChart();
+            }
+          }
+        };
+        cv.ontouchmove = (e) => {
+          if (e.touches.length === 1) {
+            e.preventDefault();
+            const slot = slotFromClientX(e.touches[0].clientX);
+            if (slot !== null && slot !== state.hoverSlot) {
+              state.hoverSlot = slot;
+              drawChart();
+            }
+          }
+        };
+      });
     }
 
     function getFiltered(query) {
@@ -1267,10 +1501,10 @@
         const retailNet = cf.ri - cf.ro;
         const maxV = Math.max(...s.bids.slice(0, 3).map(x => x[1]), ...s.asks.slice(0, 3).map(x => x[1]));
         const viewSwitch = `
-          <div class="grid grid-cols-3 gap-1 bg-[#131722] p-0.5 rounded border border-[#2A2E39] text-[10.5px]">
-            <button data-act="ob-view" data-val="inflow" data-testid="ob-view-inflow" class="py-0.5 px-1 rounded font-medium whitespace-nowrap ${state.obView === 'inflow' ? 'bg-[#10B981]/25 text-[#10B981] border border-[#10B981]/50' : 'text-[#868993] border border-transparent'}">大戶流入</button>
-            <button data-act="ob-view" data-val="outflow" data-testid="ob-view-outflow" class="py-0.5 px-1 rounded font-medium whitespace-nowrap ${state.obView === 'outflow' ? 'bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/50' : 'text-[#868993] border border-transparent'}">大戶流出</button>
-            <button data-act="ob-view" data-val="book" data-testid="ob-view-book" class="py-0.5 px-1 rounded font-medium whitespace-nowrap ${state.obView === 'book' ? 'bg-[#2962FF] text-white border border-[#2962FF]' : 'text-[#868993] border border-transparent'}">五檔盤口</button>
+          <div class="grid grid-cols-3 gap-1 bg-[#131722] p-[2px] rounded border border-[#2A2E39] text-[10px] leading-tight">
+            <button data-act="ob-view" data-val="inflow" data-testid="ob-view-inflow" class="py-[2px] px-1 rounded font-medium whitespace-nowrap ${state.obView === 'inflow' ? 'bg-[#10B981]/25 text-[#10B981] border border-[#10B981]/50' : 'text-[#868993] border border-transparent'}">大戶買入</button>
+            <button data-act="ob-view" data-val="outflow" data-testid="ob-view-outflow" class="py-[2px] px-1 rounded font-medium whitespace-nowrap ${state.obView === 'outflow' ? 'bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/50' : 'text-[#868993] border border-transparent'}">大戶流出</button>
+            <button data-act="ob-view" data-val="book" data-testid="ob-view-book" class="py-[2px] px-1 rounded font-medium whitespace-nowrap ${state.obView === 'book' ? 'bg-[#2962FF] text-white border border-[#2962FF]' : 'text-[#868993] border border-transparent'}">五檔盤口</button>
           </div>
         `;
 
@@ -1281,22 +1515,22 @@
           const color = isIn ? '#10B981' : '#EF4444';
           const sign = isIn ? '+' : '-';
           return `
-            <div class="px-1.5 py-1 space-y-1 bg-[#0B0E14]">
+            <div class="px-1.5 py-[3px] space-y-[3px] bg-[#0B0E14]">
               ${viewSwitch}
               <div data-testid="major-holders-panel" class="space-y-[2px]">
-                <div class="flex items-center justify-between text-[10px] leading-tight text-[#868993] px-0.5">
-                  <span>${isIn ? '大戶買入佔比（佔總流入 100%）' : '大戶賣出佔比（佔總流出 100%）'}</span>
+                <div class="flex items-center justify-between text-[9.5px] leading-none text-[#868993] px-0.5">
+                  <span>${isIn ? '大戶買入佔比（佔總買入 100%）' : '大戶賣出佔比（佔總流出 100%）'}</span>
                   <span class="font-num font-bold" style="color:${color}">${sign}${total.toFixed(1)}${cf.unit}</span>
                 </div>
                 ${rows.map((r, idx) => `
-                  <div data-testid="holder-row" class="relative overflow-hidden bg-[#181C27] border border-[#2A2E39]/80 rounded px-2 py-[2px]">
+                  <div data-testid="holder-row" class="relative overflow-hidden bg-[#181C27] border border-[#2A2E39]/80 rounded px-2 py-[1.5px]">
                     <div class="absolute inset-y-0 left-0 pointer-events-none" style="width:${r.pct}%;background:${color};opacity:0.15"></div>
                     <div class="absolute bottom-0 left-0 h-[1.5px] pointer-events-none" style="width:${r.pct}%;background:${color};opacity:0.85"></div>
-                    <div class="relative flex items-center justify-between gap-1 text-[10.5px] leading-tight">
+                    <div class="relative flex items-center justify-between gap-1 text-[10px] leading-tight">
                       <div class="flex items-center gap-1 min-w-0">
-                        <span class="font-num text-[9.5px] text-[#6A6E7A] shrink-0">#${idx + 1}</span>
+                        <span class="font-num text-[9px] text-[#6A6E7A] shrink-0">#${idx + 1}</span>
                         <span class="font-semibold text-[#D1D4DC] truncate">${r.name}</span>
-                        <span class="px-1 rounded bg-[#131722]/90 text-[9px] text-[#868993] shrink-0">${r.tag}</span>
+                        <span class="px-1 rounded bg-[#131722]/90 text-[8.5px] text-[#868993] shrink-0">${r.tag}</span>
                       </div>
                       <div class="font-num shrink-0 flex items-center gap-1.5">
                         <span style="color:${color}">${sign}${r.amount.toFixed(1)}${cf.unit}</span>
@@ -1449,55 +1683,63 @@
 
       document.getElementById('widget').innerHTML = `
         <!-- Header: Single Search Button -->
-        <div class="px-2.5 py-1 bg-[#131722] border-b border-[#2A2E39] flex items-center justify-between gap-2">
+        <div class="px-2.5 py-[3px] bg-[#131722] border-b border-[#2A2E39] flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
-            <button data-act="star" class="text-base leading-none ${starred ? 'text-[#F59E0B]' : 'text-[#6A6E7A]'}" title="收藏自選">${starred ? '★' : '☆'}</button>
+            <button data-act="star" class="text-sm leading-none ${starred ? 'text-[#F59E0B]' : 'text-[#6A6E7A]'}" title="收藏自選">${starred ? '★' : '☆'}</button>
             <span class="font-bold text-[#D1D4DC] text-xs truncate">${s.name}</span>
-            <span class="font-num text-[11px] text-[#868993]">${s.symbol}</span>
+            <span class="font-num text-[10.5px] text-[#868993]">${s.symbol}</span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <div class="text-right font-num leading-tight">
-              <div class="font-bold text-xs text-[#D1D4DC]">${fmt(s.price, s.currency)}</div>
-              <div class="text-[9.5px] ${up ? 'text-[#10B981]' : 'text-[#EF4444]'}">${up ? '+' : ''}${s.pct.toFixed(2)}%</div>
+            <div class="text-right font-num leading-none">
+              <div class="font-bold text-[11.5px] text-[#D1D4DC]">${fmt(s.price, s.currency)}</div>
+              <div class="text-[9px] mt-[1px] ${up ? 'text-[#10B981]' : 'text-[#EF4444]'}">${up ? '+' : ''}${s.pct.toFixed(2)}%</div>
             </div>
-            <button data-act="open-search" data-testid="open-search-btn" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#2962FF] text-white text-[11px] font-medium shrink-0" title="搜尋個股">
+            <button data-act="open-search" data-testid="open-search-btn" class="inline-flex items-center gap-1 px-2 py-[3px] rounded bg-[#2962FF] text-white text-[10.5px] font-medium shrink-0" title="搜尋個股">
               ${ICONS.search}<span>搜尋</span>
             </button>
           </div>
         </div>
 
         <!-- Stock & Horizon strip -->
-        <div class="px-2 py-0.5 bg-[#0B0E14] border-b border-[#2A2E39] flex items-center justify-between gap-2">
+        <div class="px-2 py-[2px] bg-[#0B0E14] border-b border-[#2A2E39] flex items-center justify-between gap-2">
           <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            ${Object.values(STOCKS).map(st => `<button data-act="sym" data-val="${st.symbol}" class="px-2 py-0.5 rounded text-[10px] font-num whitespace-nowrap ${st.symbol === state.symbol ? 'bg-[#2962FF] text-white' : 'bg-[#181C27] text-[#868993]'}">${st.name}</button>`).join('')}
+            ${Object.values(STOCKS).map(st => `<button data-act="sym" data-val="${st.symbol}" class="px-1.5 py-[1px] rounded text-[10px] font-num whitespace-nowrap ${st.symbol === state.symbol ? 'bg-[#2962FF] text-white' : 'bg-[#181C27] text-[#868993]'}">${st.name}</button>`).join('')}
           </div>
-          <div class="flex items-center gap-0.5 shrink-0 bg-[#131722] rounded p-0.5 border border-[#2A2E39]">
-            ${['1W', '1M', '1Y'].map(h => `<button data-act="hz" data-val="${h}" class="px-1.5 py-0.5 rounded text-[10px] font-num ${h === state.horizon ? 'bg-[#2962FF] text-white' : 'text-[#868993]'}">${h}</button>`).join('')}
+          <div class="flex items-center gap-0.5 shrink-0 bg-[#131722] rounded p-[1px] border border-[#2A2E39]">
+            ${['1W', '1M', '1Y'].map(h => `<button data-act="hz" data-val="${h}" class="px-1.5 py-[1px] rounded text-[9.5px] font-num ${h === state.horizon ? 'bg-[#2962FF] text-white' : 'text-[#868993]'}">${h}</button>`).join('')}
           </div>
         </div>
 
-        <!-- PINNED CHART SECTION WITH LEFT DRAWING TOOL RAIL (P0 + P1) + LIVE MACD/RSI/KD SUB-PANE -->
+        <!-- PINNED DUAL-CHART SECTION (Large Main K-line Chart + Separate Bottom Indicator Banner Chart) -->
         <div data-testid="pinned-chart-section" class="flex bg-[#131722] border-b border-[#2A2E39]">
           ${renderLeftChartRail()}
-          <div class="flex-1 min-w-0 p-1 space-y-0.5">
-            <div id="m-candle-hud" class="px-1.5 py-[1px] rounded bg-[#181C27] border border-[#2A2E39] flex items-center gap-1.5 text-[10px]"></div>
+          <div class="flex-1 min-w-0 p-1 space-y-[3px]">
+            <div id="m-candle-hud" class="px-1.5 py-[1px] rounded bg-[#181C27] border border-[#2A2E39] flex items-center gap-1.5 text-[9.5px] leading-tight"></div>
             ${renderActiveToolBar()}
-            <div class="relative w-full rounded overflow-hidden border border-[#2A2E39]">
+            <!-- Chart 1: Main K-line & 3-Scenario Fan Chart -->
+            <div class="w-full rounded overflow-hidden border border-[#2A2E39]">
               <canvas id="m-chart" data-testid="pinned-chart-canvas" class="block w-full touch-none cursor-crosshair"></canvas>
-              <div class="absolute bottom-[13px] left-1 z-10 inline-flex items-center gap-0.5 bg-[#0B0E14]/85 border border-[#2A2E39] rounded px-0.5 py-[1px]">
-                ${[['macd', 'MACD'], ['rsi', 'RSI'], ['kd', 'KD']].map(([id, lbl]) => `
-                  <button data-act="subpane" data-val="${id}" data-testid="subpane-${id}"
-                    class="px-1 py-0 rounded text-[8.5px] font-num leading-tight ${state.subPane === id ? 'bg-[#2962FF] text-white font-bold' : 'text-[#868993] hover:text-[#D1D4DC]'}">${lbl}</button>
-                `).join('')}
+            </div>
+            <!-- Chart 2: Pinned Bottom Indicator Banner (MACD / RSI / KD, separated & synced) -->
+            <div data-testid="pinned-indicator-banner" class="w-full rounded overflow-hidden border border-[#2A2E39] bg-[#0F131D]">
+              <div class="px-1 py-[1px] bg-[#131722] border-b border-[#2A2E39]/80 flex items-center justify-between gap-1 text-[9px] leading-tight">
+                <div class="inline-flex items-center gap-0.5 shrink-0">
+                  ${[['macd', 'MACD'], ['rsi', 'RSI'], ['kd', 'KD']].map(([id, lbl]) => `
+                    <button data-act="subpane" data-val="${id}" data-testid="subpane-${id}"
+                      class="px-1 py-[0.5px] rounded font-num transition-colors ${state.subPane === id ? 'bg-[#2962FF] text-white font-bold' : 'text-[#868993] hover:text-[#D1D4DC]'}">${lbl}</button>
+                  `).join('')}
+                </div>
+                <div id="m-indicator-readout" data-testid="pinned-indicator-readout" class="flex items-center gap-1 truncate"></div>
               </div>
+              <canvas id="m-indicator-chart" data-testid="pinned-indicator-canvas" class="block w-full touch-none cursor-crosshair"></canvas>
             </div>
           </div>
         </div>
 
         <!-- Lower Analysis Tab Bar -->
-        <div class="grid grid-cols-4 bg-[#131722] border-b border-[#2A2E39] p-0.5 gap-0.5">
+        <div class="grid grid-cols-4 bg-[#131722] border-b border-[#2A2E39] p-[2px] gap-0.5">
           ${[['ai', 'AI 決策'], ['orderbook', '盤口資金'], ['tech', '技術指標'], ['chips', '籌碼分析']].map(([id, label]) => `
-            <button data-act="tab" data-val="${id}" data-testid="judge-tab-${id}" class="py-0.5 rounded text-[10.5px] font-medium whitespace-nowrap transition-colors ${state.tab === id ? 'bg-[#1E222D] text-[#38BDF8] border border-[#2962FF]/50' : 'text-[#868993] border border-transparent'}">${label}</button>
+            <button data-act="tab" data-val="${id}" data-testid="judge-tab-${id}" class="py-[2px] rounded text-[10px] font-medium whitespace-nowrap transition-colors ${state.tab === id ? 'bg-[#1E222D] text-[#38BDF8] border border-[#2962FF]/50' : 'text-[#868993] border border-transparent'}">${label}</button>
           `).join('')}
         </div>
 
@@ -1505,7 +1747,7 @@
         <div data-testid="analysis-panel">${renderLowerAnalysisPanel()}</div>
 
         <!-- Compliance Disclaimer -->
-        <div class="px-2 py-0.5 bg-[#131722] border-t border-[#2A2E39] text-[9.5px] text-[#6A6E7A] text-center truncate">
+        <div class="px-2 py-[2px] bg-[#131722] border-t border-[#2A2E39] text-[9px] leading-tight text-[#6A6E7A] text-center truncate">
           本平台僅供投資研究與決策輔助，AI 預測與信心指數不代表實際獲利保證。
         </div>
 

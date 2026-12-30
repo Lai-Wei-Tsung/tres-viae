@@ -204,7 +204,8 @@ class TestLeftRailChartTools:
         try:
             page.goto(f"{static_server}/{filename}", wait_until="domcontentloaded")
 
-            # Major-holder inflow breakdown must be immediately visible on initial load
+            # Major-holder buy breakdown ("大戶買入") must be immediately visible on initial load
+            expect(page.get_by_test_id("ob-view-inflow")).to_contain_text("大戶買入")
             panel = page.get_by_test_id("major-holders-panel")
             expect(panel).to_be_visible()
             expect(panel).to_contain_text("摩根大通")
@@ -256,10 +257,26 @@ class TestLeftRailChartTools:
     def test_rsi_macd_kd_indicators_and_subpane_switching(
         self, browser, static_server, filename, viewport
     ):
-        """手機內嵌版與完整版皆完整保留 MACD、RSI、KD 副圖切換與即時技術指標分析，且內嵌高度 <= 445px。"""
+        """RSI／MACD／KD 獨立成下方常駐小橫幅圖表，與主圖 X 軸對齊不重疊且不受下方分頁切換影響。"""
         page, errors = _new_page(browser, *viewport)
         try:
             page.goto(f"{static_server}/{filename}", wait_until="domcontentloaded")
+
+            main_chart = page.locator("#m-chart, #superchart-canvas")
+            ind_banner = page.get_by_test_id("pinned-indicator-banner")
+            ind_chart = page.get_by_test_id("pinned-indicator-canvas")
+            expect(main_chart).to_be_visible()
+            expect(ind_banner).to_be_visible()
+            expect(ind_chart).to_be_visible()
+
+            # Verify two separate non-overlapping charts aligned on horizontal X-axis
+            mbox = main_chart.bounding_box()
+            ibox = ind_chart.bounding_box()
+            assert mbox is not None and ibox is not None
+            assert mbox["y"] + mbox["height"] <= ibox["y"] + 1, "Main chart and indicator chart overlap!"
+            assert abs(mbox["x"] - ibox["x"]) <= 2, "Main chart and indicator chart X origin misaligned!"
+            assert abs(mbox["width"] - ibox["width"]) <= 2, "Main chart and indicator chart widths misaligned!"
+            assert mbox["height"] > ibox["height"], "Main chart should be larger than bottom indicator banner"
 
             # Verify chart sub-pane quick toggle buttons (MACD / RSI / KD) are visible & interactive
             for sp in ("subpane-macd", "subpane-rsi", "subpane-kd"):
@@ -269,7 +286,14 @@ class TestLeftRailChartTools:
             page.get_by_test_id("subpane-kd").click()
             page.get_by_test_id("subpane-macd").click()
 
-            # On mobile embed, switch to the dedicated 技術指標 tab
+            # Verify bottom indicator banner stays pinned when switching lower judgment tabs
+            if filename == "tres_viae_mobile_embed.html" or viewport[0] < 768:
+                for tab_id in ("judge-tab-ai", "judge-tab-chips", "judge-tab-orderbook"):
+                    page.get_by_test_id(tab_id).click()
+                    expect(ind_banner).to_be_visible()
+                    expect(ind_chart).to_be_visible()
+
+            # On mobile embed, also check dedicated 技術指標 tab
             if filename == "tres_viae_mobile_embed.html":
                 page.get_by_test_id("judge-tab-tech").click()
 
@@ -279,9 +303,8 @@ class TestLeftRailChartTools:
             expect(tech_panel).to_contain_text("RSI (14) Wilder")
             expect(tech_panel).to_contain_text("KD (9, 3, 3)")
 
-            # Clicking RSI indicator card switches sub-pane without error
             page.get_by_test_id("tech-card-rsi").click()
-            expect(tech_panel).to_be_visible()
+            expect(ind_chart).to_be_visible()
 
             if filename == "tres_viae_mobile_embed.html":
                 widget_box = page.locator("#widget").bounding_box()

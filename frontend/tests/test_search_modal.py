@@ -255,11 +255,19 @@ class TestSearchInteraction:
                     '[data-action="set-right-tab"][data-tab="ai"]',
                 ]
 
+            ind_chart = page.get_by_test_id("pinned-indicator-canvas")
+            expect(ind_chart).to_be_visible()
+
             for sel in tab_selectors:
                 page.locator(sel).first.click()
                 expect(chart).to_be_visible()
+                expect(ind_chart).to_be_visible()
                 box = chart.bounding_box()
-                assert box is not None and box["width"] >= 200 and box["height"] >= 120
+                ibox = ind_chart.bounding_box()
+                assert box is not None and ibox is not None
+                assert box["width"] >= 200 and box["height"] >= 90
+                assert ibox["width"] >= 200 and ibox["height"] >= 30
+                assert box["y"] + box["height"] <= ibox["y"] + 1
 
             assert errors == []
         finally:

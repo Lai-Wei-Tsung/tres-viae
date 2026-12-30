@@ -5,7 +5,306 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tres Viae — 三種可能，一個決策</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232962FF'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='white'%3ETV%3C/text%3E%3C/svg%3E" />
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="tw-inline">
+*, ::before, ::after { box-sizing: border-box; border: 0 solid #2A2E39; }
+html, body { margin: 0; padding: 0; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; line-height: inherit; color: inherit; background-color: transparent; padding: 0; margin: 0; }
+button { cursor: pointer; -webkit-appearance: button; background-image: none; }
+svg, canvas { display: block; vertical-align: middle; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.-mx-1 { margin-left: -0.25rem; margin-right: -0.25rem; }
+.-right-1 { right: -0.25rem; }
+.-rotate-90 { transform: rotate(-90deg); }
+.-top-1 { top: -0.25rem; }
+.absolute { position: absolute; }
+.bg-\[\#0B0E14\] { background-color: #0B0E14; }
+.bg-\[\#0F131D\] { background-color: #0F131D; }
+.bg-\[\#10B981\] { background-color: #10B981; }
+.bg-\[\#10B981\]\/15 { background-color: rgba(16, 185, 129, 0.15); }
+.bg-\[\#10B981\]\/20 { background-color: rgba(16, 185, 129, 0.20); }
+.bg-\[\#10B981\]\/25 { background-color: rgba(16, 185, 129, 0.25); }
+.bg-\[\#131722\] { background-color: #131722; }
+.bg-\[\#131722\]\/75 { background-color: rgba(19, 23, 34, 0.75); }
+.bg-\[\#131722\]\/85 { background-color: rgba(19, 23, 34, 0.85); }
+.bg-\[\#131722\]\/90 { background-color: rgba(19, 23, 34, 0.90); }
+.bg-\[\#181C27\] { background-color: #181C27; }
+.bg-\[\#181C27\]\/90 { background-color: rgba(24, 28, 39, 0.90); }
+.bg-\[\#1E222D\] { background-color: #1E222D; }
+.bg-\[\#2962FF\] { background-color: #2962FF; }
+.bg-\[\#2962FF\]\/20 { background-color: rgba(41, 98, 255, 0.20); }
+.bg-\[\#2A2E39\] { background-color: #2A2E39; }
+.bg-\[\#EF4444\] { background-color: #EF4444; }
+.bg-\[\#EF4444\]\/15 { background-color: rgba(239, 68, 68, 0.15); }
+.bg-\[\#EF4444\]\/20 { background-color: rgba(239, 68, 68, 0.20); }
+.bg-\[\#EF4444\]\/25 { background-color: rgba(239, 68, 68, 0.25); }
+.bg-black\/65 { background-color: rgba(0, 0, 0, 0.65); }
+.bg-transparent { background-color: transparent; }
+.block { display: block; }
+.border { border-width: 1px; }
+.border-\[\#10B981\]\/50 { border-color: rgba(16, 185, 129, 0.50); }
+.border-\[\#2962FF\] { border-color: #2962FF; }
+.border-\[\#2962FF\]\/50 { border-color: rgba(41, 98, 255, 0.50); }
+.border-\[\#2A2E39\] { border-color: #2A2E39; }
+.border-\[\#2A2E39\]\/50 { border-color: rgba(42, 46, 57, 0.50); }
+.border-\[\#2A2E39\]\/70 { border-color: rgba(42, 46, 57, 0.70); }
+.border-\[\#2A2E39\]\/80 { border-color: rgba(42, 46, 57, 0.80); }
+.border-b { border-bottom-width: 1px; }
+.border-collapse { border-collapse: collapse; }
+.border-current { border-color: currentColor; }
+.border-l { border-left-width: 1px; }
+.border-r { border-right-width: 1px; }
+.border-t { border-top-width: 1px; }
+.border-t-2 { border-top-width: 2px; }
+.border-transparent { border-color: transparent; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.col-span-3 { grid-column: span 3 / span 3; }
+.col-span-4 { grid-column: span 4 / span 4; }
+.cursor-crosshair { cursor: crosshair; }
+.cursor-pointer { cursor: pointer; }
+.fixed { position: fixed; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.font-bold { font-weight: 700; }
+.font-medium { font-weight: 500; }
+.font-normal { font-weight: 400; }
+.font-semibold { font-weight: 600; }
+.gap-0\.5 { gap: 0.125rem; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-3\.5 { gap: 0.875rem; }
+.gap-\[3px\] { gap: 3px; }
+.gap-x-2 { column-gap: 0.5rem; }
+.gap-x-2\.5 { column-gap: 0.625rem; }
+.gap-y-0\.5 { row-gap: 0.125rem; }
+.gap-y-1 { row-gap: 0.25rem; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.h-1 { height: 0.25rem; }
+.h-1\.5 { height: 0.375rem; }
+.h-10 { height: 2.5rem; }
+.h-12 { height: 3rem; }
+.h-13 { height: 3.25rem; }
+.h-2 { height: 0.5rem; }
+.h-24 { height: 6rem; }
+.h-3 { height: 0.75rem; }
+.h-3\.5 { height: 0.875rem; }
+.h-4 { height: 1rem; }
+.h-6 { height: 1.5rem; }
+.h-7 { height: 1.75rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.h-\[112px\] { height: 112px; }
+.h-\[296px\] { height: 296px; }
+.h-\[300px\] { height: 300px; }
+.h-\[34px\] { height: 34px; }
+.h-\[36px\] { height: 36px; }
+.h-\[400px\] { height: 400px; }
+.h-\[46px\] { height: 46px; }
+.h-\[62px\] { height: 62px; }
+.h-\[84px\] { height: 84px; }
+.h-\[86px\] { height: 86px; }
+.h-full { height: 100%; }
+.h-px { height: 1px; }
+.hidden { display: none; }
+.hover\:bg-\[\#181C27\]:hover { background-color: #181C27; }
+.hover\:bg-\[\#1E222D\]:hover { background-color: #1E222D; }
+.hover\:bg-\[\#1E53E5\]:hover { background-color: #1E53E5; }
+.hover\:border-\[\#2962FF\]:hover { border-color: #2962FF; }
+.hover\:text-\[\#D1D4DC\]:hover { color: #D1D4DC; }
+.hover\:text-\[\#EF4444\]:hover { color: #EF4444; }
+.hover\:text-white:hover { color: #ffffff; }
+.hover\:underline:hover { text-decoration-line: underline; }
+.inline-flex { display: inline-flex; }
+.inset-0 { inset: 0px; }
+.inset-y-0 { top: 0px; bottom: 0px; }
+.items-baseline { align-items: baseline; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.items-start { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.leading-none { line-height: 1; }
+.leading-relaxed { line-height: 1.625; }
+.leading-snug { line-height: 1.375; }
+.leading-tight { line-height: 1.25; }
+.left-0 { left: 0px; }
+.left-2\.5 { left: 0.625rem; }
+.max-h-44 { max-height: 11rem; }
+.max-h-72 { max-height: 18rem; }
+.max-h-80 { max-height: 20rem; }
+.max-h-\[844px\] { max-height: 844px; }
+.max-w-\[28px\] { max-width: 28px; }
+.max-w-\[390px\] { max-width: 390px; }
+.max-w-full { max-width: 100%; }
+.max-w-lg { max-width: 32rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-2\.5 { margin-bottom: 0.625rem; }
+.min-h-0 { min-height: 0px; }
+.min-h-\[260px\] { min-height: 260px; }
+.min-w-0 { min-width: 0px; }
+.min-w-\[460px\] { min-width: 460px; }
+.ml-1 { margin-left: 0.25rem; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-2\.5 { margin-top: 0.625rem; }
+.mt-auto { margin-top: auto; }
+.my-0\.5 { margin-top: 0.125rem; margin-bottom: 0.125rem; }
+.opacity-100 { opacity: 1.00; }
+.opacity-40 { opacity: 0.40; }
+.opacity-45 { opacity: 0.45; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.p-0\.5 { padding: 0.125rem; }
+.p-1 { padding: 0.25rem; }
+.p-1\.5 { padding: 0.375rem; }
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-\[3px\] { padding: 3px; }
+.pl-1 { padding-left: 0.25rem; }
+.pl-1\.5 { padding-left: 0.375rem; }
+.pl-2\.5 { padding-left: 0.625rem; }
+.placeholder-\[\#6A6E7A\]::placeholder { color: #6A6E7A; }
+.pointer-events-auto { pointer-events: auto; }
+.pointer-events-none { pointer-events: none; }
+.pr-2 { padding-right: 0.5rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-1\.5 { padding-top: 0.375rem; }
+.pt-16 { padding-top: 4rem; }
+.pt-2 { padding-top: 0.5rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.relative { position: relative; }
+.right-0 { right: 0px; }
+.right-20 { right: 5rem; }
+.rounded { border-radius: 0.25rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-sm { border-radius: 0.125rem; }
+.rounded-t { border-top-left-radius: 0.25rem; border-top-right-radius: 0.25rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.select-none { user-select: none; }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); }
+.shrink-0 { flex-shrink: 0; }
+.space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.sticky { position: sticky; }
+.text-\[\#0B0E14\] { color: #0B0E14; }
+.text-\[\#10B981\] { color: #10B981; }
+.text-\[\#38BDF8\] { color: #38BDF8; }
+.text-\[\#6A6E7A\] { color: #6A6E7A; }
+.text-\[\#868993\] { color: #868993; }
+.text-\[\#94A3B8\] { color: #94A3B8; }
+.text-\[\#A78BFA\] { color: #A78BFA; }
+.text-\[\#D1D4DC\] { color: #D1D4DC; }
+.text-\[\#EF4444\] { color: #EF4444; }
+.text-\[\#F59E0B\] { color: #F59E0B; }
+.text-\[10\.5px\] { font-size: 10.5px; }
+.text-\[10px\] { font-size: 10px; }
+.text-\[11\.5px\] { font-size: 11.5px; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[13px\] { font-size: 13px; }
+.text-\[17px\] { font-size: 17px; }
+.text-\[8\.5px\] { font-size: 8.5px; }
+.text-\[8px\] { font-size: 8px; }
+.text-\[9\.5px\] { font-size: 9.5px; }
+.text-\[9px\] { font-size: 9px; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-right { text-align: right; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-white { color: #ffffff; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.top-0 { top: 0px; }
+.top-1\.5 { top: 0.375rem; }
+.top-full { top: 100%; }
+.touch-none { touch-action: none; }
+.tracking-tight { letter-spacing: -0.025em; }
+.transition-all { transition-property: all; transition-duration: 150ms; }
+.transition-colors { transition-property: color, background-color, border-color; transition-duration: 150ms; }
+.transition-opacity { transition-property: opacity; transition-duration: 150ms; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-1\.5 { width: 0.375rem; }
+.w-11 { width: 2.75rem; }
+.w-2 { width: 0.5rem; }
+.w-3 { width: 0.75rem; }
+.w-3\.5 { width: 0.875rem; }
+.w-4 { width: 1rem; }
+.w-6 { width: 1.5rem; }
+.w-60 { width: 15rem; }
+.w-8 { width: 2rem; }
+.w-80 { width: 20rem; }
+.w-9 { width: 2.25rem; }
+.w-\[112px\] { width: 112px; }
+.w-\[32px\] { width: 32px; }
+.w-\[340px\] { width: 340px; }
+.w-\[38px\] { width: 38px; }
+.w-\[390px\] { width: 390px; }
+.w-\[44px\] { width: 44px; }
+.w-\[46px\] { width: 46px; }
+.w-\[834px\] { width: 834px; }
+.w-\[84px\] { width: 84px; }
+.w-fit { width: fit-content; }
+.w-full { width: 100%; }
+.whitespace-nowrap { white-space: nowrap; }
+.z-10 { z-index: 10; }
+.z-30 { z-index: 30; }
+.z-50 { z-index: 50; }
+@media (min-width: 640px) {
+  .sm\:inline { display: inline; }
+  .sm\:inline-flex { display: inline-flex; }
+  .sm\:px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+}
+@media (min-width: 768px) {
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .xl\:block { display: block; }
+  .xl\:w-\[375px\] { width: 375px; }
+}
+  </style>
   <style>
     :root {
       --tv-bg: #0B0E14;
@@ -1439,19 +1738,16 @@
       const totalSlots = histSlice.length + futurePts.length;
       const todaySlot = histSlice.length - 1;
 
-      // Layout geometry
+      // Layout geometry (Main K-line chart separated from bottom pinned indicator canvas)
       const rightAxisW = compactMode ? 62 : 76;
       const leftPad = 8;
-      const topPad = compactMode ? 12 : 48;
-      const bottomAxisH = 22;
-      const showSub = state.showSubPane;
-      const subGap = showSub ? 14 : 0;
-      const subH = showSub ? Math.max(66, Math.round((height - topPad - bottomAxisH) * 0.25)) : 0;
+      const topPad = compactMode ? 10 : 48;
+      const hasSeparateIndicator = state.showSubPane && !!document.getElementById('indicator-canvas');
+      const bottomAxisH = hasSeparateIndicator ? 6 : 22;
       const mainTop = topPad;
-      const mainBottom = height - bottomAxisH - subH - subGap;
-      const mainH = Math.max(100, mainBottom - mainTop);
-      const subTop = mainBottom + subGap;
-      const subBottom = height - bottomAxisH;
+      const mainBottom = height - bottomAxisH;
+      const mainH = Math.max(80, mainBottom - mainTop);
+      const subBottom = mainBottom;
       const plotW = Math.max(80, width - leftPad - rightAxisW);
 
       // Clear background
@@ -1552,19 +1848,21 @@
         ctx.lineTo(x, subBottom);
         ctx.stroke();
 
-        const dStr = s < histSlice.length ? histSlice[s].date : futurePts[s - histSlice.length].date;
-        ctx.fillStyle = '#6A6E7A';
-        ctx.font = '11px "JetBrains Mono", monospace';
-        ctx.textBaseline = 'top';
-        if (x < leftPad + 22) {
-          ctx.textAlign = 'left';
-          ctx.fillText(dStr.slice(5), leftPad + 2, subBottom + 5);
-        } else if (x > leftPad + plotW - 22) {
-          ctx.textAlign = 'right';
-          ctx.fillText(dStr.slice(5), leftPad + plotW - 2, subBottom + 5);
-        } else {
-          ctx.textAlign = 'center';
-          ctx.fillText(dStr.slice(5), x, subBottom + 5);
+        if (!hasSeparateIndicator) {
+          const dStr = s < histSlice.length ? histSlice[s].date : futurePts[s - histSlice.length].date;
+          ctx.fillStyle = '#6A6E7A';
+          ctx.font = '11px "JetBrains Mono", monospace';
+          ctx.textBaseline = 'top';
+          if (x < leftPad + 22) {
+            ctx.textAlign = 'left';
+            ctx.fillText(dStr.slice(5), leftPad + 2, subBottom + 5);
+          } else if (x > leftPad + plotW - 22) {
+            ctx.textAlign = 'right';
+            ctx.fillText(dStr.slice(5), leftPad + plotW - 2, subBottom + 5);
+          } else {
+            ctx.textAlign = 'center';
+            ctx.fillText(dStr.slice(5), x, subBottom + 5);
+          }
         }
       }
 
@@ -1935,141 +2233,7 @@
         ctx.fillText(formatPriceShort(f.price, stock.currency), fx + 5, y + 0.5);
       });
 
-      // --- GRID 1: Sub-pane (MACD / RSI / KD / Volume) ---
-      if (showSub) {
-        ctx.strokeStyle = '#2A2E39';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(leftPad, subTop - 6);
-        ctx.lineTo(width, subTop - 6);
-        ctx.stroke();
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(leftPad, subTop, plotW, subH);
-        ctx.clip();
-
-        if (state.activeSubPane === 'volume') {
-          const maxV = Math.max(...histSlice.map(b => b.volume)) || 1;
-          histSlice.forEach((b, i) => {
-            const h = (b.volume / maxV) * (subH - 6);
-            ctx.fillStyle = b.close >= b.open ? 'rgba(16, 185, 129, 0.55)' : 'rgba(239, 68, 68, 0.55)';
-            ctx.fillRect(xAt(i) - candleW / 2, subBottom - h, candleW, h);
-          });
-        } else if (state.activeSubPane === 'macd') {
-          const difSlice = ind.dif.slice(startIdx, endIdx);
-          const deaSlice = ind.dea.slice(startIdx, endIdx);
-          const oscSlice = ind.osc.slice(startIdx, endIdx);
-          let maxAbs = 0.001;
-          for (let i = 0; i < histSlice.length; i++) {
-            maxAbs = Math.max(maxAbs, Math.abs(difSlice[i]), Math.abs(deaSlice[i]), Math.abs(oscSlice[i]));
-          }
-          maxAbs *= 1.15;
-          const ySub = (v) => subTop + ((maxAbs - v) / (2 * maxAbs)) * subH;
-          const zeroY = ySub(0);
-
-          ctx.strokeStyle = 'rgba(134, 137, 147, 0.3)';
-          ctx.beginPath(); ctx.moveTo(leftPad, zeroY); ctx.lineTo(leftPad + plotW, zeroY); ctx.stroke();
-
-          oscSlice.forEach((v, i) => {
-            const y = ySub(v);
-            ctx.fillStyle = v >= 0 ? 'rgba(16, 185, 129, 0.65)' : 'rgba(239, 68, 68, 0.65)';
-            ctx.fillRect(xAt(i) - candleW / 2, Math.min(y, zeroY), candleW, Math.max(1, Math.abs(y - zeroY)));
-          });
-
-          const drawLine = (arr, color) => {
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            arr.forEach((v, i) => {
-              const x = xAt(i), y = ySub(v);
-              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-            });
-            ctx.stroke();
-          };
-          drawLine(difSlice, '#38BDF8');
-          drawLine(deaSlice, '#F59E0B');
-        } else if (state.activeSubPane === 'rsi') {
-          const rsiSlice = ind.rsi.slice(startIdx, endIdx);
-          const ySub = (v) => subTop + ((100 - v) / 100) * subH;
-
-          // 70 / 30 zone band
-          ctx.fillStyle = 'rgba(167, 139, 250, 0.08)';
-          ctx.fillRect(leftPad, ySub(70), plotW, ySub(30) - ySub(70));
-          [70, 30].forEach(lvl => {
-            ctx.strokeStyle = 'rgba(167, 139, 250, 0.35)';
-            ctx.setLineDash([3, 3]);
-            ctx.beginPath(); ctx.moveTo(leftPad, ySub(lvl)); ctx.lineTo(leftPad + plotW, ySub(lvl)); ctx.stroke();
-          });
-          ctx.setLineDash([]);
-
-          // RSI fill & curve (#A78BFA)
-          const grad = ctx.createLinearGradient(0, subTop, 0, subBottom);
-          grad.addColorStop(0, 'rgba(167, 139, 250, 0.28)');
-          grad.addColorStop(1, 'rgba(167, 139, 250, 0.0)');
-          ctx.beginPath();
-          let firstX = null, lastX = null;
-          rsiSlice.forEach((v, i) => {
-            if (v == null) return;
-            const x = xAt(i), y = ySub(v);
-            if (firstX == null) { ctx.moveTo(x, y); firstX = x; } else ctx.lineTo(x, y);
-            lastX = x;
-          });
-          ctx.strokeStyle = '#A78BFA';
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-          if (firstX != null && lastX != null) {
-            ctx.lineTo(lastX, subBottom);
-            ctx.lineTo(firstX, subBottom);
-            ctx.closePath();
-            ctx.fillStyle = grad;
-            ctx.fill();
-          }
-        } else if (state.activeSubPane === 'kd') {
-          const kSlice = ind.k.slice(startIdx, endIdx);
-          const dSlice = ind.d.slice(startIdx, endIdx);
-          const ySub = (v) => subTop + ((100 - v) / 100) * subH;
-          [80, 20].forEach(lvl => {
-            ctx.strokeStyle = 'rgba(134, 137, 147, 0.3)';
-            ctx.setLineDash([3, 3]);
-            ctx.beginPath(); ctx.moveTo(leftPad, ySub(lvl)); ctx.lineTo(leftPad + plotW, ySub(lvl)); ctx.stroke();
-          });
-          ctx.setLineDash([]);
-          const drawLine = (arr, color) => {
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            arr.forEach((v, i) => {
-              const x = xAt(i), y = ySub(v);
-              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-            });
-            ctx.stroke();
-          };
-          drawLine(kSlice, '#38BDF8');
-          drawLine(dSlice, '#F59E0B');
-        }
-
-        ctx.restore();
-
-        // Sub-pane right labels
-        ctx.fillStyle = '#6A6E7A';
-        ctx.font = '10px "JetBrains Mono", monospace';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        if (state.activeSubPane === 'rsi') {
-          ctx.fillText('70', leftPad + plotW + 6, subTop + subH * 0.3);
-          ctx.fillText('30', leftPad + plotW + 6, subTop + subH * 0.7);
-        } else if (state.activeSubPane === 'kd') {
-          ctx.fillText('80', leftPad + plotW + 6, subTop + subH * 0.2);
-          ctx.fillText('20', leftPad + plotW + 6, subTop + subH * 0.8);
-        } else if (state.activeSubPane === 'macd') {
-          ctx.fillText('0.00', leftPad + plotW + 6, subTop + subH * 0.5);
-        } else {
-          ctx.fillText('VOL', leftPad + plotW + 6, subTop + 10);
-        }
-      }
-
-      // Synchronized Crosshair & Hover Readout
+      // Synchronized Crosshair & Hover Readout (Main K-line Canvas)
       if (state.crosshairEnabled && state.hoverIndex != null && state.hoverIndex >= 0 && state.hoverIndex < totalSlots) {
         const hx = Math.round(xAt(state.hoverIndex)) + 0.5;
         ctx.save();
@@ -2132,7 +2296,6 @@
         ctx.stroke();
 
         if (!chartHoverData.isFuture) {
-          // Highlight high/low dots on the hovered candlestick
           ctx.fillStyle = '#10B981';
           ctx.beginPath(); ctx.arc(hx, yMain(chartHoverData.high), 3, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#EF4444';
@@ -2167,16 +2330,17 @@
           ctx.fillText(formatPriceShort(chartHoverData.bear, stock.currency), tipX + tipW - 8, tipY + 42);
         }
 
-        // Date pill on X axis
-        ctx.fillStyle = '#2962FF';
-        const dw = 68;
-        const dx = Math.max(leftPad, Math.min(leftPad + plotW - dw, hx - dw / 2));
-        ctx.fillRect(dx, subBottom + 1, dw, 19);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '10.5px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(dateTxt.slice(2), dx + dw / 2, subBottom + 10.5);
+        if (!hasSeparateIndicator) {
+          ctx.fillStyle = '#2962FF';
+          const dw = 68;
+          const dx = Math.max(leftPad, Math.min(leftPad + plotW - dw, hx - dw / 2));
+          ctx.fillRect(dx, subBottom + 1, dw, 19);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '10.5px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(dateTxt.slice(2), dx + dw / 2, subBottom + 10.5);
+        }
         ctx.restore();
       } else {
         const last = stock.history[stock.history.length - 1];
@@ -2191,120 +2355,320 @@
         };
       }
 
-      // Store geometry on canvas for pointer interaction
-      canvas._geom = { leftPad, plotW, totalSlots, slotW, maxPan, startIdx, histLen: histSlice.length };
+      // Store geometry on canvas for pointer interaction & synchronized bottom indicator chart
+      const sharedGeom = { leftPad, rightAxisW, plotW, totalSlots, slotW, maxPan, startIdx, endIdx, histLen: histSlice.length, histSlice, futurePts, candleW };
+      canvas._geom = sharedGeom;
+      if (hasSeparateIndicator) {
+        renderIndicatorCanvas(document.getElementById('indicator-canvas'), sharedGeom, compactMode);
+      }
       updateChartHudDOM(compactMode);
+    }
+
+    function renderIndicatorCanvas(indCanvas, geom, compactMode) {
+      if (!indCanvas || !geom) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = indCanvas.parentElement.getBoundingClientRect();
+      const width = Math.max(240, Math.floor(rect.width));
+      const height = Math.max(48, Math.floor(rect.height));
+      if (indCanvas.width !== Math.floor(width * dpr) || indCanvas.height !== Math.floor(height * dpr)) {
+        indCanvas.width = Math.floor(width * dpr);
+        indCanvas.height = Math.floor(height * dpr);
+      }
+      const ctx = indCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const ind = INDICATORS[state.selectedSymbol];
+      const { leftPad, rightAxisW, totalSlots, startIdx, endIdx, histSlice, futurePts, candleW, maxPan } = geom;
+      const plotW = Math.max(80, width - leftPad - rightAxisW);
+      const slotW = plotW / totalSlots;
+      const xAt = (slot) => leftPad + (slot + 0.5) * slotW;
+      const bottomAxisH = 18;
+      const subTop = 5;
+      const subBottom = height - bottomAxisH;
+      const subH = Math.max(24, subBottom - subTop);
+
+      ctx.fillStyle = '#0F131D';
+      ctx.fillRect(0, 0, width, height);
+
+      // Vertical date grid & shared X-axis dates
+      const xTickStep = Math.max(5, Math.floor(totalSlots / (compactMode ? 4 : 7)));
+      for (let s = 0; s < totalSlots; s += xTickStep) {
+        const x = Math.round(xAt(s)) + 0.5;
+        ctx.strokeStyle = 'rgba(42, 46, 57, 0.35)';
+        ctx.beginPath(); ctx.moveTo(x, subTop); ctx.lineTo(x, subBottom); ctx.stroke();
+
+        const dStr = s < histSlice.length ? histSlice[s].date : futurePts[s - histSlice.length].date;
+        ctx.fillStyle = '#6A6E7A';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textBaseline = 'top';
+        if (x < leftPad + 22) { ctx.textAlign = 'left'; ctx.fillText(dStr.slice(5), leftPad + 2, subBottom + 3); }
+        else if (x > leftPad + plotW - 22) { ctx.textAlign = 'right'; ctx.fillText(dStr.slice(5), leftPad + plotW - 2, subBottom + 3); }
+        else { ctx.textAlign = 'center'; ctx.fillText(dStr.slice(5), x, subBottom + 3); }
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(leftPad, subTop, plotW, subH);
+      ctx.clip();
+
+      if (state.activeSubPane === 'volume') {
+        const maxV = Math.max(...histSlice.map(b => b.volume)) || 1;
+        histSlice.forEach((b, i) => {
+          const h = (b.volume / maxV) * (subH - 4);
+          ctx.fillStyle = b.close >= b.open ? 'rgba(16, 185, 129, 0.58)' : 'rgba(239, 68, 68, 0.58)';
+          ctx.fillRect(xAt(i) - candleW / 2, subBottom - h, candleW, h);
+        });
+      } else if (state.activeSubPane === 'macd') {
+        const difSlice = ind.dif.slice(startIdx, endIdx);
+        const deaSlice = ind.dea.slice(startIdx, endIdx);
+        const oscSlice = ind.osc.slice(startIdx, endIdx);
+        let maxAbs = 0.001;
+        for (let i = 0; i < histSlice.length; i++) {
+          maxAbs = Math.max(maxAbs, Math.abs(difSlice[i]), Math.abs(deaSlice[i]), Math.abs(oscSlice[i]));
+        }
+        maxAbs *= 1.15;
+        const ySub = (v) => subTop + ((maxAbs - v) / (2 * maxAbs)) * subH;
+        const zeroY = ySub(0);
+        ctx.strokeStyle = 'rgba(134, 137, 147, 0.35)';
+        ctx.beginPath(); ctx.moveTo(leftPad, zeroY); ctx.lineTo(leftPad + plotW, zeroY); ctx.stroke();
+
+        oscSlice.forEach((v, i) => {
+          const y = ySub(v);
+          ctx.fillStyle = v >= 0 ? 'rgba(16, 185, 129, 0.68)' : 'rgba(239, 68, 68, 0.68)';
+          ctx.fillRect(xAt(i) - candleW / 2, Math.min(y, zeroY), candleW, Math.max(1, Math.abs(y - zeroY)));
+        });
+        const drawLine = (arr, color) => {
+          ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.beginPath();
+          arr.forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+          ctx.stroke();
+        };
+        drawLine(difSlice, '#38BDF8');
+        drawLine(deaSlice, '#F59E0B');
+      } else if (state.activeSubPane === 'rsi') {
+        const rsiSlice = ind.rsi.slice(startIdx, endIdx);
+        const ySub = (v) => subTop + ((100 - v) / 100) * subH;
+        ctx.fillStyle = 'rgba(167, 139, 250, 0.08)';
+        ctx.fillRect(leftPad, ySub(70), plotW, ySub(30) - ySub(70));
+        [70, 30].forEach(lvl => {
+          ctx.strokeStyle = 'rgba(167, 139, 250, 0.38)'; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(leftPad, ySub(lvl)); ctx.lineTo(leftPad + plotW, ySub(lvl)); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        const grad = ctx.createLinearGradient(0, subTop, 0, subBottom);
+        grad.addColorStop(0, 'rgba(167, 139, 250, 0.28)');
+        grad.addColorStop(1, 'rgba(167, 139, 250, 0.0)');
+        ctx.beginPath();
+        let firstX = null, lastX = null;
+        rsiSlice.forEach((v, i) => {
+          if (v == null) return;
+          const x = xAt(i), y = ySub(v);
+          if (firstX == null) { ctx.moveTo(x, y); firstX = x; } else ctx.lineTo(x, y);
+          lastX = x;
+        });
+        ctx.strokeStyle = '#A78BFA'; ctx.lineWidth = 1.5; ctx.stroke();
+        if (firstX != null && lastX != null) {
+          ctx.lineTo(lastX, subBottom); ctx.lineTo(firstX, subBottom); ctx.closePath();
+          ctx.fillStyle = grad; ctx.fill();
+        }
+      } else if (state.activeSubPane === 'kd') {
+        const kSlice = ind.k.slice(startIdx, endIdx);
+        const dSlice = ind.d.slice(startIdx, endIdx);
+        const ySub = (v) => subTop + ((100 - v) / 100) * subH;
+        [80, 20].forEach(lvl => {
+          ctx.strokeStyle = 'rgba(134, 137, 147, 0.35)'; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(leftPad, ySub(lvl)); ctx.lineTo(leftPad + plotW, ySub(lvl)); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        const drawLine = (arr, color) => {
+          ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.beginPath();
+          arr.forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+          ctx.stroke();
+        };
+        drawLine(kSlice, '#38BDF8');
+        drawLine(dSlice, '#F59E0B');
+      }
+
+      // Today divider synced with main chart
+      if (futurePts.length > 0) {
+        const xToday = Math.round(xAt(histSlice.length - 1)) + 0.5;
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(xToday, subTop); ctx.lineTo(xToday, subBottom); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+
+      // Right axis line & indicator scale labels
+      ctx.strokeStyle = '#2A2E39';
+      ctx.beginPath(); ctx.moveTo(leftPad + plotW + 0.5, 0); ctx.lineTo(leftPad + plotW + 0.5, subBottom); ctx.stroke();
+      ctx.fillStyle = '#6A6E7A';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      if (state.activeSubPane === 'rsi') {
+        ctx.fillText('70', leftPad + plotW + 6, subTop + subH * 0.3);
+        ctx.fillText('30', leftPad + plotW + 6, subTop + subH * 0.7);
+      } else if (state.activeSubPane === 'kd') {
+        ctx.fillText('80', leftPad + plotW + 6, subTop + subH * 0.2);
+        ctx.fillText('20', leftPad + plotW + 6, subTop + subH * 0.8);
+      } else if (state.activeSubPane === 'macd') {
+        ctx.fillText('0.00', leftPad + plotW + 6, subTop + subH * 0.5);
+      } else {
+        ctx.fillText('VOL', leftPad + plotW + 6, subTop + 10);
+      }
+
+      // Synchronized crosshair + X-axis hover date pill
+      if (state.crosshairEnabled && state.hoverIndex != null && state.hoverIndex >= 0 && state.hoverIndex < totalSlots) {
+        const hx = Math.round(xAt(state.hoverIndex)) + 0.5;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(209, 212, 220, 0.45)';
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(hx, subTop); ctx.lineTo(hx, subBottom); ctx.stroke();
+        ctx.setLineDash([]);
+
+        const dateTxt = state.hoverIndex < histSlice.length
+          ? histSlice[state.hoverIndex].date
+          : futurePts[state.hoverIndex - histSlice.length].date;
+        ctx.fillStyle = '#2962FF';
+        const dw = 64;
+        const dx = Math.max(leftPad, Math.min(leftPad + plotW - dw, hx - dw / 2));
+        ctx.fillRect(dx, subBottom + 1, dw, 16);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(dateTxt.slice(2), dx + dw / 2, subBottom + 9);
+        ctx.restore();
+      }
+
+      indCanvas._geom = { leftPad, plotW, totalSlots, slotW, maxPan, startIdx, histLen: histSlice.length };
     }
 
     function updateChartHudDOM(compactMode) {
       const hudEl = document.getElementById('chart-live-hud');
-      if (!hudEl || !chartHoverData) return;
+      const indReadoutEl = document.getElementById('indicator-live-readout');
       const stock = STOCKS[state.selectedSymbol];
+      const ind = INDICATORS[state.selectedSymbol];
       const h = chartHoverData;
-      if (h.isFuture) {
-        hudEl.innerHTML = `
-          <span class="text-[#868993] font-num">${h.date} 預測</span>
-          <span class="text-[#10B981] font-num">Bull ${formatPriceShort(h.bull, stock.currency)}</span>
-          <span class="text-[#94A3B8] font-num">Base ${formatPriceShort(h.base, stock.currency)}</span>
-          <span class="text-[#EF4444] font-num">Bear ${formatPriceShort(h.bear, stock.currency)}</span>
-        `;
-      } else {
-        const up = h.close >= h.open;
-        const cCls = up ? 'text-[#10B981]' : 'text-[#EF4444]';
-        let subStr = '';
-        if (state.showSubPane) {
-          if (state.activeSubPane === 'macd') {
-            subStr = `<span class="text-[#38BDF8]">DIF ${h.dif.toFixed(2)}</span> <span class="text-[#F59E0B]">DEA ${h.dea.toFixed(2)}</span> <span class="${h.osc >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'}">OSC ${h.osc.toFixed(2)}</span>`;
-          } else if (state.activeSubPane === 'rsi') {
-            subStr = `<span class="text-[#A78BFA]">RSI(14) ${h.rsi != null ? h.rsi.toFixed(1) : '—'}</span>`;
-          } else if (state.activeSubPane === 'kd') {
-            subStr = `<span class="text-[#38BDF8]">K ${h.k.toFixed(1)}</span> <span class="text-[#F59E0B]">D ${h.d.toFixed(1)}</span>`;
-          } else {
-            subStr = `<span class="text-[#868993]">VOL ${formatVolume(h.volume, stock.currency)}</span>`;
-          }
+      const toneColor = (t) => t === 'bull' ? '#10B981' : t === 'bear' ? '#EF4444' : t === 'amber' ? '#F59E0B' : '#94A3B8';
+
+      if (hudEl && h) {
+        if (h.isFuture) {
+          hudEl.innerHTML = `
+            <span class="text-[#868993] font-num">${h.date} 預測</span>
+            <span class="text-[#10B981] font-num">Bull ${formatPriceShort(h.bull, stock.currency)}</span>
+            <span class="text-[#94A3B8] font-num">Base ${formatPriceShort(h.base, stock.currency)}</span>
+            <span class="text-[#EF4444] font-num">Bear ${formatPriceShort(h.bear, stock.currency)}</span>
+          `;
+        } else {
+          const up = h.close >= h.open;
+          const cCls = up ? 'text-[#10B981]' : 'text-[#EF4444]';
+          hudEl.innerHTML = `
+            <span class="text-[#38BDF8] font-num font-semibold">${h.date}</span>
+            <span class="font-num"><span class="text-[#6A6E7A]">開</span> <span class="${cCls}">${formatPriceShort(h.open, stock.currency)}</span></span>
+            <span class="font-num"><span class="text-[#6A6E7A]">高</span> <span class="text-[#10B981]">${formatPriceShort(h.high, stock.currency)}</span></span>
+            <span class="font-num"><span class="text-[#6A6E7A]">低</span> <span class="text-[#EF4444]">${formatPriceShort(h.low, stock.currency)}</span></span>
+            <span class="font-num"><span class="text-[#6A6E7A]">收</span> <span class="${cCls}">${formatPriceShort(h.close, stock.currency)}</span></span>
+            ${state.showMA && !compactMode ? `<span class="font-num text-[#38BDF8]">MA20 ${h.ma20 ? formatPriceShort(h.ma20, stock.currency) : '—'}</span><span class="font-num text-[#F59E0B]">MA60 ${h.ma60 ? formatPriceShort(h.ma60, stock.currency) : '—'}</span>` : ''}
+          `;
         }
-        hudEl.innerHTML = `
-          <span class="text-[#38BDF8] font-num font-semibold">${h.date}</span>
-          <span class="font-num"><span class="text-[#6A6E7A]">開</span> <span class="${cCls}">${formatPriceShort(h.open, stock.currency)}</span></span>
-          <span class="font-num"><span class="text-[#6A6E7A]">高</span> <span class="text-[#10B981]">${formatPriceShort(h.high, stock.currency)}</span></span>
-          <span class="font-num"><span class="text-[#6A6E7A]">低</span> <span class="text-[#EF4444]">${formatPriceShort(h.low, stock.currency)}</span></span>
-          <span class="font-num"><span class="text-[#6A6E7A]">收</span> <span class="${cCls}">${formatPriceShort(h.close, stock.currency)}</span></span>
-          ${state.showMA && !compactMode ? `<span class="font-num text-[#38BDF8]">MA20 ${h.ma20 ? formatPriceShort(h.ma20, stock.currency) : '—'}</span><span class="font-num text-[#F59E0B]">MA60 ${h.ma60 ? formatPriceShort(h.ma60, stock.currency) : '—'}</span>` : ''}
-          ${subStr ? `<span class="font-num inline-flex items-center gap-1.5">${subStr}</span>` : ''}
-        `;
+      }
+
+      if (indReadoutEl) {
+        const useHover = h && !h.isFuture;
+        if (state.activeSubPane === 'rsi') {
+          const v = useHover && h.rsi != null ? h.rsi : ind.lastRsi;
+          indReadoutEl.innerHTML = `<span class="font-num text-[#A78BFA]">RSI ${v.toFixed(1)}</span><span class="px-1 rounded bg-[#0B0E14] font-semibold" style="color:${toneColor(ind.rsiSignal.tone)}">${ind.rsiSignal.text}</span>`;
+        } else if (state.activeSubPane === 'kd') {
+          const kv = useHover ? h.k : ind.lastK;
+          const dv = useHover ? h.d : ind.lastD;
+          indReadoutEl.innerHTML = `<span class="font-num text-[#38BDF8]">K ${kv.toFixed(1)} <span class="text-[#F59E0B]">D ${dv.toFixed(1)}</span></span><span class="px-1 rounded bg-[#0B0E14] font-semibold" style="color:${toneColor(ind.kdSignal.tone)}">${ind.kdSignal.text}</span>`;
+        } else if (state.activeSubPane === 'macd') {
+          const dif = useHover ? h.dif : ind.lastDif;
+          const osc = useHover ? h.osc : ind.lastOsc;
+          indReadoutEl.innerHTML = `<span class="font-num text-[#38BDF8]">DIF ${dif.toFixed(2)} <span class="${osc >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'}">OSC ${osc >= 0 ? '+' : ''}${osc.toFixed(2)}</span></span><span class="px-1 rounded bg-[#0B0E14] font-semibold" style="color:${toneColor(ind.macdSignal.tone)}">${ind.macdSignal.text}</span>`;
+        } else {
+          const vol = useHover ? h.volume : stock.history[stock.history.length - 1].volume;
+          indReadoutEl.innerHTML = `<span class="font-num text-[#868993]">VOL ${formatVolume(vol, stock.currency)}</span>`;
+        }
       }
     }
 
     function bindChartCanvasEvents(compactMode) {
-      const canvas = document.getElementById('superchart-canvas');
-      if (!canvas) return;
+      const mainCanvas = document.getElementById('superchart-canvas');
+      const indCanvas = document.getElementById('indicator-canvas');
+      if (!mainCanvas) return;
+      const targets = [mainCanvas, indCanvas].filter(Boolean);
       let dragging = false;
       let didDrag = false;
       let dragStartX = 0;
       let dragStartPan = 0;
-
-      const handlePointerMove = (clientX) => {
-        const g = canvas._geom;
-        if (!g) return;
-        const rect = canvas.getBoundingClientRect();
-        const x = clientX - rect.left;
-        if (dragging) {
-          const dx = x - dragStartX;
-          if (Math.abs(dx) > 4) didDrag = true;
-          const deltaSlots = Math.round(dx / g.slotW);
-          state.panOffset = Math.max(0, Math.min(g.maxPan, dragStartPan + deltaSlots));
-          renderChartCanvas(canvas, compactMode);
-          return;
-        }
-        if (x >= g.leftPad && x <= g.leftPad + g.plotW) {
-          const slot = Math.floor((x - g.leftPad) / g.slotW);
-          if (slot !== state.hoverIndex) {
-            state.hoverIndex = Math.max(0, Math.min(g.totalSlots - 1, slot));
-            renderChartCanvas(canvas, compactMode);
-          }
-        }
-      };
-
-      canvas.onmousemove = (e) => handlePointerMove(e.clientX);
-      canvas.onmouseleave = () => {
-        dragging = false;
-        state.hoverIndex = null;
-        renderChartCanvas(canvas, compactMode);
-      };
-      canvas.onmousedown = (e) => {
-        dragging = true;
-        didDrag = false;
-        dragStartX = e.clientX - canvas.getBoundingClientRect().left;
-        dragStartPan = state.panOffset;
-      };
       window.onmouseup = () => { dragging = false; };
-      canvas.onclick = (e) => {
-        if (didDrag) return;
-        const g = canvas._geom;
-        if (!g) return;
-        const x = e.clientX - canvas.getBoundingClientRect().left;
-        if (x >= g.leftPad && x <= g.leftPad + g.plotW) {
-          const slot = Math.floor((x - g.leftPad) / g.slotW);
-          if (slot >= 0 && slot < g.histLen) {
-            applyAnchorClick(g.startIdx + slot);
+
+      targets.forEach((cv, idx) => {
+        const handlePointerMove = (clientX) => {
+          const g = cv._geom || mainCanvas._geom;
+          if (!g) return;
+          const rect = cv.getBoundingClientRect();
+          const x = clientX - rect.left;
+          if (dragging) {
+            const dx = x - dragStartX;
+            if (Math.abs(dx) > 4) didDrag = true;
+            const deltaSlots = Math.round(dx / g.slotW);
+            state.panOffset = Math.max(0, Math.min(g.maxPan, dragStartPan + deltaSlots));
+            renderChartCanvas(mainCanvas, compactMode);
+            return;
           }
+          if (x >= g.leftPad && x <= g.leftPad + g.plotW) {
+            const slot = Math.floor((x - g.leftPad) / g.slotW);
+            if (slot !== state.hoverIndex) {
+              state.hoverIndex = Math.max(0, Math.min(g.totalSlots - 1, slot));
+              renderChartCanvas(mainCanvas, compactMode);
+            }
+          }
+        };
+
+        cv.onmousemove = (e) => handlePointerMove(e.clientX);
+        cv.onmouseleave = () => {
+          dragging = false;
+          state.hoverIndex = null;
+          renderChartCanvas(mainCanvas, compactMode);
+        };
+        cv.onmousedown = (e) => {
+          dragging = true;
+          didDrag = false;
+          dragStartX = e.clientX - cv.getBoundingClientRect().left;
+          dragStartPan = state.panOffset;
+        };
+        if (idx === 0) {
+          cv.onclick = (e) => {
+            if (didDrag) return;
+            const g = cv._geom;
+            if (!g) return;
+            const x = e.clientX - cv.getBoundingClientRect().left;
+            if (x >= g.leftPad && x <= g.leftPad + g.plotW) {
+              const slot = Math.floor((x - g.leftPad) / g.slotW);
+              if (slot >= 0 && slot < g.histLen) {
+                applyAnchorClick(g.startIdx + slot);
+              }
+            }
+          };
         }
-      };
-      canvas.onwheel = (e) => {
-        e.preventDefault();
-        const delta = e.deltaY > 0 ? 6 : -6;
-        state.visibleBars = Math.max(24, Math.min(88, state.visibleBars + delta));
-        renderChartCanvas(canvas, compactMode);
-      };
-      canvas.ontouchstart = (e) => {
-        if (e.touches.length === 1) handlePointerMove(e.touches[0].clientX);
-      };
-      canvas.ontouchmove = (e) => {
-        if (e.touches.length === 1) {
+        cv.onwheel = (e) => {
           e.preventDefault();
-          handlePointerMove(e.touches[0].clientX);
-        }
-      };
+          const delta = e.deltaY > 0 ? 6 : -6;
+          state.visibleBars = Math.max(24, Math.min(88, state.visibleBars + delta));
+          renderChartCanvas(mainCanvas, compactMode);
+        };
+        cv.ontouchstart = (e) => {
+          if (e.touches.length === 1) handlePointerMove(e.touches[0].clientX);
+        };
+        cv.ontouchmove = (e) => {
+          if (e.touches.length === 1) {
+            e.preventDefault();
+            handlePointerMove(e.touches[0].clientX);
+          }
+        };
+      });
     }
 
     /* =====================================================================
@@ -2505,30 +2869,38 @@
             </div>
           `}
 
+          <!-- Chart 1: Main K-line & 3-Scenario Fan Canvas -->
           <div class="flex-1 min-h-0 w-full relative overflow-hidden">
             <canvas id="superchart-canvas" class="block absolute inset-0 w-full h-full touch-none cursor-crosshair"></canvas>
           </div>
-            </div>
-          </div>
 
-          <!-- Chart Bottom Quick Sub-pane Bar -->
-          <div class="shrink-0 h-8 px-2 border-t border-[#2A2E39] bg-[#131722] flex items-center justify-between gap-1.5 text-xs">
-            <div class="flex items-center gap-1 min-w-0 overflow-x-auto">
-              ${!compactMode ? `<span class="text-[11px] text-[#6A6E7A] mr-1 hidden sm:inline shrink-0">副圖指標</span>` : ''}
-              ${[
-                { id: 'macd', label: compactMode ? 'MACD' : 'MACD(12,26,9)' },
-                { id: 'rsi', label: compactMode ? 'RSI' : 'RSI(14)' },
-                { id: 'kd', label: compactMode ? 'KD' : 'KD(9,3,3)' },
-                { id: 'volume', label: compactMode ? 'VOL' : '成交量 VOL' }
-              ].map(sp => {
-                const active = state.showSubPane && state.activeSubPane === sp.id;
-                return `<button data-action="set-subpane" data-subpane="${sp.id}" data-testid="subpane-${sp.id}" class="px-1.5 sm:px-2 py-0.5 rounded text-[11px] font-num whitespace-nowrap shrink-0 transition-colors ${active ? 'bg-[#2962FF]/20 text-[#38BDF8] border border-[#2962FF]/50' : 'text-[#868993] hover:text-[#D1D4DC] hover:bg-[#1E222D] border border-transparent'}">${sp.label}</button>`;
-              }).join('')}
+          <!-- Chart 2: Separated Pinned Bottom Indicator Banner (MACD / RSI / KD / VOL) -->
+          <div data-testid="pinned-indicator-banner" class="shrink-0 border-t-2 border-[#2A2E39] bg-[#0F131D] flex flex-col">
+            <div class="shrink-0 h-7 px-2 border-b border-[#2A2E39] bg-[#131722] flex items-center justify-between gap-1.5 text-xs">
+              <div class="flex items-center gap-1 min-w-0 overflow-x-auto">
+                ${[
+                  { id: 'macd', label: compactMode ? 'MACD' : 'MACD(12,26,9)' },
+                  { id: 'rsi', label: compactMode ? 'RSI' : 'RSI(14)' },
+                  { id: 'kd', label: compactMode ? 'KD' : 'KD(9,3,3)' },
+                  { id: 'volume', label: compactMode ? 'VOL' : '成交量 VOL' }
+                ].map(sp => {
+                  const active = state.showSubPane && state.activeSubPane === sp.id;
+                  return `<button data-action="set-subpane" data-subpane="${sp.id}" data-testid="subpane-${sp.id}" class="px-1.5 sm:px-2 py-0.5 rounded text-[11px] font-num whitespace-nowrap shrink-0 transition-colors ${active ? 'bg-[#2962FF]/20 text-[#38BDF8] border border-[#2962FF]/50' : 'text-[#868993] hover:text-[#D1D4DC] hover:bg-[#1E222D] border border-transparent'}">${sp.label}</button>`;
+                }).join('')}
+                <div id="indicator-live-readout" data-testid="pinned-indicator-readout" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] pl-1.5 ml-1 border-l border-[#2A2E39] whitespace-nowrap"></div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0 pl-1 border-l border-[#2A2E39]">
+                <button data-action="toggle-layer" data-layer="showMA" class="px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap ${state.showMA ? 'text-[#38BDF8] bg-[#1E222D]' : 'text-[#6A6E7A] hover:text-[#D1D4DC]'}">MA</button>
+                <button data-action="toggle-layer" data-layer="showSupport" class="px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap ${state.showSupport ? 'text-[#F59E0B] bg-[#1E222D]' : 'text-[#6A6E7A] hover:text-[#D1D4DC]'}">支撐</button>
+                <button data-action="toggle-layer" data-layer="showFanBands" class="px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap ${state.showFanBands ? 'text-[#10B981] bg-[#1E222D]' : 'text-[#6A6E7A] hover:text-[#D1D4DC]'}">扇形</button>
+              </div>
             </div>
-            <div class="flex items-center gap-1 shrink-0 pl-1 border-l border-[#2A2E39]">
-              <button data-action="toggle-layer" data-layer="showMA" class="px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap ${state.showMA ? 'text-[#38BDF8] bg-[#1E222D]' : 'text-[#6A6E7A] hover:text-[#D1D4DC]'}">MA</button>
-              <button data-action="toggle-layer" data-layer="showSupport" class="px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap ${state.showSupport ? 'text-[#F59E0B] bg-[#1E222D]' : 'text-[#6A6E7A] hover:text-[#D1D4DC]'}">支撐</button>
-              <button data-action="toggle-layer" data-layer="showFanBands" class="px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap ${state.showFanBands ? 'text-[#10B981] bg-[#1E222D]' : 'text-[#6A6E7A] hover:text-[#D1D4DC]'}">扇形</button>
+            ${state.showSubPane ? `
+              <div class="shrink-0 w-full relative overflow-hidden ${compactMode ? 'h-[62px]' : 'h-[86px]'}">
+                <canvas id="indicator-canvas" data-testid="pinned-indicator-canvas" class="block absolute inset-0 w-full h-full touch-none cursor-crosshair"></canvas>
+              </div>
+            ` : ''}
+          </div>
             </div>
           </div>
         </div>
@@ -2682,7 +3054,7 @@
       const largeNet = cf.largeInflow - cf.largeOutflow;
       const retailNet = cf.retailInflow - cf.retailOutflow;
       const segments = [
-        { label: '大戶流入', val: cf.largeInflow, color: '#10B981' },
+        { label: '大戶買入', val: cf.largeInflow, color: '#10B981' },
         { label: '大戶流出', val: cf.largeOutflow, color: '#EF4444' },
         { label: '散戶流入', val: cf.retailInflow, color: '#38BDF8' },
         { label: '散戶流出', val: cf.retailOutflow, color: '#F59E0B' }
@@ -2809,7 +3181,7 @@
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold text-[#D1D4DC] whitespace-nowrap">大戶資金佔比</span>
               <div class="inline-flex rounded bg-[#0B0E14] p-0.5 border border-[#2A2E39] text-[10.5px]">
-                <button data-action="set-cf-view" data-view="inflow" data-testid="ob-view-inflow" class="px-1.5 py-0.5 rounded whitespace-nowrap ${state.capitalFlowView === 'inflow' ? 'bg-[#10B981]/25 text-[#10B981]' : 'text-[#868993]'}">大戶流入</button>
+                <button data-action="set-cf-view" data-view="inflow" data-testid="ob-view-inflow" class="px-1.5 py-0.5 rounded whitespace-nowrap ${state.capitalFlowView === 'inflow' ? 'bg-[#10B981]/25 text-[#10B981]' : 'text-[#868993]'}">大戶買入</button>
                 <button data-action="set-cf-view" data-view="outflow" data-testid="ob-view-outflow" class="px-1.5 py-0.5 rounded whitespace-nowrap ${state.capitalFlowView === 'outflow' ? 'bg-[#EF4444]/25 text-[#EF4444]' : 'text-[#868993]'}">大戶流出</button>
                 <button data-action="set-cf-view" data-view="overview" data-testid="ob-view-book" class="px-1.5 py-0.5 rounded whitespace-nowrap ${state.capitalFlowView === 'overview' ? 'bg-[#2962FF] text-white' : 'text-[#868993]'}">總覽</button>
               </div>
@@ -2873,7 +3245,7 @@
               return `
                 <div data-testid="major-holders-panel" class="space-y-1.5">
                   <div class="flex items-center justify-between text-[11px] text-[#868993]">
-                    <span>${isIn ? '各主力買入佔「總大戶流入」比例' : '各主力賣出佔「總大戶流出」比例'}</span>
+                    <span>${isIn ? '各主力買入佔「總大戶買入」比例' : '各主力賣出佔「總大戶流出」比例'}</span>
                     <span class="font-num font-bold" style="color:${col}">${sign}${total.toFixed(1)}${cf.unit} (100%)</span>
                   </div>
                   ${rows.map((r, idx) => `
@@ -3694,8 +4066,8 @@
             <span class="text-[11px] font-num text-[#868993]">信心 ${resolveHorizonForecast(stock, state.horizon, state.customDays).confidence.total.toFixed(0)}</span>
           </div>
 
-          <!-- PINNED Superchart (always stays visible across all judgment tabs!) -->
-          <section data-testid="pinned-chart-section" class="${isChartFocus ? 'flex-1 min-h-0' : 'shrink-0 h-[270px] border-b border-[#2A2E39]'} overflow-hidden">
+          <!-- PINNED Superchart + Separate Bottom Indicator Banner (always stays visible across all judgment tabs!) -->
+          <section data-testid="pinned-chart-section" class="${isChartFocus ? 'flex-1 min-h-0' : 'shrink-0 h-[296px] border-b border-[#2A2E39]'} overflow-hidden">
             ${renderChartPanel(true)}
           </section>
 
