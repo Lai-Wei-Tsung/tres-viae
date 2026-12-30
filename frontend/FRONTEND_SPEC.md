@@ -1,10 +1,10 @@
 ---
 project: Tres Viae (三種可能，一個決策) — Frontend Web Application
 doc_type: Unified Frontend Specification & Development Recommendations (Single Source of Truth, Human & AI Readable)
-version: 1.4.8
+version: 1.4.9
 created_at: 2026-12-24 22:35:19 +08:00
-last_updated_at: 2026-12-30 10:14:00 +08:00
-revision_category: "[頁面修正] 手機版大戶流入／流出佔比即見與 445px 無裁切排版修正（分支隔離）"
+last_updated_at: 2026-12-30 10:23:30 +08:00
+revision_category: "[頁面修正] 手機版恢復 RSI(14)、MACD(12,26,9)、KD(9,3,3) 副圖與技術指標分析分頁（分支隔離）"
 tracking_scope: FRONTEND_ONLY
 excluded_scope:
   - Backend Python source (src/, tests/, pyproject.toml)
@@ -274,11 +274,12 @@ frontend/
 | `2026-12-30 09:32:30` | `[開發功能]` | 另開獨立分支 `feat/chart-drawing-tools`（不動 `fontend-dev` 原版），於桌機／平板／手機圖表左側欄位實作 P0 與 P1 五項工具：多頭倉位（一鍵帶入 AI 目標算風報比與期望值）、空頭倉位、錨定 VWAP（點 K 線重設錨點）、錨定成交量分佈圖（POC 與 70% VA，標註日線估算）與固定範圍成交量分佈圖（兩點選區間），並新增 `frontend/tests/test_chart_tools.py`，合計 33 項 Playwright 測試全數通過。 |
 | `2026-12-30 09:49:00` | `[開發功能]` | 於「盤口資金」新增**大戶流入明細**與**大戶流出明細**檢視（台股呈現外資／投信／主力分點席次、美股呈現機構／投行／造市商席次），顯示各主力買入／賣出金額與佔總大戶流入／流出之百分比（精準加總恆等於 `100.0%`）；新增 3 項 Playwright 驗證，合計 36 項測試全數通過。 |
 | `2026-12-30 10:14:00` | `[頁面修正]` | 修正手機版未能察看大戶流入／流出佔比之問題：(1) 手機內嵌版（`tres_viae_mobile_embed.html`）預設開啟「盤口資金 → 大戶流入」並改採單列橫向進度條與精簡間距，整頁高度嚴格控制在 `<= 445px`（避免遭 450px 行動端容器裁切），可一鍵切換「大戶流入／大戶流出／五檔盤口」；(2) 完整工作站（`tres_viae_frontend.html`）手機版預設開啟「盤口資金」且將「大戶資金佔比」卡片置頂顯示於首屏；強化 Playwright 視窗像素高度與無裁切斷言，36 項測試全數通過。 |
+| `2026-12-30 10:23:30` | `[頁面修正]` | 恢復手機版 RSI(14)、MACD(12,26,9)、KD(9,3,3) 技術指標分析：(1) 手機內嵌版（`tres_viae_mobile_embed.html`）新增 Wilder RSI(14)、MACD(12,26,9) 與台股 KD(9,3,3) 即時運算，於常駐 K 線圖下方整合即時副圖與零高度成本之 `MACD / RSI / KD` 快速切換鍵，並新增第 4 分頁「**技術指標**」（顯示數值、多空訊號與 20D／60D 支撐，整頁仍維持 `<= 445px` 無裁切）；(2) 完整工作站（`tres_viae_frontend.html`）手機版將「即時技術指標矩陣」上移至「大戶資金佔比」正下方；新增 3 項 Playwright 測試，合計 39 項測試全數通過。 |
 
 ---
 
 <!-- [REVISION FOOTER TIMESTAMP] -->
-> **修正結尾時間戳記**：`2026-12-30 10:14:00 +08:00`
-> **本版文件屬性**：`[頁面修正]` 手機版大戶流入／流出佔比即見與無裁切優化 ＋ 圖表左側欄位 P0/P1 工具（分支 `feat/chart-drawing-tools`）＋ Playwright 36 項測試 ＋ `[開發建議]` 待新增功能 #001
+> **修正結尾時間戳記**：`2026-12-30 10:23:30 +08:00`
+> **本版文件屬性**：`[頁面修正]` 手機版恢復 RSI／MACD／KD 副圖與技術指標分析 ＋ 大戶流入／流出佔比即見 ＋ 圖表左側欄位 P0/P1 工具（分支 `feat/chart-drawing-tools`）＋ Playwright 39 項測試 ＋ `[開發建議]` 待新增功能 #001
 > **追蹤範圍聲明**：本檔案 `docs/FRONTEND_SPEC.md` **僅追蹤前端頁面與前端業務邏輯修訂，嚴禁寫入後端修訂紀錄**（後端請獨立維護於既有後端文件），以避免前後端功能追蹤衝突。
 > **單一來源確認**：本檔案為目前唯一有效之前端開發與建議文件（本機 `frontend/FRONTEND_SPEC.md` 與 `docs/FRONTEND_SPEC.md` 同步一致），未另行散落其他待辦或規格檔案。後續協作與 AI 讀取／更新時請一律於本檔案同步維護，並更新開頭與結尾時間戳記。

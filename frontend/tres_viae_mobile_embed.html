@@ -310,6 +310,109 @@
       };
     }
 
+    function computeEMA(vals, period) {
+      const k = 2 / (period + 1);
+      const out = new Array(vals.length);
+      let prev = vals[0];
+      out[0] = prev;
+      for (let i = 1; i < vals.length; i++) {
+        prev = vals[i] * k + prev * (1 - k);
+        out[i] = prev;
+      }
+      return out;
+    }
+
+    function computeIndicators(bars) {
+      const closes = bars.map(b => b.c);
+      const n = bars.length;
+
+      // RSI(14) Wilder Smoothing
+      const rsi = new Array(n).fill(50);
+      let avgGain = 0, avgLoss = 0;
+      const p = 14;
+      for (let i = 1; i < n; i++) {
+        const diff = closes[i] - closes[i - 1];
+        const gain = diff > 0 ? diff : 0;
+        const loss = diff < 0 ? -diff : 0;
+        if (i <= p) {
+          avgGain += gain;
+          avgLoss += loss;
+          if (i === p) {
+            avgGain /= p;
+            avgLoss /= p;
+            const rs = avgLoss === 0 ? 100 : avgGain / avgLoss;
+            rsi[i] = 100 - 100 / (1 + rs);
+          }
+        } else {
+          avgGain = (avgGain * (p - 1) + gain) / p;
+          avgLoss = (avgLoss * (p - 1) + loss) / p;
+          const rs = avgLoss === 0 ? 100 : avgGain / avgLoss;
+          rsi[i] = 100 - 100 / (1 + rs);
+        }
+      }
+      const lastRsi = rsi[n - 1];
+      const rsiSignal = lastRsi >= 70 ? { text: '超買警戒', tone: 'bear' }
+        : lastRsi >= 55 ? { text: '偏多強勢', tone: 'bull' }
+        : lastRsi >= 45 ? { text: '多空平衡', tone: 'base' }
+        : lastRsi >= 30 ? { text: '偏弱整理', tone: 'amber' }
+        : { text: '超賣反彈', tone: 'bull' };
+
+      // MACD(12, 26, 9)
+      const ema12 = computeEMA(closes, 12);
+      const ema26 = computeEMA(closes, 26);
+      const dif = ema12.map((v, i) => v - ema26[i]);
+      const dea = computeEMA(dif, 9);
+      const osc = dif.map((v, i) => (v - dea[i]) * 2);
+      const lastOsc = osc[n - 1];
+      const prevOsc = osc[n - 2];
+      let macdSignal = { text: '動能收斂', tone: 'base' };
+      if (prevOsc <= 0 && lastOsc > 0) macdSignal = { text: '黃金交叉', tone: 'bull' };
+      else if (prevOsc >= 0 && lastOsc < 0) macdSignal = { text: '死亡交叉', tone: 'bear' };
+      else if (lastOsc > 0 && lastOsc >= prevOsc) macdSignal = { text: '多方擴張', tone: 'bull' };
+      else if (lastOsc > 0) macdSignal = { text: '高檔收斂', tone: 'amber' };
+      else if (lastOsc < 0 && lastOsc <= prevOsc) macdSignal = { text: '空方擴張', tone: 'bear' };
+      else macdSignal = { text: '低檔收斂', tone: 'amber' };
+
+      // KD(9, 3, 3) Taiwan Standard
+      const kArr = new Array(n).fill(50);
+      const dArr = new Array(n).fill(50);
+      for (let i = 0; i < n; i++) {
+        const start = Math.max(0, i - 8);
+        let hi = -Infinity, lo = Infinity;
+        for (let j = start; j <= i; j++) {
+          if (bars[j].h > hi) hi = bars[j].h;
+          if (bars[j].l < lo) lo = bars[j].l;
+        }
+        const rsv = hi === lo ? 50 : ((bars[i].c - lo) / (hi - lo)) * 100;
+        const prevK = i === 0 ? 50 : kArr[i - 1];
+        const prevD = i === 0 ? 50 : dArr[i - 1];
+        kArr[i] = (2 / 3) * prevK + (1 / 3) * rsv;
+        dArr[i] = (2 / 3) * prevD + (1 / 3) * kArr[i];
+      }
+      const lastK = kArr[n - 1], lastD = dArr[n - 1];
+      const prevK = kArr[n - 2], prevD = dArr[n - 2];
+      let kdSignal = { text: '中性區間', tone: 'base' };
+      if (lastK >= 80 && lastD >= 80) kdSignal = { text: '高檔鈍化', tone: 'amber' };
+      else if (lastK <= 20 && lastD <= 20) kdSignal = { text: '低檔超賣', tone: 'bull' };
+      else if (prevK <= prevD && lastK > lastD) kdSignal = { text: '黃金交叉', tone: 'bull' };
+      else if (prevK >= prevD && lastK < lastD) kdSignal = { text: '死亡交叉', tone: 'bear' };
+      else if (lastK > lastD) kdSignal = { text: '多方排列', tone: 'bull' };
+      else kdSignal = { text: '空方排列', tone: 'bear' };
+
+      const sup20 = Math.min(...bars.slice(-20).map(b => b.l));
+      const sup60 = Math.min(...bars.map(b => b.l));
+
+      return {
+        rsi, lastRsi, rsiSignal,
+        dif, dea, osc, lastDif: dif[n - 1], lastDea: dea[n - 1], lastOsc, macdSignal,
+        k: kArr, d: dArr, lastK, lastD, kdSignal,
+        sup20, sup60
+      };
+    }
+
+    const INDICATORS = {};
+    Object.values(STOCKS).forEach(st => { INDICATORS[st.symbol] = computeIndicators(st.bars); });
+
     function computeHolderShares(list, total) {
       if (!list || !list.length || !total) return [];
       const rows = list.map(item => ({
@@ -324,8 +427,9 @@
     const state = {
       symbol: '2330.TW',
       horizon: '1M',
-      tab: 'orderbook',
+      tab: 'orderbook', // 'ai' | 'orderbook' | 'tech' | 'chips'
       obView: 'inflow', // 'inflow' | 'outflow' | 'book'
+      subPane: 'macd', // 'macd' | 'rsi' | 'kd'
       scenario: null,
       watchlist: ['2330.TW', 'NVDA'],
       searchOpen: false,
@@ -409,13 +513,20 @@
       const hud = document.getElementById('m-candle-hud');
       if (!hud) return;
       const s = STOCKS[state.symbol];
+      const ind = INDICATORS[state.symbol];
+      const subBadge = state.subPane === 'rsi'
+        ? `<span class="font-num text-[#A78BFA] ml-auto">RSI ${ind.lastRsi.toFixed(1)}</span>`
+        : state.subPane === 'kd'
+        ? `<span class="font-num text-[#38BDF8] ml-auto">K${ind.lastK.toFixed(0)}/D${ind.lastD.toFixed(0)}</span>`
+        : `<span class="font-num ml-auto ${ind.lastOsc >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'}">OSC ${ind.lastOsc >= 0 ? '+' : ''}${ind.lastOsc.toFixed(1)}</span>`;
+
       if (!info) {
         const last = s.bars[s.bars.length - 1];
         hud.innerHTML = `
-          <span class="text-[#868993] font-num">${last.date}</span>
+          <span class="text-[#868993] font-num">${last.date.slice(5)}</span>
           <span class="font-num"><span class="text-[#6A6E7A]">高</span> <span class="text-[#10B981]">${fmtS(last.h, s.currency)}</span></span>
           <span class="font-num"><span class="text-[#6A6E7A]">低</span> <span class="text-[#EF4444]">${fmtS(last.l, s.currency)}</span></span>
-          <span class="text-[10px] text-[#6A6E7A] ml-auto">滑動查價／點K線錨定</span>
+          ${subBadge}
         `;
       } else if (info.isFuture) {
         hud.innerHTML = `
@@ -518,7 +629,7 @@
       const canvas = document.getElementById('m-chart');
       if (!canvas) return;
       const w = canvas.parentElement.clientWidth || 300;
-      const h = 120;
+      const h = 130;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -528,6 +639,7 @@
 
       const s = STOCKS[state.symbol];
       const hz = s.horizons[state.horizon];
+      const ind = INDICATORS[state.symbol];
       const tools = getTools(state.symbol);
       const bars = s.bars;
       const steps = 16;
@@ -543,9 +655,11 @@
         });
       }
 
-      const padL = 6, padR = 52, padT = 6, padB = 14;
+      const padL = 6, padR = 52, padT = 4, padB = 12;
+      const subGap = 4, subH = 28;
       const plotW = w - padL - padR;
-      const plotH = h - padT - padB;
+      const plotH = h - padT - padB - subGap - subH;
+      const subTop = padT + plotH + subGap;
       let minP = Infinity, maxP = -Infinity;
       bars.forEach(b => { minP = Math.min(minP, b.l); maxP = Math.max(maxP, b.h); });
       traj.forEach(p => { minP = Math.min(minP, p.bear); maxP = Math.max(maxP, p.bull); });
@@ -565,8 +679,8 @@
       // Grid
       ctx.strokeStyle = 'rgba(42,46,57,0.5)';
       ctx.lineWidth = 1;
-      for (let i = 0; i <= 3; i++) {
-        const y = Math.round(padT + (plotH / 3) * i) + 0.5;
+      for (let i = 0; i <= 2; i++) {
+        const y = Math.round(padT + (plotH / 2) * i) + 0.5;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
       }
 
@@ -576,10 +690,10 @@
         const x = xAt(i);
         const dStr = i < bars.length ? bars[i].date : traj[i - bars.length].date;
         ctx.fillStyle = '#6A6E7A';
-        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.font = '9.5px "JetBrains Mono", monospace';
         ctx.textBaseline = 'top';
         ctx.textAlign = x < padL + 20 ? 'left' : x > padL + plotW - 20 ? 'right' : 'center';
-        ctx.fillText(dStr.slice(5), x < padL + 20 ? padL + 2 : x, h - padB + 3);
+        ctx.fillText(dStr.slice(5), x < padL + 20 ? padL + 2 : x, h - padB + 2);
       }
 
       // Clip plot area
@@ -790,12 +904,69 @@
       // Vertical divider
       ctx.save();
       ctx.strokeStyle = 'rgba(148,163,184,0.55)'; ctx.setLineDash([3, 3]);
-      ctx.beginPath(); ctx.moveTo(x0, padT); ctx.lineTo(x0, h - padB); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x0, padT); ctx.lineTo(x0, padT + plotH); ctx.stroke();
       ctx.restore();
 
       ctx.restore(); // end clip
 
-      // Right axis line & price flags
+      // --- LIVE INDICATOR SUB-PANE (MACD / RSI / KD) ---
+      ctx.strokeStyle = '#2A2E39';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, subTop - 2.5); ctx.lineTo(w, subTop - 2.5); ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(padL, subTop, plotW, subH);
+      ctx.clip();
+
+      if (state.subPane === 'macd') {
+        let maxAbs = 0.01;
+        for (let i = 0; i < bars.length; i++) {
+          maxAbs = Math.max(maxAbs, Math.abs(ind.dif[i]), Math.abs(ind.dea[i]), Math.abs(ind.osc[i]));
+        }
+        const ySub = v => subTop + subH / 2 - (v / (maxAbs * 1.15)) * (subH / 2 - 2);
+        const yZero = ySub(0);
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+        ctx.beginPath(); ctx.moveTo(padL, yZero); ctx.lineTo(padL + plotW, yZero); ctx.stroke();
+        // OSC histogram
+        bars.forEach((_, i) => {
+          const v = ind.osc[i];
+          const x = xAt(i), y = ySub(v);
+          ctx.fillStyle = v >= 0 ? 'rgba(16,185,129,0.65)' : 'rgba(239,68,68,0.65)';
+          ctx.fillRect(x - cw / 2, Math.min(yZero, y), cw, Math.max(1, Math.abs(y - yZero)));
+        });
+        // DIF (#38BDF8) & DEA (#F59E0B)
+        [['dif', '#38BDF8'], ['dea', '#F59E0B']].forEach(([k, col]) => {
+          ctx.strokeStyle = col; ctx.lineWidth = 1.1; ctx.beginPath();
+          ind[k].forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+          ctx.stroke();
+        });
+      } else if (state.subPane === 'rsi') {
+        const ySub = v => subTop + ((100 - v) / 100) * subH;
+        [70, 30].forEach(lvl => {
+          ctx.strokeStyle = 'rgba(167,139,250,0.35)'; ctx.setLineDash([2, 2]);
+          ctx.beginPath(); ctx.moveTo(padL, ySub(lvl)); ctx.lineTo(padL + plotW, ySub(lvl)); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#A78BFA'; ctx.lineWidth = 1.3; ctx.beginPath();
+        ind.rsi.forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+      } else {
+        const ySub = v => subTop + ((100 - v) / 100) * subH;
+        [80, 20].forEach(lvl => {
+          ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.setLineDash([2, 2]);
+          ctx.beginPath(); ctx.moveTo(padL, ySub(lvl)); ctx.lineTo(padL + plotW, ySub(lvl)); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        [['k', '#38BDF8'], ['d', '#F59E0B']].forEach(([k, col]) => {
+          ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath();
+          ind[k].forEach((v, i) => { const x = xAt(i), y = ySub(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+          ctx.stroke();
+        });
+      }
+      ctx.restore();
+
+      // Right axis line & price flags (clamped inside main K-line plot)
       ctx.strokeStyle = '#2A2E39';
       ctx.beginPath(); ctx.moveTo(padL + plotW + 0.5, 0); ctx.lineTo(padL + plotW + 0.5, h - padB); ctx.stroke();
       const flags = [
@@ -808,17 +979,32 @@
         const av = computeAnchoredVWAP(bars, tools.avwap.anchorIdx);
         flags.push({ v: av.current, bg: '#F59E0B', fg: '#0B0E14' });
       }
-      const placed = flags.map(f => ({ ...f, y: Math.max(padT + 8, Math.min(h - padB - 8, yAt(f.v))) })).sort((a, b) => a.y - b.y);
-      for (let i = 1; i < placed.length; i++) if (placed[i].y - placed[i - 1].y < 15.5) placed[i].y = placed[i - 1].y + 15.5;
+      const maxFlagY = padT + plotH - 7;
+      const placed = flags.map(f => ({ ...f, y: Math.max(padT + 7, Math.min(maxFlagY, yAt(f.v))) })).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < placed.length; i++) if (placed[i].y - placed[i - 1].y < 14) placed[i].y = placed[i - 1].y + 14;
       placed.forEach(f => {
-        const y = Math.min(h - padB - 8, f.y);
+        const y = Math.min(maxFlagY, f.y);
         ctx.fillStyle = f.bg;
-        ctx.fillRect(padL + plotW + 2, y - 7.5, padR - 4, 15);
+        ctx.fillRect(padL + plotW + 2, y - 6.5, padR - 4, 13);
         ctx.fillStyle = f.fg;
-        ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
+        ctx.font = 'bold 9px "JetBrains Mono", monospace';
         ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
         ctx.fillText(fmtS(f.v, s.currency), padL + plotW + 5, y + 0.5);
       });
+
+      // Right axis indicator badge in sub-pane
+      ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      if (state.subPane === 'rsi') {
+        ctx.fillStyle = '#A78BFA';
+        ctx.fillText(`RSI ${ind.lastRsi.toFixed(0)}`, padL + plotW + 4, subTop + subH / 2);
+      } else if (state.subPane === 'kd') {
+        ctx.fillStyle = '#38BDF8';
+        ctx.fillText(`K${ind.lastK.toFixed(0)} D${ind.lastD.toFixed(0)}`, padL + plotW + 4, subTop + subH / 2);
+      } else {
+        ctx.fillStyle = ind.lastOsc >= 0 ? '#10B981' : '#EF4444';
+        ctx.fillText(`${ind.lastOsc >= 0 ? '+' : ''}${ind.lastOsc.toFixed(1)}`, padL + plotW + 4, subTop + subH / 2);
+      }
 
       // Crosshair & Floating K-line Tooltip (Date + High + Low)
       let hoveredInfo = null;
@@ -1151,6 +1337,52 @@
             </div>
           </div>
         `;
+      } else if (state.tab === 'tech') {
+        const ind = INDICATORS[state.symbol];
+        const toneColor = (t) => t === 'bull' ? '#10B981' : t === 'bear' ? '#EF4444' : t === 'amber' ? '#F59E0B' : '#94A3B8';
+        const cards = [
+          {
+            id: 'macd', title: 'MACD (12, 26, 9)',
+            val: `DIF ${ind.lastDif.toFixed(2)} / DEA ${ind.lastDea.toFixed(2)} / OSC ${ind.lastOsc >= 0 ? '+' : ''}${ind.lastOsc.toFixed(2)}`,
+            sig: ind.macdSignal
+          },
+          {
+            id: 'rsi', title: 'RSI (14) Wilder',
+            val: `RSI ${ind.lastRsi.toFixed(2)}（70 超買 / 30 超賣）`,
+            sig: ind.rsiSignal
+          },
+          {
+            id: 'kd', title: 'KD (9, 3, 3) 台股公式',
+            val: `K ${ind.lastK.toFixed(1)} / D ${ind.lastD.toFixed(1)}`,
+            sig: ind.kdSignal
+          }
+        ];
+        return `
+          <div data-testid="tech-indicators-panel" class="px-1.5 py-1 space-y-1 bg-[#0B0E14]">
+            <div class="space-y-1">
+              ${cards.map(m => {
+                const active = state.subPane === m.id;
+                return `
+                  <button data-act="subpane" data-val="${m.id}" data-testid="tech-card-${m.id}"
+                    class="w-full text-left px-2 py-1 rounded border transition-colors ${active ? 'bg-[#1E222D] border-[#2962FF]' : 'bg-[#181C27] border-[#2A2E39]'}">
+                    <div class="flex items-center justify-between gap-1 text-[10.5px] leading-tight">
+                      <span class="font-semibold text-[#D1D4DC]">${m.title}</span>
+                      <span class="text-[10px] font-semibold px-1.5 py-[1px] rounded bg-[#0B0E14]" style="color:${toneColor(m.sig.tone)}">${m.sig.text}</span>
+                    </div>
+                    <div class="font-num text-[10px] text-[#868993] mt-0.5 flex items-center justify-between">
+                      <span>${m.val}</span>
+                      <span class="text-[9px] ${active ? 'text-[#38BDF8]' : 'text-[#6A6E7A]'}">${active ? '副圖顯示中' : '點切換副圖'}</span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex items-center justify-between px-2 py-0.5 rounded bg-[#131722] border border-[#2A2E39] text-[10px] font-num">
+              <span><span class="text-[#6A6E7A]">20D 支撐</span> <span class="text-[#38BDF8] font-semibold">${fmtS(ind.sup20, s.currency)}</span></span>
+              <span><span class="text-[#6A6E7A]">60D 支撐</span> <span class="text-[#F59E0B] font-semibold">${fmtS(ind.sup60, s.currency)}</span></span>
+            </div>
+          </div>
+        `;
       } else {
         const max5 = Math.max(...s.inst5d.map(x => Math.abs(x[1])), 1);
         return `
@@ -1244,22 +1476,28 @@
           </div>
         </div>
 
-        <!-- PINNED CHART SECTION WITH LEFT DRAWING TOOL RAIL (P0 + P1) -->
+        <!-- PINNED CHART SECTION WITH LEFT DRAWING TOOL RAIL (P0 + P1) + LIVE MACD/RSI/KD SUB-PANE -->
         <div data-testid="pinned-chart-section" class="flex bg-[#131722] border-b border-[#2A2E39]">
           ${renderLeftChartRail()}
           <div class="flex-1 min-w-0 p-1 space-y-0.5">
             <div id="m-candle-hud" class="px-1.5 py-[1px] rounded bg-[#181C27] border border-[#2A2E39] flex items-center gap-1.5 text-[10px]"></div>
             ${renderActiveToolBar()}
-            <div class="w-full rounded overflow-hidden border border-[#2A2E39]">
+            <div class="relative w-full rounded overflow-hidden border border-[#2A2E39]">
               <canvas id="m-chart" data-testid="pinned-chart-canvas" class="block w-full touch-none cursor-crosshair"></canvas>
+              <div class="absolute bottom-[13px] left-1 z-10 inline-flex items-center gap-0.5 bg-[#0B0E14]/85 border border-[#2A2E39] rounded px-0.5 py-[1px]">
+                ${[['macd', 'MACD'], ['rsi', 'RSI'], ['kd', 'KD']].map(([id, lbl]) => `
+                  <button data-act="subpane" data-val="${id}" data-testid="subpane-${id}"
+                    class="px-1 py-0 rounded text-[8.5px] font-num leading-tight ${state.subPane === id ? 'bg-[#2962FF] text-white font-bold' : 'text-[#868993] hover:text-[#D1D4DC]'}">${lbl}</button>
+                `).join('')}
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Lower Analysis Tab Bar -->
-        <div class="grid grid-cols-3 bg-[#131722] border-b border-[#2A2E39] p-0.5 gap-1">
-          ${[['ai', 'AI 決策'], ['orderbook', '盤口資金'], ['chips', '籌碼分析']].map(([id, label]) => `
-            <button data-act="tab" data-val="${id}" data-testid="judge-tab-${id}" class="py-0.5 rounded text-[11px] font-medium transition-colors ${state.tab === id ? 'bg-[#1E222D] text-[#38BDF8] border border-[#2962FF]/50' : 'text-[#868993] border border-transparent'}">${label}</button>
+        <div class="grid grid-cols-4 bg-[#131722] border-b border-[#2A2E39] p-0.5 gap-0.5">
+          ${[['ai', 'AI 決策'], ['orderbook', '盤口資金'], ['tech', '技術指標'], ['chips', '籌碼分析']].map(([id, label]) => `
+            <button data-act="tab" data-val="${id}" data-testid="judge-tab-${id}" class="py-0.5 rounded text-[10.5px] font-medium whitespace-nowrap transition-colors ${state.tab === id ? 'bg-[#1E222D] text-[#38BDF8] border border-[#2962FF]/50' : 'text-[#868993] border border-transparent'}">${label}</button>
           `).join('')}
         </div>
 
@@ -1309,6 +1547,7 @@
       }
       else if (act === 'tab') { state.tab = val; render(); }
       else if (act === 'ob-view') { state.obView = val; render(); }
+      else if (act === 'subpane') { state.subPane = val; render(); }
       else if (act === 'scen') { state.scenario = state.scenario === val ? null : val; render(); }
       else if (act === 'tool') { toggleTool(val); }
       else if (act === 'sync-ai') { syncPositionToAI(val); render(); }

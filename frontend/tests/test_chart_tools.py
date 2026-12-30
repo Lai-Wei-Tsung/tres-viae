@@ -253,3 +253,43 @@ class TestLeftRailChartTools:
         finally:
             page.context.close()
 
+    def test_rsi_macd_kd_indicators_and_subpane_switching(
+        self, browser, static_server, filename, viewport
+    ):
+        """手機內嵌版與完整版皆完整保留 MACD、RSI、KD 副圖切換與即時技術指標分析，且內嵌高度 <= 445px。"""
+        page, errors = _new_page(browser, *viewport)
+        try:
+            page.goto(f"{static_server}/{filename}", wait_until="domcontentloaded")
+
+            # Verify chart sub-pane quick toggle buttons (MACD / RSI / KD) are visible & interactive
+            for sp in ("subpane-macd", "subpane-rsi", "subpane-kd"):
+                btn = page.get_by_test_id(sp)
+                expect(btn).to_be_visible()
+            page.get_by_test_id("subpane-rsi").click()
+            page.get_by_test_id("subpane-kd").click()
+            page.get_by_test_id("subpane-macd").click()
+
+            # On mobile embed, switch to the dedicated 技術指標 tab
+            if filename == "tres_viae_mobile_embed.html":
+                page.get_by_test_id("judge-tab-tech").click()
+
+            tech_panel = page.get_by_test_id("tech-indicators-panel")
+            expect(tech_panel).to_be_visible()
+            expect(tech_panel).to_contain_text("MACD (12, 26, 9)")
+            expect(tech_panel).to_contain_text("RSI (14) Wilder")
+            expect(tech_panel).to_contain_text("KD (9, 3, 3)")
+
+            # Clicking RSI indicator card switches sub-pane without error
+            page.get_by_test_id("tech-card-rsi").click()
+            expect(tech_panel).to_be_visible()
+
+            if filename == "tres_viae_mobile_embed.html":
+                widget_box = page.locator("#widget").bounding_box()
+                assert widget_box is not None
+                assert widget_box["height"] <= 445, f"Mobile embed tech tab height {widget_box['height']}px exceeds 445px"
+
+            assert errors == []
+        finally:
+            page.context.close()
+
+
