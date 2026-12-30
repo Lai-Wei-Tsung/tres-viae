@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tres Viae — 行動互動預覽</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232962FF'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='white'%3ETV%3C/text%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: #D1D4DC;
+      font-family: Inter, "Noto Sans TC", "PingFang TC", system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="p-0 m-0 bg-transparent text-[#D1D4DC]">
+  <div id="widget" class="w-full rounded-xl overflow-hidden bg-[#0B0E14] border border-[#2A2E39] relative"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const SEARCH_SVG = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
+    const CLOSE_SVG = `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+
+    const STOCKS = {
+      '2330.TW': {
+        symbol: '2330.TW', name: '台積電', en: 'TSMC', sector: '半導體晶圓代工', currency: 'TWD', price: 1125, change: 20, pct: 1.81,
+        seed: 23301, drift: 0.0019, vol: 0.017, phase: 0.6,
+        horizons: {
+          '1W': { conf: 82.7, f: 86, t: 74, c: 88, bull: [1175, 4.44, 32, 'CoWoS 產能上修與外資連續回補'], base: [1140, 1.33, 48, '法說前高檔整理，沿 MA20 緩步墊高'], bear: [1080, -4.00, 20, '年底外資調節與美債殖利率反彈'] },
+          '1M': { conf: 85.3, f: 89, t: 79, c: 88, bull: [1240, 10.22, 35, '2nm N2 良率超預期與 AI 客戶加單'], base: [1165, 3.56, 46, 'HPC 占比逾五成，營運符財測高標'], bear: [1035, -8.00, 19, '海外廠折舊壓力或出口管制升級'] },
+          '1Y': { conf: 87.0, f: 92, t: 81, c: 88, bull: [1460, 29.78, 34, 'N2/A16 世代獨占定價權，AI 算力倍增'], base: [1290, 14.67, 48, '先進製程市占穩居 90%+，雙位數成長'], bear: [960, -14.67, 18, '雲端 AI 資本支出縮減與估值下修'] }
+        },
+        bidPct: 56.1, bids: [[1125, 642], [1120, 1285], [1115, 1940], [1110, 1520], [1105, 2180]],
+        asks: [[1130, 785], [1135, 1410], [1140, 1120], [1145, 960], [1150, 1640]],
+        cf: { unit: '億', li: 168.4, lo: 119.2, ri: 64.8, ro: 78.6 },
+        inst5d: [['12/18', 5430], ['12/19', -830], ['12/20', 7740], ['12/23', 10220], ['12/24', 13650]],
+        kpis: [['千張大戶', '86.4%', '+0.38%'], ['5日外資', '+2.9萬張', '連3買'], ['融資使用', '1.84%', '-0.12%'], ['0050權重', '56.8%', '最大成分']]
+      },
+      'NVDA': {
+        symbol: 'NVDA', name: '輝達', en: 'NVIDIA', sector: 'AI 算力晶片', currency: 'USD', price: 148.60, change: 4.15, pct: 2.87,
+        seed: 99812, drift: 0.0024, vol: 0.025, phase: 1.4,
+        horizons: {
+          '1W': { conf: 80.3, f: 88, t: 71, c: 82, bull: [158.0, 6.33, 34, 'Blackwell Ultra 機櫃出貨順暢突破前高'], base: [150.5, 1.28, 45, '創高後消化短線賣壓，於 $144–152 震盪'], bear: [138.5, -6.80, 21, '高估值獲利了結與美債殖利率飆升'] },
+          '1M': { conf: 83.7, f: 90, t: 78, c: 83, bull: [172.0, 15.75, 36, '資料中心季增超標，CUDA+NVLink 深化'], base: [156.0, 4.98, 44, '液冷與 CoWoS 瓶頸緩解，階梯式上行'], bear: [131.0, -11.84, 20, '零組件交期遞延導致營收認列延後'] },
+          '1Y': { conf: 84.3, f: 91, t: 79, c: 83, bull: [205.0, 37.95, 33, 'Rubin 接棒、代理型 AI 推論算力爆發'], base: [175.0, 17.77, 47, '維持 80%+ 訓練市占，穩健過渡高成長'], bear: [112.0, -24.63, 20, 'AI 投資報酬率檢視期，ASIC 競爭加劇'] }
+        },
+        bidPct: 54.1, bids: [[148.60, 18400], [148.58, 32600], [148.55, 45200], [148.50, 68900], [148.45, 51300]],
+        asks: [[148.62, 15200], [148.65, 27400], [148.70, 38900], [148.75, 42100], [148.80, 59800]],
+        cf: { unit: 'M', li: 1420.5, lo: 985.2, ri: 612.8, ro: 548.4 },
+        inst5d: [['12/18', 393], ['12/19', 2], ['12/20', 685], ['12/23', 793], ['12/24', 1067]],
+        kpis: [['機構持股', '68.2%', '+0.64%'], ['空單比率', '1.12%', '-0.08%'], ['P/C 比', '0.68', '偏多結構'], ['SMH權重', '21.4%', '第一權重']]
+      },
+      'AAPL': {
+        symbol: 'AAPL', name: '蘋果', en: 'Apple', sector: '消費性電子與生態服務', currency: 'USD', price: 244.80, change: -1.35, pct: -0.55,
+        seed: 44108, drift: 0.0011, vol: 0.013, phase: 2.3,
+        horizons: {
+          '1W': { conf: 78.7, f: 82, t: 66, c: 88, bull: [252.0, 2.94, 28, '假日季服務營收創高，防禦資金流入'], base: [245.5, 0.29, 51, '高位橫盤整理，公司回購提供下檔支撐'], bear: [236.0, -3.59, 21, '大中華區出貨雜音引發短線調節'] },
+          '1M': { conf: 81.3, f: 84, t: 72, c: 88, bull: [262.0, 7.03, 30, '端側 AI 跨語系上線帶動換機潮'], base: [249.0, 1.72, 50, '高毛利服務抵銷硬體溫和成長'], bear: [229.0, -6.45, 20, '反壟斷監管影響服務分潤結構'] },
+          '1Y': { conf: 83.0, f: 86, t: 75, c: 88, bull: [288.0, 17.65, 31, '25億活躍裝置變現與輕薄新機換機潮'], base: [266.0, 8.66, 49, '複利成長結合千億美元股票回購'], bear: [215.0, -12.17, 20, '換機週期拉長與本益比均值回歸'] }
+        },
+        bidPct: 45.1, bids: [[244.78, 12400], [244.75, 21800], [244.70, 34500], [244.65, 28900], [244.60, 41200]],
+        asks: [[244.80, 16800], [244.85, 29400], [244.90, 37600], [244.95, 31200], [245.00, 54000]],
+        cf: { unit: 'M', li: 542.0, lo: 618.5, ri: 298.4, ro: 274.1 },
+        inst5d: [['12/18', 207], ['12/19', 105], ['12/20', -71], ['12/23', -20], ['12/24', -155]],
+        kpis: [['機構持股', '61.5%', '-0.11%'], ['年度回購', '$95B', '強勁支撐'], ['空單比率', '0.78%', '極低空壓'], ['QQQ權重', '9.1%', '核心權重']]
+      },
+      '2454.TW': {
+        symbol: '2454.TW', name: '聯發科', en: 'MediaTek', sector: 'IC 設計與邊緣 AI', currency: 'TWD', price: 1410, change: 25, pct: 1.80,
+        seed: 24549, drift: 0.0017, vol: 0.019, phase: 0.1,
+        horizons: {
+          '1W': { conf: 80.7, f: 84, t: 75, c: 83, bull: [1470, 4.26, 33, '旗艦天璣拉貨強勁，投信年底作帳'], base: [1425, 1.06, 47, '沿均線緩步走高，區間墊高底部'], bear: [1345, -4.61, 20, '晶圓成本上升引發毛利率疑慮'] },
+          '1M': { conf: 83.0, f: 86, t: 77, c: 86, bull: [1560, 10.64, 35, '雲端 AI ASIC 大單確認認列時程'], base: [1465, 3.90, 46, '旗艦 SoC 與 Wi-Fi 7 支撐 48% 毛利'], bear: [1290, -8.51, 19, '高通競爭加劇或投片漲價壓抑毛利'] },
+          '1Y': { conf: 84.7, f: 88, t: 78, c: 88, bull: [1820, 29.08, 34, '旗艦 SoC + AI ASIC + 車用三引擎驅動'], base: [1600, 13.48, 48, '邊緣 AI 升級帶動獲利雙位數成長'], bear: [1180, -16.31, 18, '雲端 ASIC 遞延且手機市場衰退'] }
+        },
+        bidPct: 52.9, bids: [[1410, 186], [1405, 342], [1400, 590], [1395, 410], [1390, 485]],
+        asks: [[1415, 224], [1420, 398], [1425, 460], [1430, 315], [1435, 390]],
+        cf: { unit: '億', li: 54.6, lo: 38.2, ri: 21.4, ro: 25.8 },
+        inst5d: [['12/18', 1270], ['12/19', 855], ['12/20', 430], ['12/23', 1945], ['12/24', 2610]],
+        kpis: [['千張大戶', '74.9%', '+0.42%'], ['5日投信', '+3,140張', '連5買'], ['融資使用', '2.65%', '-0.18%'], ['殖利率估', '4.18%', '下檔保護']]
+      }
+    };
+
+    function seeded(seed) {
+      let s = seed % 2147483647; if (s <= 0) s += 2147483646;
+      return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    }
+
+    function tradingDates(count, endDateStr) {
+      const dates = [];
+      const cur = new Date(endDateStr + 'T00:00:00Z');
+      while (dates.length < count) {
+        const d = cur.getUTCDay();
+        if (d !== 0 && d !== 6) dates.unshift(cur.toISOString().slice(0, 10));
+        cur.setUTCDate(cur.getUTCDate() - 1);
+      }
+      return dates;
+    }
+
+    function futureDates(count, startDateStr) {
+      const dates = [];
+      const cur = new Date(startDateStr + 'T00:00:00Z');
+      cur.setUTCDate(cur.getUTCDate() + 1);
+      while (dates.length < count) {
+        const d = cur.getUTCDay();
+        if (d !== 0 && d !== 6) dates.push(cur.toISOString().slice(0, 10));
+        cur.setUTCDate(cur.getUTCDate() + 1);
+      }
+      return dates;
+    }
+
+    function tick(p, cur) {
+      if (cur === 'TWD') return p >= 1000 ? Math.round(p / 5) * 5 : Math.round(p * 2) / 2;
+      return Math.round(p * 100) / 100;
+    }
+
+    function genHistory(s) {
+      const dates = tradingDates(48, '2026-12-24');
+      const rng = seeded(s.seed);
+      const raw = [1];
+      for (let i = 1; i < 48; i++) {
+        raw.push(raw[i - 1] * (1 + s.drift + Math.sin(i / 6 + s.phase) * 0.004 + (rng() - 0.485) * s.vol));
+      }
+      const scale = s.price / raw[raw.length - 1];
+      const bars = [];
+      for (let i = 0; i < 48; i++) {
+        const c = tick(raw[i] * scale, s.currency);
+        const prev = i === 0 ? tick(c * 0.996, s.currency) : bars[i - 1].c;
+        const o = i === 47 ? tick(s.price - s.change * 0.6, s.currency) : tick(prev * (1 + (rng() - 0.5) * s.vol * 0.4), s.currency);
+        const h = tick(Math.max(o, c) * (1 + rng() * s.vol * 0.65), s.currency);
+        const l = tick(Math.min(o, c) * (1 - rng() * s.vol * 0.65), s.currency);
+        bars.push({ date: dates[i], o, h, l, c: i === 47 ? s.price : c });
+      }
+      return bars;
+    }
+
+    const FUT_DATES = futureDates(16, '2026-12-24');
+    Object.values(STOCKS).forEach(s => { s.bars = genHistory(s); });
+
+    const fmt = (v, cur) => (cur === 'TWD' ? 'NT$' : '$') + v.toLocaleString('en-US', { minimumFractionDigits: cur === 'TWD' ? 0 : 2, maximumFractionDigits: cur === 'TWD' ? 0 : 2 });
+    const fmtS = (v, cur) => v.toLocaleString('en-US', { minimumFractionDigits: cur === 'TWD' ? 0 : 2, maximumFractionDigits: cur === 'TWD' ? 0 : 2 });
+
+    const state = {
+      symbol: '2330.TW',
+      horizon: '1M',
+      // Chart is ALWAYS pinned above; lower judgment tab switches between 'ai' | 'orderbook' | 'chips'
+      tab: 'ai',
+      scenario: null,
+      watchlist: ['2330.TW', 'NVDA'],
+      searchOpen: false,
+      searchQuery: '',
+      hoverSlot: null
+    };
+
+    function updateCandleHud(info) {
+      const hud = document.getElementById('m-candle-hud');
+      if (!hud) return;
+      const s = STOCKS[state.symbol];
+      if (!info) {
+        const last = s.bars[s.bars.length - 1];
+        hud.innerHTML = `
+          <span class="text-[#868993] font-num">${last.date}</span>
+          <span class="font-num"><span class="text-[#6A6E7A]">高</span> <span class="text-[#10B981]">${fmtS(last.h, s.currency)}</span></span>
+          <span class="font-num"><span class="text-[#6A6E7A]">低</span> <span class="text-[#EF4444]">${fmtS(last.l, s.currency)}</span></span>
+          <span class="text-[10px] text-[#6A6E7A] ml-auto">滑動 K 線查明細</span>
+        `;
+      } else if (info.isFuture) {
+        hud.innerHTML = `
+          <span class="text-[#38BDF8] font-num font-semibold">${info.date} 預測</span>
+          <span class="font-num text-[#10B981]">高 ${fmtS(info.bull, s.currency)}</span>
+          <span class="font-num text-[#94A3B8]">中 ${fmtS(info.base, s.currency)}</span>
+          <span class="font-num text-[#EF4444]">低 ${fmtS(info.bear, s.currency)}</span>
+        `;
+      } else {
+        const up = info.c >= info.o;
+        hud.innerHTML = `
+          <span class="text-[#38BDF8] font-num font-semibold">${info.date}</span>
+          <span class="font-num"><span class="text-[#6A6E7A]">最高</span> <span class="text-[#10B981] font-semibold">${fmtS(info.h, s.currency)}</span></span>
+          <span class="font-num"><span class="text-[#6A6E7A]">最低</span> <span class="text-[#EF4444] font-semibold">${fmtS(info.l, s.currency)}</span></span>
+          <span class="font-num ml-auto ${up ? 'text-[#10B981]' : 'text-[#EF4444]'}">收 ${fmtS(info.c, s.currency)}</span>
+        `;
+      }
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById('m-chart');
+      if (!canvas) return;
+      const w = canvas.parentElement.clientWidth || 340;
+      const h = 152;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.height = h + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const s = STOCKS[state.symbol];
+      const hz = s.horizons[state.horizon];
+      const bars = s.bars;
+      const steps = 16;
+      const traj = [];
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        const f = 0.55 * Math.sqrt(t) + 0.45 * t;
+        traj.push({
+          date: FUT_DATES[i - 1],
+          bull: s.price + (hz.bull[0] - s.price) * f,
+          base: s.price + (hz.base[0] - s.price) * t,
+          bear: s.price + (hz.bear[0] - s.price) * f
+        });
+      }
+
+      const padL = 6, padR = 54, padT = 8, padB = 16;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      let minP = Infinity, maxP = -Infinity;
+      bars.forEach(b => { minP = Math.min(minP, b.l); maxP = Math.max(maxP, b.h); });
+      traj.forEach(p => { minP = Math.min(minP, p.bear); maxP = Math.max(maxP, p.bull); });
+      const pad = (maxP - minP) * 0.08;
+      minP -= pad; maxP += pad;
+
+      const total = bars.length + steps;
+      const slotW = plotW / total;
+      const xAt = i => padL + (i + 0.5) * slotW;
+      const yAt = p => padT + ((maxP - p) / (maxP - minP)) * plotH;
+
+      ctx.fillStyle = '#131722';
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid
+      ctx.strokeStyle = 'rgba(42,46,57,0.5)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 3; i++) {
+        const y = Math.round(padT + (plotH / 3) * i) + 0.5;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+      }
+
+      // X axis dates
+      const stepX = Math.max(10, Math.floor(total / 4));
+      for (let i = 0; i < total; i += stepX) {
+        const x = xAt(i);
+        const dStr = i < bars.length ? bars[i].date : traj[i - bars.length].date;
+        ctx.fillStyle = '#6A6E7A';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textBaseline = 'top';
+        ctx.textAlign = x < padL + 20 ? 'left' : x > padL + plotW - 20 ? 'right' : 'center';
+        ctx.fillText(dStr.slice(5), x < padL + 20 ? padL + 2 : x, h - padB + 3);
+      }
+
+      // Candles
+      const cw = Math.max(2, slotW * 0.65);
+      bars.forEach((b, i) => {
+        const x = xAt(i);
+        const col = b.c >= b.o ? '#10B981' : '#EF4444';
+        if (state.hoverSlot === i) {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+          ctx.fillRect(x - slotW * 0.6, padT, slotW * 1.2, plotH);
+        }
+        ctx.strokeStyle = col; ctx.fillStyle = col;
+        ctx.beginPath(); ctx.moveTo(x, yAt(b.h)); ctx.lineTo(x, yAt(b.l)); ctx.stroke();
+        ctx.fillRect(x - cw / 2, Math.min(yAt(b.o), yAt(b.c)), cw, Math.max(1.5, Math.abs(yAt(b.c) - yAt(b.o))));
+      });
+
+      // MA20
+      ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 1.3; ctx.beginPath();
+      let started = false;
+      for (let i = 19; i < bars.length; i++) {
+        let sum = 0; for (let j = i - 19; j <= i; j++) sum += bars[j].c;
+        const x = xAt(i), y = yAt(sum / 20);
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Fan bands
+      const x0 = xAt(bars.length - 1), y0 = yAt(s.price);
+      const sel = state.scenario;
+      const drawBand = (k1, k2, rgbaTop, rgbaBot) => {
+        const g = ctx.createLinearGradient(x0, yAt(traj[steps - 1][k1]), x0, yAt(traj[steps - 1][k2]));
+        g.addColorStop(0, rgbaTop); g.addColorStop(1, rgbaBot);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(x0, y0);
+        traj.forEach((p, idx) => ctx.lineTo(xAt(bars.length + idx), yAt(p[k1])));
+        for (let idx = steps - 1; idx >= 0; idx--) ctx.lineTo(xAt(bars.length + idx), yAt(traj[idx][k2]));
+        ctx.closePath(); ctx.fill();
+      };
+      drawBand('bull', 'base', sel === 'bull' ? 'rgba(16,185,129,0.38)' : sel ? 'rgba(16,185,129,0.06)' : 'rgba(16,185,129,0.24)', 'rgba(16,185,129,0.04)');
+      drawBand('base', 'bear', 'rgba(239,68,68,0.04)', sel === 'bear' ? 'rgba(239,68,68,0.38)' : sel ? 'rgba(239,68,68,0.06)' : 'rgba(239,68,68,0.24)');
+
+      // Curves
+      [['bull', '#10B981', []], ['base', '#94A3B8', [4, 3]], ['bear', '#EF4444', []]].forEach(([k, col, dash]) => {
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = !sel || sel === k ? 1 : 0.22;
+        ctx.lineWidth = sel === k ? 2.4 : 1.6;
+        ctx.setLineDash(dash);
+        ctx.beginPath(); ctx.moveTo(x0, y0);
+        traj.forEach((p, idx) => ctx.lineTo(xAt(bars.length + idx), yAt(p[k])));
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Vertical divider
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148,163,184,0.55)'; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(x0, padT); ctx.lineTo(x0, h - padB); ctx.stroke();
+      ctx.restore();
+
+      // Right axis line & price flags
+      ctx.strokeStyle = '#2A2E39';
+      ctx.beginPath(); ctx.moveTo(padL + plotW + 0.5, 0); ctx.lineTo(padL + plotW + 0.5, h - padB); ctx.stroke();
+      const flags = [
+        { v: hz.bull[0], bg: '#10B981', fg: '#07130E' },
+        { v: hz.base[0], bg: '#64748B', fg: '#FFF' },
+        { v: s.price, bg: '#2962FF', fg: '#FFF' },
+        { v: hz.bear[0], bg: '#EF4444', fg: '#FFF' }
+      ].map(f => ({ ...f, y: Math.max(padT + 8, Math.min(h - padB - 8, yAt(f.v))) })).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < flags.length; i++) if (flags[i].y - flags[i - 1].y < 16) flags[i].y = flags[i - 1].y + 16;
+      flags.forEach(f => {
+        const y = Math.min(h - padB - 8, f.y);
+        ctx.fillStyle = f.bg;
+        ctx.fillRect(padL + plotW + 2, y - 7.5, padR - 4, 15);
+        ctx.fillStyle = f.fg;
+        ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(fmtS(f.v, s.currency), padL + plotW + 5, y + 0.5);
+      });
+
+      // Crosshair & Floating K-line Tooltip (Date + High + Low)
+      let hoveredInfo = null;
+      if (state.hoverSlot != null && state.hoverSlot >= 0 && state.hoverSlot < total) {
+        const hx = Math.round(xAt(state.hoverSlot)) + 0.5;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(209, 212, 220, 0.45)';
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, h - padB); ctx.stroke();
+
+        const isFut = state.hoverSlot >= bars.length;
+        const tipW = 124;
+        const tipH = 52;
+        const tipX = hx > padL + plotW / 2 ? Math.max(padL + 4, hx - tipW - 10) : Math.min(padL + plotW - tipW - 4, hx + 10);
+        const tipY = padT + 4;
+
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(24, 28, 39, 0.95)';
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(tipX, tipY, tipW, tipH, 6) : ctx.fillRect(tipX, tipY, tipW, tipH);
+        ctx.fill();
+        ctx.stroke();
+
+        if (!isFut) {
+          const b = bars[state.hoverSlot];
+          hoveredInfo = { isFuture: false, ...b };
+          ctx.fillStyle = '#10B981';
+          ctx.beginPath(); ctx.arc(hx, yAt(b.h), 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#EF4444';
+          ctx.beginPath(); ctx.arc(hx, yAt(b.l), 2.5, 0, Math.PI * 2); ctx.fill();
+
+          ctx.font = 'bold 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#38BDF8';
+          ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          ctx.fillText(b.date, tipX + 7, tipY + 5);
+
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#868993'; ctx.fillText('最高', tipX + 7, tipY + 21);
+          ctx.fillStyle = '#10B981'; ctx.textAlign = 'right'; ctx.fillText(fmtS(b.h, s.currency), tipX + tipW - 7, tipY + 21);
+
+          ctx.textAlign = 'left'; ctx.fillStyle = '#868993'; ctx.fillText('最低', tipX + 7, tipY + 35);
+          ctx.fillStyle = '#EF4444'; ctx.textAlign = 'right'; ctx.fillText(fmtS(b.l, s.currency), tipX + tipW - 7, tipY + 35);
+        } else {
+          const fp = traj[state.hoverSlot - bars.length];
+          hoveredInfo = { isFuture: true, ...fp };
+          ctx.font = 'bold 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#38BDF8';
+          ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          ctx.fillText(fp.date + ' 預測', tipX + 7, tipY + 5);
+
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#10B981'; ctx.fillText('樂觀', tipX + 7, tipY + 21);
+          ctx.textAlign = 'right'; ctx.fillText(fmtS(fp.bull, s.currency), tipX + tipW - 7, tipY + 21);
+
+          ctx.textAlign = 'left'; ctx.fillStyle = '#EF4444'; ctx.fillText('悲觀', tipX + 7, tipY + 35);
+          ctx.textAlign = 'right'; ctx.fillText(fmtS(fp.bear, s.currency), tipX + tipW - 7, tipY + 35);
+        }
+        ctx.restore();
+      }
+
+      canvas._geom = { padL, plotW, total, slotW };
+      updateCandleHud(hoveredInfo);
+    }
+
+    function bindChartEvents() {
+      const canvas = document.getElementById('m-chart');
+      if (!canvas) return;
+      const updateFromClientX = (clientX) => {
+        const g = canvas._geom;
+        if (!g) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        if (x >= g.padL && x <= g.padL + g.plotW) {
+          const slot = Math.max(0, Math.min(g.total - 1, Math.floor((x - g.padL) / g.slotW)));
+          if (slot !== state.hoverSlot) {
+            state.hoverSlot = slot;
+            drawChart();
+          }
+        }
+      };
+
+      canvas.onmousemove = (e) => updateFromClientX(e.clientX);
+      canvas.onmouseleave = () => {
+        if (state.hoverSlot !== null) {
+          state.hoverSlot = null;
+          drawChart();
+        }
+      };
+      canvas.ontouchstart = (e) => {
+        if (e.touches.length === 1) updateFromClientX(e.touches[0].clientX);
+      };
+      canvas.ontouchmove = (e) => {
+        if (e.touches.length === 1) {
+          e.preventDefault();
+          updateFromClientX(e.touches[0].clientX);
+        }
+      };
+    }
+
+    function getFiltered(query) {
+      const q = (query || '').trim().toLowerCase();
+      return Object.values(STOCKS).filter(st =>
+        !q ||
+        st.symbol.toLowerCase().includes(q) ||
+        st.name.toLowerCase().includes(q) ||
+        st.en.toLowerCase().includes(q) ||
+        st.sector.toLowerCase().includes(q)
+      );
+    }
+
+    function renderSearchResults(query) {
+      const list = getFiltered(query);
+      return `
+        <div class="flex justify-between text-[10.5px] text-[#6A6E7A] px-1">
+          <span>搜尋結果（點左側 ★ 收藏，按 Enter 或點標的切換）</span>
+          <span class="font-num">${list.length} 檔</span>
+        </div>
+        ${list.map(st => {
+          const starred = state.watchlist.includes(st.symbol);
+          const active = st.symbol === state.symbol;
+          const up = st.change >= 0;
+          return `
+            <div data-act="pick-sym" data-val="${st.symbol}" data-testid="result-${st.symbol}"
+              class="flex items-center justify-between p-2 rounded-lg border cursor-pointer ${active ? 'bg-[#1E222D] border-[#2962FF]' : 'bg-[#181C27] border-[#2A2E39]'}">
+              <div class="flex items-center gap-2 min-w-0">
+                <button type="button" data-act="star-sym" data-val="${st.symbol}" class="text-base leading-none px-0.5 ${starred ? 'text-[#F59E0B]' : 'text-[#6A6E7A]'}">${starred ? '★' : '☆'}</button>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-[#D1D4DC] truncate">${st.name} <span class="font-num font-normal text-[#868993]">${st.symbol}</span></div>
+                  <div class="text-[10px] text-[#6A6E7A] truncate">${st.sector}</div>
+                </div>
+              </div>
+              <div class="text-right font-num shrink-0">
+                <div class="text-xs font-bold text-[#D1D4DC]">${fmt(st.price, st.currency)}</div>
+                <div class="text-[10.5px] ${up ? 'text-[#10B981]' : 'text-[#EF4444]'}">${up ? '+' : ''}${st.pct.toFixed(2)}%</div>
+              </div>
+            </div>
+          `;
+        }).join('') || `<div class="py-8 text-center text-xs text-[#6A6E7A]">找不到符合「${query}」的個股</div>`}
+      `;
+    }
+
+    function renderSearchPanel() {
+      if (!state.searchOpen) return '';
+      const quickKeywords = [
+        { label: '2330 台積電', val: '2330.TW' },
+        { label: 'NVDA 輝達', val: 'NVDA' },
+        { label: 'AAPL 蘋果', val: 'AAPL' },
+        { label: '2454 聯發科', val: '2454.TW' }
+      ];
+      return `
+        <div id="m-search-modal" data-testid="search-modal" class="absolute inset-0 z-30 bg-[#0B0E14]/95 flex flex-col">
+          <form data-act="submit-search" class="px-2.5 py-2 bg-[#131722] border-b border-[#2A2E39] flex items-center gap-1.5">
+            <span class="text-[#38BDF8] shrink-0">${SEARCH_SVG}</span>
+            <input id="m-search-input" data-testid="search-input" type="search" autocomplete="off" value="${state.searchQuery.replace(/"/g, '&quot;')}"
+              placeholder="輸入代號、股名或產業（如 2330、NVDA）"
+              class="flex-1 min-w-0 bg-[#181C27] border border-[#2A2E39] rounded px-2 py-1 text-xs text-[#D1D4DC] placeholder-[#6A6E7A] focus:outline-none focus:border-[#2962FF]" />
+            <button type="submit" data-testid="search-submit" class="px-2 py-1 rounded bg-[#2962FF] text-white text-[11px] font-medium shrink-0">前往</button>
+            <button type="button" data-act="close-search" class="p-1 rounded text-[#868993] hover:text-white shrink-0">${CLOSE_SVG}</button>
+          </form>
+          <div class="px-2 py-1.5 bg-[#131722] border-b border-[#2A2E39]/70 flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <span class="text-[10px] text-[#6A6E7A] shrink-0">關鍵：</span>
+            ${quickKeywords.map(k => `<button type="button" data-act="pick-sym" data-val="${k.val}" data-testid="keyword-${k.val}" class="px-2 py-0.5 rounded bg-[#181C27] border border-[#2A2E39] text-[10.5px] text-[#D1D4DC] whitespace-nowrap">${k.label}</button>`).join('')}
+          </div>
+          <div id="m-search-results" class="flex-1 overflow-y-auto p-2 space-y-1.5">
+            ${renderSearchResults(state.searchQuery)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLowerAnalysisPanel() {
+      const s = STOCKS[state.symbol];
+      const hz = s.horizons[state.horizon];
+      if (state.tab === 'ai') {
+        const rows = [
+          ['bull', '樂觀 Bull', '#10B981', hz.bull],
+          ['base', '中性 Base', '#94A3B8', hz.base],
+          ['bear', '悲觀 Bear', '#EF4444', hz.bear]
+        ];
+        return `
+          <div class="p-2 space-y-1.5 bg-[#0B0E14]">
+            <div class="flex items-center justify-between text-[11px] px-1">
+              <span>AI 信心 <strong class="font-num text-[#38BDF8]">${hz.conf.toFixed(1)}</strong>/100</span>
+              <span class="font-num text-[10px] text-[#868993]">基本 ${hz.f} · 趨勢 ${hz.t} · 完整 ${hz.c}</span>
+            </div>
+            <div class="h-3.5 rounded overflow-hidden flex gap-0.5 bg-[#131722] p-0.5">
+              ${rows.map(([k, , col, arr]) => {
+                const dim = state.scenario && state.scenario !== k;
+                return `<button data-act="scen" data-val="${k}" style="width:${arr[2]}%;background:${col};opacity:${dim ? 0.3 : 0.92}" class="h-full rounded-sm text-[9.5px] font-num font-bold text-[#0B0E14] flex items-center justify-center">${arr[2]}%</button>`;
+              }).join('')}
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              ${rows.map(([k, label, col, arr]) => {
+                const active = state.scenario === k;
+                const dim = state.scenario && !active;
+                return `
+                  <button data-act="scen" data-val="${k}"
+                    class="text-left bg-[#181C27] border rounded-lg p-1.5 transition-opacity ${dim ? 'opacity-40' : ''}"
+                    style="border-color:${active ? col : '#2A2E39'}">
+                    <div class="flex items-center justify-between text-[10px] font-semibold" style="color:${col}">
+                      <span>${label.split(' ')[0]}</span><span class="font-num">${arr[2]}%</span>
+                    </div>
+                    <div class="font-num text-xs font-bold text-[#D1D4DC] mt-0.5">${fmtS(arr[0], s.currency)}</div>
+                    <div class="font-num text-[10px]" style="color:${col}">${arr[1] >= 0 ? '+' : ''}${arr[1].toFixed(1)}%</div>
+                    <div class="text-[9.5px] text-[#868993] truncate mt-0.5" title="${arr[3]}">${arr[3]}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.tab === 'orderbook') {
+        const cf = s.cf;
+        const largeNet = cf.li - cf.lo;
+        const retailNet = cf.ri - cf.ro;
+        const maxV = Math.max(...s.bids.slice(0, 3).map(x => x[1]), ...s.asks.slice(0, 3).map(x => x[1]));
+        return `
+          <div class="p-2 space-y-1.5 bg-[#0B0E14]">
+            <div>
+              <div class="flex justify-between text-[10.5px] font-num mb-0.5">
+                <span class="text-[#10B981]">委買 ${s.bidPct.toFixed(1)}%</span>
+                <span class="text-[#EF4444]">委賣 ${(100 - s.bidPct).toFixed(1)}%</span>
+              </div>
+              <div class="h-1.5 rounded-full overflow-hidden flex bg-[#131722]">
+                <div style="width:${s.bidPct}%" class="bg-[#10B981]"></div>
+                <div style="width:${100 - s.bidPct}%" class="bg-[#EF4444]"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 font-num text-[10.5px]">
+              <div class="space-y-0.5">
+                ${s.bids.slice(0, 3).map(([p, v]) => `<div class="relative flex justify-between px-1.5 py-0.5 rounded bg-[#181C27] overflow-hidden"><div class="absolute inset-y-0 right-0 bg-[#10B981]/20" style="width:${(v/maxV*100).toFixed(0)}%"></div><span class="relative text-[#D1D4DC]">${v.toLocaleString()}</span><span class="relative text-[#10B981]">${fmtS(p, s.currency)}</span></div>`).join('')}
+              </div>
+              <div class="space-y-0.5">
+                ${s.asks.slice(0, 3).map(([p, v]) => `<div class="relative flex justify-between px-1.5 py-0.5 rounded bg-[#181C27] overflow-hidden"><div class="absolute inset-y-0 left-0 bg-[#EF4444]/20" style="width:${(v/maxV*100).toFixed(0)}%"></div><span class="relative text-[#EF4444]">${fmtS(p, s.currency)}</span><span class="relative text-[#D1D4DC]">${v.toLocaleString()}</span></div>`).join('')}
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 font-num text-[10.5px]">
+              <div class="bg-[#181C27] rounded px-2 py-1 flex justify-between"><span class="text-[#868993]">大戶淨流</span><span class="${largeNet >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'} font-bold">${largeNet >= 0 ? '+' : ''}${largeNet.toFixed(1)}${cf.unit}</span></div>
+              <div class="bg-[#181C27] rounded px-2 py-1 flex justify-between"><span class="text-[#868993]">散戶淨流</span><span class="${retailNet >= 0 ? 'text-[#38BDF8]' : 'text-[#F59E0B]'} font-bold">${retailNet >= 0 ? '+' : ''}${retailNet.toFixed(1)}${cf.unit}</span></div>
+            </div>
+          </div>
+        `;
+      } else {
+        const max5 = Math.max(...s.inst5d.map(x => Math.abs(x[1])), 1);
+        return `
+          <div class="p-2 space-y-1.5 bg-[#0B0E14]">
+            <div class="bg-[#181C27] border border-[#2A2E39] rounded-lg px-2 py-1.5">
+              <div class="flex justify-between text-[10.5px] font-semibold text-[#D1D4DC] mb-1">
+                <span>近 5 日法人／機構淨流</span>
+                <span class="font-num text-[#868993]">${s.kpis[0][0]} ${s.kpis[0][1]}</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5 items-end h-11">
+                ${s.inst5d.map(([d, v]) => {
+                  const pos = v >= 0;
+                  const hp = Math.max(18, Math.round((Math.abs(v) / max5) * 68));
+                  return `<div class="flex flex-col items-center justify-end h-full gap-0.5"><span class="font-num text-[9px] ${pos ? 'text-[#10B981]' : 'text-[#EF4444]'}">${pos ? '+' : ''}${v}</span><div class="w-5 rounded-t" style="height:${hp}%;background:${pos ? '#10B981' : '#EF4444'}"></div><span class="font-num text-[9px] text-[#6A6E7A]">${d}</span></div>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${s.kpis.slice(0, 2).map(([l, v, d]) => `<div class="bg-[#181C27] border border-[#2A2E39] rounded px-2 py-1 flex items-center justify-between text-[10.5px]"><span class="text-[#868993]">${l}</span><span class="font-num font-bold text-[#D1D4DC]">${v} <span class="text-[#10B981] font-normal">${d}</span></span></div>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function render() {
+      const s = STOCKS[state.symbol];
+      const starred = state.watchlist.includes(s.symbol);
+      const up = s.change >= 0;
+
+      document.getElementById('widget').innerHTML = `
+        <!-- Header: Single Search Button (no duplicate search triggers) -->
+        <div class="px-2.5 py-1.5 bg-[#131722] border-b border-[#2A2E39] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <button data-act="star" class="text-base leading-none ${starred ? 'text-[#F59E0B]' : 'text-[#6A6E7A]'}" title="收藏自選">${starred ? '★' : '☆'}</button>
+            <span class="font-bold text-[#D1D4DC] text-xs truncate">${s.name}</span>
+            <span class="font-num text-[11px] text-[#868993]">${s.symbol}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="text-right font-num leading-tight">
+              <div class="font-bold text-xs text-[#D1D4DC]">${fmt(s.price, s.currency)}</div>
+              <div class="text-[10px] ${up ? 'text-[#10B981]' : 'text-[#EF4444]'}">${up ? '+' : ''}${s.pct.toFixed(2)}%</div>
+            </div>
+            <button data-act="open-search" data-testid="open-search-btn" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#2962FF] text-white text-[11px] font-medium shrink-0" title="搜尋個股">
+              ${SEARCH_SVG}<span>搜尋</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stock & Horizon strip -->
+        <div class="px-2 py-1 bg-[#0B0E14] border-b border-[#2A2E39] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            ${Object.values(STOCKS).map(st => `<button data-act="sym" data-val="${st.symbol}" class="px-2 py-0.5 rounded text-[10.5px] font-num whitespace-nowrap ${st.symbol === state.symbol ? 'bg-[#2962FF] text-white' : 'bg-[#181C27] text-[#868993]'}">${st.name}</button>`).join('')}
+          </div>
+          <div class="flex items-center gap-0.5 shrink-0 bg-[#131722] rounded p-0.5 border border-[#2A2E39]">
+            ${['1W', '1M', '1Y'].map(h => `<button data-act="hz" data-val="${h}" class="px-1.5 py-0.5 rounded text-[10px] font-num ${h === state.horizon ? 'bg-[#2962FF] text-white' : 'text-[#868993]'}">${h}</button>`).join('')}
+          </div>
+        </div>
+
+        <!-- PINNED CHART SECTION (always visible while switching lower judgment tabs) -->
+        <div data-testid="pinned-chart-section" class="px-2 pt-1.5 pb-1 bg-[#131722] border-b border-[#2A2E39] space-y-1">
+          <div id="m-candle-hud" class="px-2 py-0.5 rounded bg-[#181C27] border border-[#2A2E39] flex items-center gap-2 text-[10.5px]"></div>
+          <div class="w-full rounded overflow-hidden border border-[#2A2E39]">
+            <canvas id="m-chart" data-testid="pinned-chart-canvas" class="block w-full touch-none cursor-crosshair"></canvas>
+          </div>
+        </div>
+
+        <!-- Lower Analysis Tab Bar (switches ONLY the judgment panel below the pinned chart) -->
+        <div class="grid grid-cols-3 bg-[#131722] border-b border-[#2A2E39] p-1 gap-1">
+          ${[['ai', 'AI 決策'], ['orderbook', '五檔資金'], ['chips', '籌碼分析']].map(([id, label]) => `
+            <button data-act="tab" data-val="${id}" data-testid="judge-tab-${id}" class="py-1 rounded text-[11px] font-medium transition-colors ${state.tab === id ? 'bg-[#1E222D] text-[#38BDF8] border border-[#2962FF]/50' : 'text-[#868993] border border-transparent'}">${label}</button>
+          `).join('')}
+        </div>
+
+        <!-- Switchable Analysis Panel -->
+        <div data-testid="analysis-panel">${renderLowerAnalysisPanel()}</div>
+
+        <!-- Compliance Disclaimer -->
+        <div class="px-2 py-1 bg-[#131722] border-t border-[#2A2E39] text-[10px] text-[#6A6E7A] text-center truncate">
+          本平台僅供投資研究與決策輔助，AI 預測與信心指數不代表實際獲利保證。
+        </div>
+
+        <!-- Search Overlay -->
+        ${renderSearchPanel()}
+      `;
+
+      requestAnimationFrame(() => {
+        drawChart();
+        bindChartEvents();
+      });
+
+      const inp = document.getElementById('m-search-input');
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+        inp.oninput = (e) => {
+          state.searchQuery = e.target.value;
+          const res = document.getElementById('m-search-results');
+          if (res) res.innerHTML = renderSearchResults(state.searchQuery);
+        };
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const act = btn.dataset.act, val = btn.dataset.val;
+      if (act === 'sym') { state.symbol = val; state.scenario = null; state.hoverSlot = null; render(); }
+      else if (act === 'pick-sym') { state.symbol = val; state.scenario = null; state.hoverSlot = null; state.searchOpen = false; state.searchQuery = ''; render(); }
+      else if (act === 'open-search') { state.searchOpen = true; state.searchQuery = ''; render(); }
+      else if (act === 'close-search') { state.searchOpen = false; state.searchQuery = ''; render(); }
+      else if (act === 'hz') { state.horizon = val; render(); }
+      else if (act === 'tab') { state.tab = val; render(); }
+      else if (act === 'scen') { state.scenario = state.scenario === val ? null : val; render(); }
+      else if (act === 'star') {
+        const i = state.watchlist.indexOf(state.symbol);
+        if (i >= 0) state.watchlist.splice(i, 1); else state.watchlist.push(state.symbol);
+        render();
+      } else if (act === 'star-sym') {
+        e.stopPropagation();
+        const i = state.watchlist.indexOf(val);
+        if (i >= 0) state.watchlist.splice(i, 1); else state.watchlist.push(val);
+        render();
+      }
+    });
+
+    document.addEventListener('submit', (e) => {
+      const form = e.target.closest('[data-act="submit-search"]');
+      if (!form) return;
+      e.preventDefault();
+      const matches = getFiltered(state.searchQuery);
+      if (matches.length > 0) {
+        state.symbol = matches[0].symbol;
+        state.scenario = null;
+        state.hoverSlot = null;
+      }
+      state.searchOpen = false;
+      state.searchQuery = '';
+      render();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.searchOpen) {
+        state.searchOpen = false;
+        state.searchQuery = '';
+        render();
+      }
+    });
+
+    window.addEventListener('resize', () => { drawChart(); });
+    render();
+  })();
+  </script>
+</body>
+</html>
