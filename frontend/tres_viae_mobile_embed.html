@@ -324,8 +324,8 @@
     const state = {
       symbol: '2330.TW',
       horizon: '1M',
-      tab: 'ai',
-      obView: 'book', // 'book' | 'inflow' | 'outflow'
+      tab: 'orderbook',
+      obView: 'inflow', // 'inflow' | 'outflow' | 'book'
       scenario: null,
       watchlist: ['2330.TW', 'NVDA'],
       searchOpen: false,
@@ -518,7 +518,7 @@
       const canvas = document.getElementById('m-chart');
       if (!canvas) return;
       const w = canvas.parentElement.clientWidth || 300;
-      const h = 158;
+      const h = 120;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -543,7 +543,7 @@
         });
       }
 
-      const padL = 6, padR = 52, padT = 8, padB = 16;
+      const padL = 6, padR = 52, padT = 6, padB = 14;
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
       let minP = Infinity, maxP = -Infinity;
@@ -1082,9 +1082,9 @@
         const maxV = Math.max(...s.bids.slice(0, 3).map(x => x[1]), ...s.asks.slice(0, 3).map(x => x[1]));
         const viewSwitch = `
           <div class="grid grid-cols-3 gap-1 bg-[#131722] p-0.5 rounded border border-[#2A2E39] text-[10.5px]">
-            <button data-act="ob-view" data-val="book" data-testid="ob-view-book" class="py-0.5 rounded font-medium ${state.obView === 'book' ? 'bg-[#2962FF] text-white' : 'text-[#868993]'}">五檔盤口</button>
-            <button data-act="ob-view" data-val="inflow" data-testid="ob-view-inflow" class="py-0.5 rounded font-medium font-num ${state.obView === 'inflow' ? 'bg-[#10B981]/25 text-[#10B981] border border-[#10B981]/50' : 'text-[#868993]'}">大戶流入 ${cf.li.toFixed(1)}${cf.unit}</button>
-            <button data-act="ob-view" data-val="outflow" data-testid="ob-view-outflow" class="py-0.5 rounded font-medium font-num ${state.obView === 'outflow' ? 'bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/50' : 'text-[#868993]'}">大戶流出 ${cf.lo.toFixed(1)}${cf.unit}</button>
+            <button data-act="ob-view" data-val="inflow" data-testid="ob-view-inflow" class="py-0.5 px-1 rounded font-medium whitespace-nowrap ${state.obView === 'inflow' ? 'bg-[#10B981]/25 text-[#10B981] border border-[#10B981]/50' : 'text-[#868993] border border-transparent'}">大戶流入</button>
+            <button data-act="ob-view" data-val="outflow" data-testid="ob-view-outflow" class="py-0.5 px-1 rounded font-medium whitespace-nowrap ${state.obView === 'outflow' ? 'bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/50' : 'text-[#868993] border border-transparent'}">大戶流出</button>
+            <button data-act="ob-view" data-val="book" data-testid="ob-view-book" class="py-0.5 px-1 rounded font-medium whitespace-nowrap ${state.obView === 'book' ? 'bg-[#2962FF] text-white border border-[#2962FF]' : 'text-[#868993] border border-transparent'}">五檔盤口</button>
           </div>
         `;
 
@@ -1095,28 +1095,27 @@
           const color = isIn ? '#10B981' : '#EF4444';
           const sign = isIn ? '+' : '-';
           return `
-            <div class="p-2 space-y-1.5 bg-[#0B0E14]">
+            <div class="px-1.5 py-1 space-y-1 bg-[#0B0E14]">
               ${viewSwitch}
-              <div data-testid="major-holders-panel" class="space-y-1">
-                <div class="flex items-center justify-between text-[10px] text-[#868993] px-0.5">
-                  <span>${isIn ? '大戶買入來源佔比（佔總大戶流入 100%）' : '大戶賣出來源佔比（佔總大戶流出 100%）'}</span>
+              <div data-testid="major-holders-panel" class="space-y-[2px]">
+                <div class="flex items-center justify-between text-[10px] leading-tight text-[#868993] px-0.5">
+                  <span>${isIn ? '大戶買入佔比（佔總流入 100%）' : '大戶賣出佔比（佔總流出 100%）'}</span>
                   <span class="font-num font-bold" style="color:${color}">${sign}${total.toFixed(1)}${cf.unit}</span>
                 </div>
                 ${rows.map((r, idx) => `
-                  <div data-testid="holder-row" class="bg-[#181C27] border border-[#2A2E39]/80 rounded px-2 py-1 space-y-0.5">
-                    <div class="flex items-center justify-between gap-1.5 text-[10.5px]">
+                  <div data-testid="holder-row" class="relative overflow-hidden bg-[#181C27] border border-[#2A2E39]/80 rounded px-2 py-[2px]">
+                    <div class="absolute inset-y-0 left-0 pointer-events-none" style="width:${r.pct}%;background:${color};opacity:0.15"></div>
+                    <div class="absolute bottom-0 left-0 h-[1.5px] pointer-events-none" style="width:${r.pct}%;background:${color};opacity:0.85"></div>
+                    <div class="relative flex items-center justify-between gap-1 text-[10.5px] leading-tight">
                       <div class="flex items-center gap-1 min-w-0">
                         <span class="font-num text-[9.5px] text-[#6A6E7A] shrink-0">#${idx + 1}</span>
                         <span class="font-semibold text-[#D1D4DC] truncate">${r.name}</span>
-                        <span class="px-1 rounded bg-[#131722] text-[9px] text-[#868993] shrink-0">${r.tag}</span>
+                        <span class="px-1 rounded bg-[#131722]/90 text-[9px] text-[#868993] shrink-0">${r.tag}</span>
                       </div>
                       <div class="font-num shrink-0 flex items-center gap-1.5">
                         <span style="color:${color}">${sign}${r.amount.toFixed(1)}${cf.unit}</span>
                         <span data-testid="holder-pct" class="font-bold text-[#D1D4DC] w-10 text-right">${r.pct.toFixed(1)}%</span>
                       </div>
-                    </div>
-                    <div class="h-1 rounded-full bg-[#0B0E14] overflow-hidden">
-                      <div class="h-full rounded-full" style="width:${r.pct}%;background:${color};opacity:0.85"></div>
                     </div>
                   </div>
                 `).join('')}
@@ -1126,10 +1125,10 @@
         }
 
         return `
-          <div class="p-2 space-y-1.5 bg-[#0B0E14]">
+          <div class="px-1.5 py-1 space-y-1 bg-[#0B0E14]">
             ${viewSwitch}
             <div>
-              <div class="flex justify-between text-[10.5px] font-num mb-0.5">
+              <div class="flex justify-between text-[10px] font-num mb-0.5">
                 <span class="text-[#10B981]">委買 ${s.bidPct.toFixed(1)}%</span>
                 <span class="text-[#EF4444]">委賣 ${(100 - s.bidPct).toFixed(1)}%</span>
               </div>
@@ -1146,9 +1145,9 @@
                 ${s.asks.slice(0, 3).map(([p, v]) => `<div class="relative flex justify-between px-1.5 py-0.5 rounded bg-[#181C27] overflow-hidden"><div class="absolute inset-y-0 left-0 bg-[#EF4444]/20" style="width:${(v/maxV*100).toFixed(0)}%"></div><span class="relative text-[#EF4444]">${fmtS(p, s.currency)}</span><span class="relative text-[#D1D4DC]">${v.toLocaleString()}</span></div>`).join('')}
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-1.5 font-num text-[10.5px]">
-              <button data-act="ob-view" data-val="inflow" class="bg-[#181C27] border border-[#2A2E39] hover:border-[#10B981] rounded px-2 py-1 flex justify-between"><span class="text-[#868993]">大戶淨流 ▸</span><span class="${largeNet >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'} font-bold">${largeNet >= 0 ? '+' : ''}${largeNet.toFixed(1)}${cf.unit}</span></button>
-              <div class="bg-[#181C27] border border-[#2A2E39] rounded px-2 py-1 flex justify-between"><span class="text-[#868993]">散戶淨流</span><span class="${retailNet >= 0 ? 'text-[#38BDF8]' : 'text-[#F59E0B]'} font-bold">${retailNet >= 0 ? '+' : ''}${retailNet.toFixed(1)}${cf.unit}</span></div>
+            <div class="grid grid-cols-2 gap-1.5 font-num text-[10px]">
+              <button data-act="ob-view" data-val="inflow" class="bg-[#181C27] border border-[#2A2E39] hover:border-[#10B981] rounded px-2 py-0.5 flex justify-between"><span class="text-[#868993]">大戶淨流 ▸</span><span class="${largeNet >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'} font-bold">${largeNet >= 0 ? '+' : ''}${largeNet.toFixed(1)}${cf.unit}</span></button>
+              <div class="bg-[#181C27] border border-[#2A2E39] rounded px-2 py-0.5 flex justify-between"><span class="text-[#868993]">散戶淨流</span><span class="${retailNet >= 0 ? 'text-[#38BDF8]' : 'text-[#F59E0B]'} font-bold">${retailNet >= 0 ? '+' : ''}${retailNet.toFixed(1)}${cf.unit}</span></div>
             </div>
           </div>
         `;
@@ -1188,21 +1187,21 @@
         { id: 'frvp', label: '定區', title: '固定範圍成交量分佈圖（P1 · FRVP）', icon: ICONS.frvp, color: '#A78BFA' }
       ];
       return `
-        <aside data-testid="chart-left-rail" class="shrink-0 w-[38px] bg-[#0B0E14] border-r border-[#2A2E39] flex flex-col items-center py-1 gap-1 select-none">
+        <aside data-testid="chart-left-rail" class="shrink-0 w-[34px] bg-[#0B0E14] border-r border-[#2A2E39] flex flex-col items-center py-0.5 gap-[2px] select-none">
           ${items.map(it => {
             const active = tools[it.id].active;
             return `
               <button data-act="tool" data-val="${it.id}" data-testid="tool-${it.id}" title="${it.title}"
-                class="w-[32px] py-0.5 rounded flex flex-col items-center justify-center gap-0.5 border transition-colors ${active ? 'bg-[#1E222D]' : 'bg-transparent border-transparent hover:bg-[#181C27]'}"
+                class="w-[30px] py-[1px] rounded flex flex-col items-center justify-center gap-[1px] border transition-colors ${active ? 'bg-[#1E222D]' : 'bg-transparent border-transparent hover:bg-[#181C27]'}"
                 style="border-color:${active ? it.color : 'transparent'}">
                 ${it.icon}
-                <span class="text-[8.5px] leading-none font-medium" style="color:${active ? it.color : '#868993'}">${it.label}</span>
+                <span class="text-[8px] leading-none font-medium" style="color:${active ? it.color : '#868993'}">${it.label}</span>
               </button>
             `;
           }).join('')}
           ${anyActive ? `
             <button data-act="tool" data-val="clear" data-testid="tool-clear" title="清除全部繪圖工具"
-              class="w-[32px] py-0.5 mt-auto rounded flex flex-col items-center justify-center text-[#EF4444] hover:bg-[#181C27]">
+              class="w-[30px] py-[2px] mt-auto rounded flex flex-col items-center justify-center text-[#EF4444] hover:bg-[#181C27]">
               ${ICONS.trash}
               <span class="text-[8px] leading-none">清除</span>
             </button>
@@ -1218,7 +1217,7 @@
 
       document.getElementById('widget').innerHTML = `
         <!-- Header: Single Search Button -->
-        <div class="px-2.5 py-1.5 bg-[#131722] border-b border-[#2A2E39] flex items-center justify-between gap-2">
+        <div class="px-2.5 py-1 bg-[#131722] border-b border-[#2A2E39] flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
             <button data-act="star" class="text-base leading-none ${starred ? 'text-[#F59E0B]' : 'text-[#6A6E7A]'}" title="收藏自選">${starred ? '★' : '☆'}</button>
             <span class="font-bold text-[#D1D4DC] text-xs truncate">${s.name}</span>
@@ -1227,18 +1226,18 @@
           <div class="flex items-center gap-2 shrink-0">
             <div class="text-right font-num leading-tight">
               <div class="font-bold text-xs text-[#D1D4DC]">${fmt(s.price, s.currency)}</div>
-              <div class="text-[10px] ${up ? 'text-[#10B981]' : 'text-[#EF4444]'}">${up ? '+' : ''}${s.pct.toFixed(2)}%</div>
+              <div class="text-[9.5px] ${up ? 'text-[#10B981]' : 'text-[#EF4444]'}">${up ? '+' : ''}${s.pct.toFixed(2)}%</div>
             </div>
-            <button data-act="open-search" data-testid="open-search-btn" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#2962FF] text-white text-[11px] font-medium shrink-0" title="搜尋個股">
+            <button data-act="open-search" data-testid="open-search-btn" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#2962FF] text-white text-[11px] font-medium shrink-0" title="搜尋個股">
               ${ICONS.search}<span>搜尋</span>
             </button>
           </div>
         </div>
 
         <!-- Stock & Horizon strip -->
-        <div class="px-2 py-1 bg-[#0B0E14] border-b border-[#2A2E39] flex items-center justify-between gap-2">
+        <div class="px-2 py-0.5 bg-[#0B0E14] border-b border-[#2A2E39] flex items-center justify-between gap-2">
           <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            ${Object.values(STOCKS).map(st => `<button data-act="sym" data-val="${st.symbol}" class="px-2 py-0.5 rounded text-[10.5px] font-num whitespace-nowrap ${st.symbol === state.symbol ? 'bg-[#2962FF] text-white' : 'bg-[#181C27] text-[#868993]'}">${st.name}</button>`).join('')}
+            ${Object.values(STOCKS).map(st => `<button data-act="sym" data-val="${st.symbol}" class="px-2 py-0.5 rounded text-[10px] font-num whitespace-nowrap ${st.symbol === state.symbol ? 'bg-[#2962FF] text-white' : 'bg-[#181C27] text-[#868993]'}">${st.name}</button>`).join('')}
           </div>
           <div class="flex items-center gap-0.5 shrink-0 bg-[#131722] rounded p-0.5 border border-[#2A2E39]">
             ${['1W', '1M', '1Y'].map(h => `<button data-act="hz" data-val="${h}" class="px-1.5 py-0.5 rounded text-[10px] font-num ${h === state.horizon ? 'bg-[#2962FF] text-white' : 'text-[#868993]'}">${h}</button>`).join('')}
@@ -1248,8 +1247,8 @@
         <!-- PINNED CHART SECTION WITH LEFT DRAWING TOOL RAIL (P0 + P1) -->
         <div data-testid="pinned-chart-section" class="flex bg-[#131722] border-b border-[#2A2E39]">
           ${renderLeftChartRail()}
-          <div class="flex-1 min-w-0 p-1.5 space-y-1">
-            <div id="m-candle-hud" class="px-2 py-0.5 rounded bg-[#181C27] border border-[#2A2E39] flex items-center gap-2 text-[10.5px]"></div>
+          <div class="flex-1 min-w-0 p-1 space-y-0.5">
+            <div id="m-candle-hud" class="px-1.5 py-[1px] rounded bg-[#181C27] border border-[#2A2E39] flex items-center gap-1.5 text-[10px]"></div>
             ${renderActiveToolBar()}
             <div class="w-full rounded overflow-hidden border border-[#2A2E39]">
               <canvas id="m-chart" data-testid="pinned-chart-canvas" class="block w-full touch-none cursor-crosshair"></canvas>
@@ -1258,9 +1257,9 @@
         </div>
 
         <!-- Lower Analysis Tab Bar -->
-        <div class="grid grid-cols-3 bg-[#131722] border-b border-[#2A2E39] p-1 gap-1">
-          ${[['ai', 'AI 決策'], ['orderbook', '五檔資金'], ['chips', '籌碼分析']].map(([id, label]) => `
-            <button data-act="tab" data-val="${id}" data-testid="judge-tab-${id}" class="py-1 rounded text-[11px] font-medium transition-colors ${state.tab === id ? 'bg-[#1E222D] text-[#38BDF8] border border-[#2962FF]/50' : 'text-[#868993] border border-transparent'}">${label}</button>
+        <div class="grid grid-cols-3 bg-[#131722] border-b border-[#2A2E39] p-0.5 gap-1">
+          ${[['ai', 'AI 決策'], ['orderbook', '盤口資金'], ['chips', '籌碼分析']].map(([id, label]) => `
+            <button data-act="tab" data-val="${id}" data-testid="judge-tab-${id}" class="py-0.5 rounded text-[11px] font-medium transition-colors ${state.tab === id ? 'bg-[#1E222D] text-[#38BDF8] border border-[#2962FF]/50' : 'text-[#868993] border border-transparent'}">${label}</button>
           `).join('')}
         </div>
 
@@ -1268,7 +1267,7 @@
         <div data-testid="analysis-panel">${renderLowerAnalysisPanel()}</div>
 
         <!-- Compliance Disclaimer -->
-        <div class="px-2 py-1 bg-[#131722] border-t border-[#2A2E39] text-[10px] text-[#6A6E7A] text-center truncate">
+        <div class="px-2 py-0.5 bg-[#131722] border-t border-[#2A2E39] text-[9.5px] text-[#6A6E7A] text-center truncate">
           本平台僅供投資研究與決策輔助，AI 預測與信心指數不代表實際獲利保證。
         </div>
 

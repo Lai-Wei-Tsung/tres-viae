@@ -1122,10 +1122,10 @@
       bottomDrawerOpen: true,
       bottomTab: 'orderbook', // 'orderbook' | 'news' | 'company' | 'watchlist'
       orderBookMode: 'single', // 'single' | 'cumulative'
-      capitalFlowView: 'overview', // 'overview' | 'inflow' | 'outflow'
+      capitalFlowView: 'inflow', // 'inflow' | 'outflow' | 'overview'
       tabletLeftTab: 'ai', // 'ai' | 'chips'
       tabletRightTab: 'orderbook', // 'orderbook' | 'news' | 'company' | 'watchlist'
-      mobileNav: 'ai', // 'chart' | 'ai' | 'orderbook' | 'chips'
+      mobileNav: 'orderbook', // 'chart' | 'ai' | 'orderbook' | 'chips'
       mobileInfoSubTab: 'chips', // 'chips' | 'news' | 'company' | 'watchlist'
 
       // Modals / Popovers
@@ -2699,8 +2699,7 @@
 
       const toneColor = (t) => t === 'bull' ? '#10B981' : t === 'bear' ? '#EF4444' : t === 'amber' ? '#F59E0B' : '#94A3B8';
 
-      return `
-        <div class="${stacked ? 'space-y-3' : 'grid grid-cols-1 lg:grid-cols-3 gap-3'} p-3">
+      const techCard = `
           <!-- Column 1: Live Technical Indicator Signal Matrix -->
           <div class="tv-card rounded-lg p-3 flex flex-col justify-between gap-2">
             <div class="flex items-center justify-between">
@@ -2743,7 +2742,9 @@
               <div><span class="text-[#6A6E7A]">60D 支撐</span> <span class="font-num text-[#F59E0B] ml-1">${formatPriceShort(stock.support60D, stock.currency)}</span></div>
             </div>
           </div>
+      `;
 
+      const orderBookCard = `
           <!-- Column 2: Five-Level Order Book (委買/委賣 % + Single/Cumulative Toggle) -->
           <div class="tv-card rounded-lg p-3 flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2">
@@ -2800,15 +2801,17 @@
               <span>價差 ${ob.spread}</span>
             </div>
           </div>
+      `;
 
+      const capitalFlowCard = `
           <!-- Column 3: 4-Way Capital Flow Distribution & Major-Holder Inflow/Outflow Breakdown -->
           <div class="tv-card rounded-lg p-3 flex flex-col justify-between gap-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-[#D1D4DC]">四向資金分布</span>
+              <span class="text-xs font-semibold text-[#D1D4DC] whitespace-nowrap">大戶資金佔比</span>
               <div class="inline-flex rounded bg-[#0B0E14] p-0.5 border border-[#2A2E39] text-[10.5px]">
-                <button data-action="set-cf-view" data-view="overview" data-testid="ob-view-book" class="px-1.5 py-0.5 rounded ${state.capitalFlowView === 'overview' ? 'bg-[#2962FF] text-white' : 'text-[#868993]'}">總覽</button>
-                <button data-action="set-cf-view" data-view="inflow" data-testid="ob-view-inflow" class="px-1.5 py-0.5 rounded ${state.capitalFlowView === 'inflow' ? 'bg-[#10B981]/25 text-[#10B981]' : 'text-[#868993]'}">大戶流入</button>
-                <button data-action="set-cf-view" data-view="outflow" data-testid="ob-view-outflow" class="px-1.5 py-0.5 rounded ${state.capitalFlowView === 'outflow' ? 'bg-[#EF4444]/25 text-[#EF4444]' : 'text-[#868993]'}">大戶流出</button>
+                <button data-action="set-cf-view" data-view="inflow" data-testid="ob-view-inflow" class="px-1.5 py-0.5 rounded whitespace-nowrap ${state.capitalFlowView === 'inflow' ? 'bg-[#10B981]/25 text-[#10B981]' : 'text-[#868993]'}">大戶流入</button>
+                <button data-action="set-cf-view" data-view="outflow" data-testid="ob-view-outflow" class="px-1.5 py-0.5 rounded whitespace-nowrap ${state.capitalFlowView === 'outflow' ? 'bg-[#EF4444]/25 text-[#EF4444]' : 'text-[#868993]'}">大戶流出</button>
+                <button data-action="set-cf-view" data-view="overview" data-testid="ob-view-book" class="px-1.5 py-0.5 rounded whitespace-nowrap ${state.capitalFlowView === 'overview' ? 'bg-[#2962FF] text-white' : 'text-[#868993]'}">總覽</button>
               </div>
             </div>
             ${state.capitalFlowView === 'overview' ? `
@@ -2899,6 +2902,11 @@
               `;
             })()}
           </div>
+      `;
+
+      return `
+        <div class="${stacked ? 'space-y-3' : 'grid grid-cols-1 lg:grid-cols-3 gap-3'} p-3">
+          ${stacked ? capitalFlowCard + orderBookCard + techCard : techCard + orderBookCard + capitalFlowCard}
         </div>
       `;
     }

@@ -199,17 +199,12 @@ class TestLeftRailChartTools:
     def test_major_holder_inflow_and_outflow_breakdown_sums_to_100(
         self, browser, static_server, filename, viewport
     ):
-        """盤口資金可切換大戶流入與大戶流出明細，列出各主力名稱且買賣佔比合計恆為 100.0%。"""
+        """盤口資金預設即見大戶流入佔比且於手機視窗內不被裁切，可切換大戶流出與盤口總覽且佔比合計 100.0%。"""
         page, errors = _new_page(browser, *viewport)
         try:
             page.goto(f"{static_server}/{filename}", wait_until="domcontentloaded")
 
-            # Open Order Book / Capital Flow tab on mobile views (already open in desktop bottom drawer)
-            if filename == "tres_viae_mobile_embed.html" or viewport[0] < 768:
-                page.get_by_test_id("judge-tab-orderbook").click()
-
-            # Check Large Inflow breakdown (2330.TW)
-            page.get_by_test_id("ob-view-inflow").click()
+            # Major-holder inflow breakdown must be immediately visible on initial load
             panel = page.get_by_test_id("major-holders-panel")
             expect(panel).to_be_visible()
             expect(panel).to_contain_text("摩根大通")
@@ -219,6 +214,22 @@ class TestLeftRailChartTools:
             ]
             assert len(inflow_pcts) == 5
             assert abs(sum(inflow_pcts) - 100.0) < 0.05
+
+            # On mobile inline embed, verify entire widget + all 5 rows fit inside 450px height cap
+            if filename == "tres_viae_mobile_embed.html":
+                widget_box = page.locator("#widget").bounding_box()
+                assert widget_box is not None
+                assert widget_box["height"] <= 445, f"Mobile embed height {widget_box['height']}px exceeds 445px cap"
+                for row in panel.get_by_test_id("holder-row").all():
+                    rbox = row.bounding_box()
+                    assert rbox is not None
+                    assert rbox["y"] + rbox["height"] <= 450, f"Row bottom {rbox['y'] + rbox['height']}px clipped past 450px"
+            elif viewport[0] < 768:
+                # On full workstation mobile, major-holders panel must be surfaced at top within viewport
+                for row in panel.get_by_test_id("holder-row").all():
+                    rbox = row.bounding_box()
+                    assert rbox is not None
+                    assert rbox["y"] + rbox["height"] <= viewport[1], f"Mobile row bottom {rbox['y'] + rbox['height']}px below fold"
 
             # Check Large Outflow breakdown (2330.TW)
             page.get_by_test_id("ob-view-outflow").click()
@@ -231,9 +242,14 @@ class TestLeftRailChartTools:
             assert len(outflow_pcts) == 5
             assert abs(sum(outflow_pcts) - 100.0) < 0.05
 
+            if filename == "tres_viae_mobile_embed.html":
+                widget_box = page.locator("#widget").bounding_box()
+                assert widget_box is not None and widget_box["height"] <= 445
+
             # Switch back to overview/book cleanly
             page.get_by_test_id("ob-view-book").click()
             expect(panel).to_be_hidden()
             assert errors == []
         finally:
             page.context.close()
+
