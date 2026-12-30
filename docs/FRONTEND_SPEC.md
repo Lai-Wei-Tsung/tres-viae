@@ -1,16 +1,16 @@
 ---
 project: Tres Viae (三種可能，一個決策) — Frontend Web Application
 doc_type: Unified Frontend Specification & Development Recommendations (Single Source of Truth, Human & AI Readable)
-version: 1.5.0
+version: 1.5.1
 created_at: 2026-12-24 22:35:19 +08:00
-last_updated_at: 2026-12-30 10:54:00 +08:00
-revision_category: "[頁面修正] 大戶流入改名大戶買入；K 線與 RSI／MACD／KD 分割為雙獨立常駐連動圖表（分支隔離）"
+last_updated_at: 2026-12-30 11:00:30 +08:00
+revision_category: "[分支合併] 合併 feat/chart-drawing-tools 回 fontend-dev 主前端開發分支"
 tracking_scope: FRONTEND_ONLY
 excluded_scope:
   - Backend Python source (src/, tests/, pyproject.toml)
   - MCP Server / Gemini backend prompts & calibration logic
   - Cloud Run / Cloud Build / deploy/ / Dockerfile / Google Sheets backend
-git_branch: feat/chart-drawing-tools
+git_branch: fontend-dev
 git_doc_path: docs/FRONTEND_SPEC.md
 single_file_policy: true
 stack:
@@ -276,11 +276,12 @@ frontend/
 | `2026-12-30 10:14:00` | `[頁面修正]` | 修正手機版未能察看大戶流入／流出佔比之問題：(1) 手機內嵌版（`tres_viae_mobile_embed.html`）預設開啟「盤口資金 → 大戶流入」並改採單列橫向進度條與精簡間距，整頁高度嚴格控制在 `<= 445px`（避免遭 450px 行動端容器裁切），可一鍵切換「大戶流入／大戶流出／五檔盤口」；(2) 完整工作站（`tres_viae_frontend.html`）手機版預設開啟「盤口資金」且將「大戶資金佔比」卡片置頂顯示於首屏；強化 Playwright 視窗像素高度與無裁切斷言，36 項測試全數通過。 |
 | `2026-12-30 10:23:30` | `[頁面修正]` | 恢復手機版 RSI(14)、MACD(12,26,9)、KD(9,3,3) 技術指標分析：(1) 手機內嵌版（`tres_viae_mobile_embed.html`）新增 Wilder RSI(14)、MACD(12,26,9) 與台股 KD(9,3,3) 即時運算，於常駐 K 線圖下方整合即時副圖與零高度成本之 `MACD / RSI / KD` 快速切換鍵，並新增第 4 分頁「**技術指標**」（顯示數值、多空訊號與 20D／60D 支撐，整頁仍維持 `<= 445px` 無裁切）；(2) 完整工作站（`tres_viae_frontend.html`）手機版將「即時技術指標矩陣」上移至「大戶資金佔比」正下方；新增 3 項 Playwright 測試，合計 39 項測試全數通過。 |
 | `2026-12-30 10:54:00` | `[頁面修正]` | (1) 全站將「大戶流入」統一更名為「**大戶買入**」；(2) 將 K 線主圖與 RSI／MACD／KD 指標徹底分割為**上下兩張獨立 `<canvas>` 圖表**（上方大圖為 K 線＋三情境預測，下方緊接常駐釘選的小橫幅指標圖表與即時數值訊號列），兩圖 X 軸像素對齊、十字準線／觸控滑動雙向連動且完全不重疊，切換下方「AI 決策／盤口資金／技術指標／籌碼分析」時兩圖皆常駐釘選不受影響；(3) 同步改採純內嵌靜態 CSS 消除外部 CDN 依賴，Playwright 39 項測試（含雙圖不重疊與 X 軸對齊幾何斷言）全數通過。 |
+| `2026-12-30 11:00:30` | `[分支合併]` | 將已通過 39 項 Playwright 測試之 `feat/chart-drawing-tools` 分支（含左側 P0/P1 工具、大戶買入／流出佔比明細、雙獨立常駐連動 K 線與 RSI／MACD／KD 指標橫幅、純內嵌樣式）以 `--no-ff` 無衝突合併回 `fontend-dev` 分支並推送至遠端 `fork/fontend-dev`。 |
 
 ---
 
 <!-- [REVISION FOOTER TIMESTAMP] -->
-> **修正結尾時間戳記**：`2026-12-30 10:54:00 +08:00`
-> **本版文件屬性**：`[頁面修正]` 大戶買入更名 ＋ 主圖／底部指標橫幅雙獨立常駐連動圖表 ＋ 純內嵌零 CDN 樣式（分支 `feat/chart-drawing-tools`）＋ Playwright 39 項測試 ＋ `[開發建議]` 待新增功能 #001
+> **修正結尾時間戳記**：`2026-12-30 11:00:30 +08:00`
+> **本版文件屬性**：`[分支合併]` `feat/chart-drawing-tools` 合併回 `fontend-dev` ＋ Playwright 39 項測試全數通過 ＋ `[開發建議]` 待新增功能 #001
 > **追蹤範圍聲明**：本檔案 `docs/FRONTEND_SPEC.md` **僅追蹤前端頁面與前端業務邏輯修訂，嚴禁寫入後端修訂紀錄**（後端請獨立維護於既有後端文件），以避免前後端功能追蹤衝突。
 > **單一來源確認**：本檔案為目前唯一有效之前端開發與建議文件（本機 `frontend/FRONTEND_SPEC.md` 與 `docs/FRONTEND_SPEC.md` 同步一致），未另行散落其他待辦或規格檔案。後續協作與 AI 讀取／更新時請一律於本檔案同步維護，並更新開頭與結尾時間戳記。
