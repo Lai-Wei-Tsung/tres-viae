@@ -1,16 +1,16 @@
 ---
 project: Tres Viae (三種可能，一個決策) — Frontend Web Application
 doc_type: Unified Frontend Specification & Development Recommendations (Single Source of Truth, Human & AI Readable)
-version: 1.4.5
+version: 1.4.6
 created_at: 2026-12-24 22:35:19 +08:00
-last_updated_at: 2026-12-30 08:57:30 +08:00
-revision_category: "[頁面修正] + [業務邏輯修正] + [開發功能] 前端專屬同步文件管理"
+last_updated_at: 2026-12-30 09:32:30 +08:00
+revision_category: "[開發功能] P0/P1 圖表左側繪圖與成交量工具試作（分支隔離）"
 tracking_scope: FRONTEND_ONLY
 excluded_scope:
   - Backend Python source (src/, tests/, pyproject.toml)
   - MCP Server / Gemini backend prompts & calibration logic
   - Cloud Run / Cloud Build / deploy/ / Dockerfile / Google Sheets backend
-git_branch: fontend-dev
+git_branch: feat/chart-drawing-tools
 git_doc_path: docs/FRONTEND_SPEC.md
 single_file_policy: true
 stack:
@@ -26,8 +26,8 @@ backend_reference: tres-viae-main/tres-viae-main/README.md
 ---
 
 <!-- [REVISION HEADER TIMESTAMP] -->
-> **修正開始時間戳記**：`2026-12-30 08:57:30 +08:00`
-> **本次標示類型**：`[頁面修正]` 手機端單一搜尋入口、K 線常駐釘選與懸停／觸控高低點提示 ＋ `[業務邏輯修正]` 非破壞性搜尋輸入與自動關閉機制 ＋ `[開發功能]` Playwright 21 項前端自動化測試（**單一文件同步管理，不另行散落建立其他 .md 檔**）
+> **修正開始時間戳記**：`2026-12-30 09:32:30 +08:00`
+> **本次標示類型**：`[開發功能]` 圖表左側欄位新增 P0/P1 五項工具（多頭倉位、空頭倉位、錨定 VWAP、錨定成交量分佈圖、固定範圍成交量分佈圖）與 33 項 Playwright 自動化驗證（**單一文件同步管理，不另行散落建立其他 .md 檔**）
 > **文件管理、前後端隔離與 Git 提交規範（供團隊協作者與 AI 強制遵守）**：
 > 1. **唯一前端追蹤檔案（Single Source of Truth）**：本檔案 `docs/FRONTEND_SPEC.md` 為本專案**前端專屬**之唯一正式文件，同時承載「**Part A：前端開發功能規格**」、「**Part B：前端開發建議與待新增功能**」與「**Part C：前端修訂歷程**」，嚴禁另建分散之前端 `BACKLOG.md`、`TODO.md` 或 `CHANGELOG.md`。
 > 2. **嚴格前後端邊界隔離（防止功能追蹤衝突）**：
@@ -271,11 +271,12 @@ frontend/
 | `2026-12-30 08:32:00` | `[開發功能]` | 新增 K 線滑鼠懸停／觸控即時明細顯示：停留或滑動至任一 K 線時顯示十字準線、浮動資訊卡（日期、最高價、最低價）與畫布上方即時 HUD 明細列。 |
 | `2026-12-30 08:41:00` | `[業務邏輯修正]` | 修正搜尋彈窗事件攔截問題並改採非破壞性篩選（避免中文 IME 組字中斷）；支援點擊熱門關鍵詞、輸入關鍵字後按 Enter／前往、點擊單一目標列自動切換標的並關閉搜尋視窗；新增 `frontend/tests/test_search_modal.py` 自動化測試。 |
 | `2026-12-30 08:53:00` | `[頁面修正]` | 移除重複搜尋入口，全頁僅保留單一搜尋按鈕；將 K 線圖表常駐釘選於頁面上半部，切換下方判斷分頁（AI 決策／五檔資金／籌碼分析）時圖表保持可視並即時聯動；Playwright 21 項自動化 UI 測試全數通過。 |
+| `2026-12-30 09:32:30` | `[開發功能]` | 另開獨立分支 `feat/chart-drawing-tools`（不動 `fontend-dev` 原版），於桌機／平板／手機圖表左側欄位實作 P0 與 P1 五項工具：多頭倉位（一鍵帶入 AI 目標算風報比與期望值）、空頭倉位、錨定 VWAP（點 K 線重設錨點）、錨定成交量分佈圖（POC 與 70% VA，標註日線估算）與固定範圍成交量分佈圖（兩點選區間），並新增 `frontend/tests/test_chart_tools.py`，合計 33 項 Playwright 測試全數通過。 |
 
 ---
 
 <!-- [REVISION FOOTER TIMESTAMP] -->
-> **修正結尾時間戳記**：`2026-12-30 08:57:30 +08:00`
-> **本版文件屬性**：`[頁面修正]` 單一搜尋入口、K 線常駐釘選與懸停／觸控高低點提示 ＋ `[業務邏輯修正]` 搜尋輸入與自動關閉機制 ＋ `[開發功能]` Playwright 21 項前端自動化測試 ＋ `[開發建議]` 待新增功能 #001
+> **修正結尾時間戳記**：`2026-12-30 09:32:30 +08:00`
+> **本版文件屬性**：`[開發功能]` 圖表左側欄位 P0/P1 五項預測與成交量工具（分支 `feat/chart-drawing-tools`）＋ Playwright 33 項自動化測試 ＋ `[開發建議]` 待新增功能 #001
 > **追蹤範圍聲明**：本檔案 `docs/FRONTEND_SPEC.md` **僅追蹤前端頁面與前端業務邏輯修訂，嚴禁寫入後端修訂紀錄**（後端請獨立維護於既有後端文件），以避免前後端功能追蹤衝突。
 > **單一來源確認**：本檔案為目前唯一有效之前端開發與建議文件（本機 `frontend/FRONTEND_SPEC.md` 與 `docs/FRONTEND_SPEC.md` 同步一致），未另行散落其他待辦或規格檔案。後續協作與 AI 讀取／更新時請一律於本檔案同步維護，並更新開頭與結尾時間戳記。

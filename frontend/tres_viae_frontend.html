@@ -169,7 +169,12 @@
       trash: `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
       externalLink: `<svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>`,
       shield: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-      sliders: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>`
+      sliders: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>`,
+      longPos: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="8" rx="1" fill="#10B981" fill-opacity="0.28" stroke="#10B981"/><rect x="4" y="12" width="16" height="8" rx="1" fill="#EF4444" fill-opacity="0.25" stroke="#EF4444"/><line x1="3" y1="12" x2="21" y2="12" stroke="#38BDF8" stroke-width="2"/></svg>`,
+      shortPos: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="8" rx="1" fill="#EF4444" fill-opacity="0.25" stroke="#EF4444"/><rect x="4" y="12" width="16" height="8" rx="1" fill="#10B981" fill-opacity="0.28" stroke="#10B981"/><line x1="3" y1="12" x2="21" y2="12" stroke="#38BDF8" stroke-width="2"/></svg>`,
+      avwap: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="2.2" fill="#F59E0B" stroke="#F59E0B"/><path d="M7 16c3-4 6-3 9-7s3-3 5-4" stroke="#F59E0B"/></svg>`,
+      avp: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="3" x2="5" y2="21" stroke="#38BDF8"/><rect x="7" y="5" width="7" height="2.5" fill="#10B981" stroke="none"/><rect x="7" y="9" width="13" height="2.5" fill="#F59E0B" stroke="none"/><rect x="7" y="13" width="9" height="2.5" fill="#38BDF8" stroke="none"/><rect x="7" y="17" width="5" height="2.5" fill="#EF4444" stroke="none"/></svg>`,
+      frvp: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="4" x2="4" y2="20" stroke="#A78BFA" stroke-dasharray="2 2"/><line x1="20" y1="4" x2="20" y2="20" stroke="#A78BFA" stroke-dasharray="2 2"/><rect x="6" y="6" width="6" height="2.5" fill="#10B981" stroke="none"/><rect x="6" y="10.5" width="11" height="2.5" fill="#F59E0B" stroke="none"/><rect x="6" y="15" width="8" height="2.5" fill="#EF4444" stroke="none"/></svg>`
     };
 
     /* =====================================================================
@@ -1076,12 +1081,189 @@
       // Chart interactive state
       visibleBars: 64,
       panOffset: 0,
-      hoverIndex: null
+      hoverIndex: null,
+
+      // P0 & P1 Drawing Tools state (per-symbol)
+      toolsBySymbol: {},
+      focusedTool: null, // 'long' | 'short' | 'avwap' | 'avp' | 'frvp' | null
+      frvpPendingStart: null
     };
 
     /* =====================================================================
      * 8. STATE ACTIONS (Unidirectional flow & invariants)
      * ===================================================================== */
+    function defaultSwingLowIdx(bars) {
+      let minIdx = Math.max(0, bars.length - 20);
+      for (let i = minIdx; i < bars.length; i++) {
+        if (bars[i].low < bars[minIdx].low) minIdx = i;
+      }
+      return minIdx;
+    }
+
+    function computeAnchoredVWAP(bars, anchorIdx) {
+      const a = Math.max(0, Math.min(bars.length - 1, anchorIdx));
+      const out = new Array(bars.length).fill(null);
+      let cumPV = 0, cumV = 0;
+      for (let i = a; i < bars.length; i++) {
+        const tp = (bars[i].high + bars[i].low + bars[i].close) / 3;
+        cumPV += tp * bars[i].volume;
+        cumV += bars[i].volume;
+        out[i] = cumV > 0 ? cumPV / cumV : tp;
+      }
+      return { anchorIdx: a, series: out, current: out[bars.length - 1] };
+    }
+
+    function computeVolumeProfile(bars, startIdx, endIdx, numBins = 26) {
+      const s = Math.max(0, Math.min(startIdx, endIdx));
+      const e = Math.min(bars.length - 1, Math.max(startIdx, endIdx));
+      let minP = Infinity, maxP = -Infinity;
+      for (let i = s; i <= e; i++) {
+        if (bars[i].low < minP) minP = bars[i].low;
+        if (bars[i].high > maxP) maxP = bars[i].high;
+      }
+      if (!Number.isFinite(minP) || maxP <= minP) maxP = minP + 1;
+      const step = (maxP - minP) / numBins;
+      const bins = Array.from({ length: numBins }, (_, idx) => ({
+        low: minP + idx * step,
+        high: minP + (idx + 1) * step,
+        mid: minP + (idx + 0.5) * step,
+        upVol: 0,
+        downVol: 0,
+        total: 0
+      }));
+      let totalVol = 0;
+      for (let i = s; i <= e; i++) {
+        const b = bars[i];
+        const bStart = Math.max(0, Math.floor((b.low - minP) / step));
+        const bEnd = Math.min(numBins - 1, Math.floor((b.high - minP) / step));
+        const span = Math.max(1, bEnd - bStart + 1);
+        const perBin = b.volume / span;
+        const isUp = b.close >= b.open;
+        for (let k = bStart; k <= bEnd; k++) {
+          if (isUp) bins[k].upVol += perBin; else bins[k].downVol += perBin;
+          bins[k].total += perBin;
+        }
+        totalVol += b.volume;
+      }
+      let pocIdx = 0, maxBinVol = 0;
+      bins.forEach((bin, idx) => {
+        if (bin.total > maxBinVol) { maxBinVol = bin.total; pocIdx = idx; }
+      });
+      let vaVol = bins[pocIdx].total;
+      let lo = pocIdx, hi = pocIdx;
+      while (vaVol < totalVol * 0.70 && (lo > 0 || hi < numBins - 1)) {
+        const leftV = lo > 0 ? bins[lo - 1].total : -1;
+        const rightV = hi < numBins - 1 ? bins[hi + 1].total : -1;
+        if (rightV >= leftV) { hi++; vaVol += bins[hi].total; }
+        else { lo--; vaVol += bins[lo].total; }
+      }
+      return {
+        startIdx: s,
+        endIdx: e,
+        bins,
+        maxBinVol: maxBinVol || 1,
+        pocPrice: bins[pocIdx].mid,
+        vah: bins[hi].high,
+        val: bins[lo].low
+      };
+    }
+
+    function getTools(symbol) {
+      if (!state.toolsBySymbol[symbol]) {
+        const stock = STOCKS[symbol];
+        const fc = resolveHorizonForecast(stock, state.horizon, state.customDays);
+        state.toolsBySymbol[symbol] = {
+          long: { active: false, entry: stock.currentPrice, tp: fc.scenarios.bull.targetPrice, sl: fc.scenarios.bear.targetPrice },
+          short: { active: false, entry: stock.currentPrice, tp: fc.scenarios.bear.targetPrice, sl: fc.scenarios.bull.targetPrice },
+          avwap: { active: false, anchorIdx: defaultSwingLowIdx(stock.history) },
+          avp: { active: false, anchorIdx: Math.max(0, stock.history.length - 32) },
+          frvp: { active: false, startIdx: Math.max(0, stock.history.length - 44), endIdx: Math.max(0, stock.history.length - 12) }
+        };
+      }
+      return state.toolsBySymbol[symbol];
+    }
+
+    function syncPositionToAI(type) {
+      const stock = STOCKS[state.selectedSymbol];
+      const fc = resolveHorizonForecast(stock, state.horizon, state.customDays);
+      const t = getTools(state.selectedSymbol);
+      if (type === 'long') {
+        t.long.entry = stock.currentPrice;
+        t.long.tp = fc.scenarios.bull.targetPrice;
+        t.long.sl = fc.scenarios.bear.targetPrice;
+      } else if (type === 'short') {
+        t.short.entry = stock.currentPrice;
+        t.short.tp = fc.scenarios.bear.targetPrice;
+        t.short.sl = fc.scenarios.bull.targetPrice;
+      }
+    }
+
+    function toggleTool(toolId) {
+      const t = getTools(state.selectedSymbol);
+      if (toolId === 'clear') {
+        Object.keys(t).forEach(k => { t[k].active = false; });
+        state.focusedTool = null;
+        state.frvpPendingStart = null;
+        render();
+        return;
+      }
+      const next = !t[toolId].active;
+      t[toolId].active = next;
+      if (next) {
+        if (toolId === 'long') { t.short.active = false; syncPositionToAI('long'); }
+        if (toolId === 'short') { t.long.active = false; syncPositionToAI('short'); }
+        state.focusedTool = toolId;
+        state.frvpPendingStart = null;
+      } else if (state.focusedTool === toolId) {
+        state.focusedTool = Object.keys(t).find(k => t[k].active) || null;
+        state.frvpPendingStart = null;
+      }
+      render();
+    }
+
+    function nudgePosition(type, field, dir) {
+      const stock = STOCKS[state.selectedSymbol];
+      const t = getTools(state.selectedSymbol)[type];
+      const step = stock.currency === 'TWD' ? (stock.currentPrice >= 1000 ? 10 : 5) : Math.max(0.5, Number((stock.currentPrice * 0.01).toFixed(2)));
+      const next = tickRound(t[field] + dir * step, stock.currency);
+      if (type === 'long') {
+        if (field === 'tp' && next > t.entry) t.tp = next;
+        if (field === 'sl' && next < t.entry && next > 0) t.sl = next;
+      } else {
+        if (field === 'tp' && next < t.entry && next > 0) t.tp = next;
+        if (field === 'sl' && next > t.entry) t.sl = next;
+      }
+      render();
+    }
+
+    function applyAnchorClick(absIdx) {
+      const stock = STOCKS[state.selectedSymbol];
+      const histLen = stock.history.length;
+      if (absIdx < 0 || absIdx >= histLen) return;
+      const tools = getTools(state.selectedSymbol);
+      const ft = state.focusedTool;
+      if (ft === 'avwap' && tools.avwap.active) {
+        tools.avwap.anchorIdx = absIdx;
+        render();
+      } else if (ft === 'avp' && tools.avp.active) {
+        tools.avp.anchorIdx = Math.min(absIdx, histLen - 2);
+        render();
+      } else if (ft === 'frvp' && tools.frvp.active) {
+        if (state.frvpPendingStart == null) {
+          state.frvpPendingStart = absIdx;
+          render();
+        } else {
+          tools.frvp.startIdx = Math.min(state.frvpPendingStart, absIdx);
+          tools.frvp.endIdx = Math.max(state.frvpPendingStart, absIdx);
+          if (tools.frvp.startIdx === tools.frvp.endIdx) {
+            tools.frvp.endIdx = Math.min(histLen - 1, tools.frvp.startIdx + 5);
+          }
+          state.frvpPendingStart = null;
+          render();
+        }
+      }
+    }
+
     function getEffectiveDevice() {
       const w = window.innerWidth;
       if (w >= 1024 && state.previewOverride !== 'auto') {
@@ -1098,6 +1280,7 @@
       state.selectedScenario = null; // Spec invariant: reset selectedScenario on stock change
       state.hoverIndex = null;
       state.panOffset = 0;
+      state.frvpPendingStart = null;
       state.searchOpen = false;
       state.searchQuery = '';
       render();
@@ -1120,6 +1303,9 @@
       state.horizon = h;
       if (h !== 'CUSTOM') state.customPopoverOpen = false;
       else state.customPopoverOpen = true;
+      const t = getTools(state.selectedSymbol);
+      if (t.long.active) syncPositionToAI('long');
+      if (t.short.active) syncPositionToAI('short');
       render();
     }
 
@@ -1227,6 +1413,7 @@
           if (m60 != null) { minP = Math.min(minP, m60); maxP = Math.max(maxP, m60); }
         }
       });
+      const tools = getTools(state.selectedSymbol);
       if (state.showSupport) {
         minP = Math.min(minP, stock.support20D, stock.support60D);
       }
@@ -1235,6 +1422,14 @@
           minP = Math.min(minP, p.bear);
           maxP = Math.max(maxP, p.bull);
         });
+      }
+      if (tools.long.active) {
+        minP = Math.min(minP, tools.long.sl);
+        maxP = Math.max(maxP, tools.long.tp);
+      }
+      if (tools.short.active) {
+        minP = Math.min(minP, tools.short.tp);
+        maxP = Math.max(maxP, tools.short.sl);
       }
       const pPad = (maxP - minP) * 0.085 || 1;
       minP -= pPad;
@@ -1254,6 +1449,10 @@
           { price: forecast.scenarios.base.targetPrice, bg: '#64748B', fg: '#FFFFFF', prefix: 'M ' },
           { price: forecast.scenarios.bear.targetPrice, bg: '#EF4444', fg: '#FFFFFF', prefix: 'S ' }
         );
+      }
+      if (tools.avwap.active) {
+        const avFlag = computeAnchoredVWAP(stock.history, tools.avwap.anchorIdx);
+        flags.push({ price: avFlag.current, bg: '#F59E0B', fg: '#0B0E14', prefix: 'V ' });
       }
       flags.forEach(f => { f.y = Math.max(mainTop + 9, Math.min(mainBottom - 9, yMain(f.price))); });
       flags.sort((a, b) => a.y - b.y);
@@ -1505,6 +1704,151 @@
         drawHorizGuide(forecast.scenarios.bull.targetPrice, '#10B981', state.selectedScenario && state.selectedScenario !== 'bull' ? 0.18 : 0.45);
         drawHorizGuide(forecast.scenarios.base.targetPrice, '#94A3B8', state.selectedScenario && state.selectedScenario !== 'base' ? 0.18 : 0.45);
         drawHorizGuide(forecast.scenarios.bear.targetPrice, '#EF4444', state.selectedScenario && state.selectedScenario !== 'bear' ? 0.18 : 0.45);
+      }
+
+      // --- P1: Fixed Range Volume Profile (FRVP) ---
+      if (tools.frvp.active) {
+        const vp = computeVolumeProfile(stock.history, tools.frvp.startIdx, tools.frvp.endIdx, 24);
+        const visStart = vp.startIdx - startIdx;
+        const visEnd = vp.endIdx - startIdx;
+        const xStart = Math.max(leftPad, xAt(visStart) - slotW * 0.4);
+        const xEnd = Math.min(leftPad + plotW, xAt(visEnd) + slotW * 0.4);
+        if (xEnd > xStart + 8) {
+          const rangeW = xEnd - xStart;
+          const maxBarW = Math.min(rangeW * 0.58, 96);
+          ctx.fillStyle = 'rgba(167, 139, 250, 0.06)';
+          ctx.fillRect(xStart, mainTop, rangeW, mainH);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+          ctx.fillRect(xStart, yMain(vp.vah), rangeW, yMain(vp.val) - yMain(vp.vah));
+
+          ctx.strokeStyle = 'rgba(167, 139, 250, 0.65)';
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(xStart, mainTop); ctx.lineTo(xStart, mainBottom);
+          ctx.moveTo(xEnd, mainTop); ctx.lineTo(xEnd, mainBottom);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          vp.bins.forEach(bin => {
+            const yTop = yMain(bin.high);
+            const yBot = yMain(bin.low);
+            const bh = Math.max(1.5, yBot - yTop - 1);
+            const upW = (bin.upVol / vp.maxBinVol) * maxBarW;
+            const dnW = (bin.downVol / vp.maxBinVol) * maxBarW;
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.45)';
+            ctx.fillRect(xStart + 1, yTop, upW, bh);
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.42)';
+            ctx.fillRect(xStart + 1 + upW, yTop, dnW, bh);
+          });
+
+          const yPoc = yMain(vp.pocPrice);
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 2]);
+          ctx.beginPath(); ctx.moveTo(xStart, yPoc); ctx.lineTo(xEnd, yPoc); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      // --- P1: Anchored Volume Profile (AVP) ---
+      if (tools.avp.active) {
+        const vp = computeVolumeProfile(stock.history, tools.avp.anchorIdx, stock.history.length - 1, 24);
+        const xAnchor = Math.max(leftPad, xAt(vp.startIdx - startIdx));
+        const xRight = xAt(todaySlot);
+        if (xRight > xAnchor + 12) {
+          const maxBarW = Math.min((xRight - xAnchor) * 0.42, 88);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+          ctx.setLineDash([2, 2]);
+          ctx.beginPath(); ctx.moveTo(xAnchor, mainTop); ctx.lineTo(xAnchor, mainBottom); ctx.stroke();
+          ctx.setLineDash([]);
+
+          vp.bins.forEach(bin => {
+            const yTop = yMain(bin.high);
+            const yBot = yMain(bin.low);
+            const bh = Math.max(1.5, yBot - yTop - 1);
+            const totW = (bin.total / vp.maxBinVol) * maxBarW;
+            const upW = (bin.upVol / vp.maxBinVol) * maxBarW;
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.36)';
+            ctx.fillRect(xRight - totW, yTop, totW - upW, bh);
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.42)';
+            ctx.fillRect(xRight - upW, yTop, upW, bh);
+          });
+
+          const yPoc = yMain(vp.pocPrice);
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(xAnchor, yPoc); ctx.lineTo(xRight, yPoc); ctx.stroke();
+        }
+      }
+
+      // --- P0: Anchored VWAP ---
+      if (tools.avwap.active) {
+        const av = computeAnchoredVWAP(stock.history, tools.avwap.anchorIdx);
+        ctx.save();
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        let startedAv = false;
+        for (let i = 0; i < histSlice.length; i++) {
+          const v = av.series[startIdx + i];
+          if (v == null) continue;
+          const x = xAt(i), y = yMain(v);
+          if (!startedAv) { ctx.moveTo(x, y); startedAv = true; } else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        const relAnchor = av.anchorIdx - startIdx;
+        if (relAnchor >= 0 && relAnchor < histSlice.length) {
+          const ax = xAt(relAnchor), ay = yMain(av.series[av.anchorIdx]);
+          ctx.fillStyle = '#F59E0B';
+          ctx.beginPath();
+          ctx.moveTo(ax, ay - 5); ctx.lineTo(ax + 5, ay); ctx.lineTo(ax, ay + 5); ctx.lineTo(ax - 5, ay);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // --- P0 / P1: Long & Short Position Risk/Reward Box ---
+      const activePosKey = tools.long.active ? 'long' : tools.short.active ? 'short' : null;
+      if (activePosKey && showFuture) {
+        const isLong = activePosKey === 'long';
+        const p = tools[activePosKey];
+        const yE = yMain(p.entry);
+        const yTP = yMain(p.tp);
+        const ySL = yMain(p.sl);
+        const boxX = xAt(todaySlot);
+        const boxW = Math.max(36, leftPad + plotW - boxX - 4);
+        const rr = isLong
+          ? (p.tp - p.entry) / Math.max(0.01, p.entry - p.sl)
+          : (p.entry - p.tp) / Math.max(0.01, p.sl - p.entry);
+
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.20)';
+        ctx.fillRect(boxX, Math.min(yE, yTP), boxW, Math.abs(yE - yTP));
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(boxX, yTP); ctx.lineTo(boxX + boxW, yTP); ctx.stroke();
+
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.20)';
+        ctx.fillRect(boxX, Math.min(yE, ySL), boxW, Math.abs(yE - ySL));
+        ctx.strokeStyle = '#EF4444';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(boxX, ySL); ctx.lineTo(boxX + boxW, ySL); ctx.stroke();
+
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(boxX, yE); ctx.lineTo(boxX + boxW, yE); ctx.stroke();
+
+        const label = `${isLong ? '多頭' : '空頭'} R/R ${rr.toFixed(2)}`;
+        ctx.font = 'bold 10.5px "JetBrains Mono", monospace';
+        const lw = ctx.measureText(label).width + 14;
+        const lx = boxX + Math.max(4, (boxW - lw) / 2);
+        ctx.fillStyle = 'rgba(19, 23, 34, 0.94)';
+        ctx.fillRect(lx, yE - 9, lw, 18);
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(lx, yE - 9, lw, 18);
+        ctx.fillStyle = '#D1D4DC';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, lx + lw / 2, yE);
       }
 
       ctx.restore(); // end main clip
@@ -1791,7 +2135,7 @@
       }
 
       // Store geometry on canvas for pointer interaction
-      canvas._geom = { leftPad, plotW, totalSlots, slotW, maxPan };
+      canvas._geom = { leftPad, plotW, totalSlots, slotW, maxPan, startIdx, histLen: histSlice.length };
       updateChartHudDOM(compactMode);
     }
 
@@ -1838,6 +2182,7 @@
       const canvas = document.getElementById('superchart-canvas');
       if (!canvas) return;
       let dragging = false;
+      let didDrag = false;
       let dragStartX = 0;
       let dragStartPan = 0;
 
@@ -1848,6 +2193,7 @@
         const x = clientX - rect.left;
         if (dragging) {
           const dx = x - dragStartX;
+          if (Math.abs(dx) > 4) didDrag = true;
           const deltaSlots = Math.round(dx / g.slotW);
           state.panOffset = Math.max(0, Math.min(g.maxPan, dragStartPan + deltaSlots));
           renderChartCanvas(canvas, compactMode);
@@ -1870,10 +2216,23 @@
       };
       canvas.onmousedown = (e) => {
         dragging = true;
+        didDrag = false;
         dragStartX = e.clientX - canvas.getBoundingClientRect().left;
         dragStartPan = state.panOffset;
       };
       window.onmouseup = () => { dragging = false; };
+      canvas.onclick = (e) => {
+        if (didDrag) return;
+        const g = canvas._geom;
+        if (!g) return;
+        const x = e.clientX - canvas.getBoundingClientRect().left;
+        if (x >= g.leftPad && x <= g.leftPad + g.plotW) {
+          const slot = Math.floor((x - g.leftPad) / g.slotW);
+          if (slot >= 0 && slot < g.histLen) {
+            applyAnchorClick(g.startIdx + slot);
+          }
+        }
+      };
       canvas.onwheel = (e) => {
         e.preventDefault();
         const delta = e.deltaY > 0 ? 6 : -6;
@@ -1908,12 +2267,132 @@
       `;
     }
 
+    function renderActiveToolBar() {
+      const stock = STOCKS[state.selectedSymbol];
+      const fc = resolveHorizonForecast(stock, state.horizon, state.customDays);
+      const tools = getTools(state.selectedSymbol);
+      const activeKey = (state.focusedTool && tools[state.focusedTool]?.active)
+        ? state.focusedTool
+        : Object.keys(tools).find(k => tools[k].active);
+      if (!activeKey) return '';
+
+      if (activeKey === 'long' || activeKey === 'short') {
+        const isLong = activeKey === 'long';
+        const p = tools[activeKey];
+        const reward = isLong ? (p.tp - p.entry) : (p.entry - p.tp);
+        const risk = isLong ? (p.entry - p.sl) : (p.sl - p.entry);
+        const rr = risk > 0 ? reward / risk : 0;
+        const rewardPct = (reward / p.entry) * 100;
+        const riskPct = (risk / p.entry) * 100;
+        const sc = fc.scenarios;
+        const aiExp = (sc.bull.probability * sc.bull.changePercent + sc.base.probability * sc.base.changePercent + sc.bear.probability * sc.bear.changePercent) / 100;
+        const expVal = isLong ? aiExp : -aiExp;
+        return `
+          <div data-testid="tool-status-bar" class="shrink-0 px-2.5 py-1 border-b border-[#2A2E39] bg-[#181C27] flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-num">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded font-bold ${isLong ? 'bg-[#10B981]/20 text-[#10B981]' : 'bg-[#EF4444]/20 text-[#EF4444]'}">${isLong ? '多頭倉位' : '空頭倉位'}</span>
+              <span>R/R <strong class="text-[#38BDF8]">${rr.toFixed(2)}</strong></span>
+              <span class="text-[#10B981]">盈 ${formatPriceShort(p.tp, stock.currency)} (+${rewardPct.toFixed(1)}%)</span>
+              <span class="text-[#EF4444]">損 ${formatPriceShort(p.sl, stock.currency)} (-${riskPct.toFixed(1)}%)</span>
+              <span class="text-[#868993]">AI期望 ${expVal >= 0 ? '+' : ''}${expVal.toFixed(1)}%</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button data-action="nudge-pos" data-val="${activeKey}:tp:-1" class="px-1.5 py-0.5 rounded bg-[#131722] border border-[#2A2E39] text-[#10B981]">盈-</button>
+              <button data-action="nudge-pos" data-val="${activeKey}:tp:1" class="px-1.5 py-0.5 rounded bg-[#131722] border border-[#2A2E39] text-[#10B981]">盈+</button>
+              <button data-action="nudge-pos" data-val="${activeKey}:sl:-1" class="px-1.5 py-0.5 rounded bg-[#131722] border border-[#2A2E39] text-[#EF4444]">損-</button>
+              <button data-action="nudge-pos" data-val="${activeKey}:sl:1" class="px-1.5 py-0.5 rounded bg-[#131722] border border-[#2A2E39] text-[#EF4444]">損+</button>
+              <button data-action="sync-pos-ai" data-val="${activeKey}" class="px-2 py-0.5 rounded bg-[#2962FF] text-white">AI預設</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (activeKey === 'avwap') {
+        const av = computeAnchoredVWAP(stock.history, tools.avwap.anchorIdx);
+        const diffPct = ((stock.currentPrice - av.current) / av.current) * 100;
+        return `
+          <div data-testid="tool-status-bar" class="shrink-0 px-2.5 py-1 border-b border-[#2A2E39] bg-[#181C27] flex items-center justify-between gap-2 text-[11px] font-num">
+            <div class="flex items-center gap-2">
+              <span class="text-[#F59E0B] font-bold">錨定 VWAP</span>
+              <span class="text-[#D1D4DC]">起點 ${stock.history[av.anchorIdx].date}</span>
+              <span class="text-[#F59E0B] font-bold">${formatPriceShort(av.current, stock.currency)} <span class="${diffPct >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'}">(${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%)</span></span>
+            </div>
+            <span class="text-[#868993] text-[10px]">點擊任意歷史 K 線重設錨點</span>
+          </div>
+        `;
+      }
+
+      if (activeKey === 'avp') {
+        const vp = computeVolumeProfile(stock.history, tools.avp.anchorIdx, stock.history.length - 1);
+        return `
+          <div data-testid="tool-status-bar" class="shrink-0 px-2.5 py-1 border-b border-[#2A2E39] bg-[#181C27] flex items-center justify-between gap-2 text-[11px] font-num">
+            <div class="flex items-center gap-2">
+              <span class="text-[#38BDF8] font-bold">錨定成交量分佈圖</span>
+              <span class="text-[#F59E0B] font-bold">POC ${formatPriceShort(vp.pocPrice, stock.currency)}</span>
+              <span class="text-[#868993]">70% VA ${formatPriceShort(vp.val, stock.currency)}–${formatPriceShort(vp.vah, stock.currency)}</span>
+            </div>
+            <span class="text-[#6A6E7A] text-[10px]">日線估算 · 點K線改起點</span>
+          </div>
+        `;
+      }
+
+      const vp = computeVolumeProfile(stock.history, tools.frvp.startIdx, tools.frvp.endIdx);
+      const hint = state.frvpPendingStart != null
+        ? `已選起點 ${stock.history[state.frvpPendingStart].date.slice(5)}，請點第 2 根 K 線`
+        : '日線估算 · 點 2 根 K 線重選區間';
+      return `
+        <div data-testid="tool-status-bar" class="shrink-0 px-2.5 py-1 border-b border-[#2A2E39] bg-[#181C27] flex items-center justify-between gap-2 text-[11px] font-num">
+          <div class="flex items-center gap-2">
+            <span class="text-[#A78BFA] font-bold">固定範圍成交量分佈圖</span>
+            <span class="text-[#D1D4DC]">${stock.history[vp.startIdx].date.slice(5)}~${stock.history[vp.endIdx].date.slice(5)}</span>
+            <span class="text-[#F59E0B] font-bold">POC ${formatPriceShort(vp.pocPrice, stock.currency)}</span>
+          </div>
+          <span class="text-[#868993] text-[10px]">${hint}</span>
+        </div>
+      `;
+    }
+
+    function renderCompactChartLeftRail() {
+      const tools = getTools(state.selectedSymbol);
+      const anyActive = Object.values(tools).some(t => t.active);
+      const items = [
+        { id: 'long', label: '多頭', title: '多頭倉位（P0）', icon: ICONS.longPos, color: '#10B981' },
+        { id: 'short', label: '空頭', title: '空頭倉位（P1）', icon: ICONS.shortPos, color: '#EF4444' },
+        { id: 'avwap', label: 'VWAP', title: '錨定 VWAP（P0）', icon: ICONS.avwap, color: '#F59E0B' },
+        { id: 'avp', label: '錨量', title: '錨定成交量分佈圖（P1）', icon: ICONS.avp, color: '#38BDF8' },
+        { id: 'frvp', label: '定區', title: '固定範圍成交量分佈圖（P1）', icon: ICONS.frvp, color: '#A78BFA' }
+      ];
+      return `
+        <aside data-testid="chart-left-rail" class="shrink-0 w-[38px] bg-[#0B0E14] border-r border-[#2A2E39] flex flex-col items-center py-1 gap-1 select-none overflow-y-auto">
+          ${items.map(it => {
+            const active = tools[it.id].active;
+            return `
+              <button data-action="toggle-tool" data-tool="${it.id}" data-testid="tool-${it.id}" title="${it.title}"
+                class="w-[32px] py-0.5 rounded flex flex-col items-center justify-center gap-0.5 border transition-colors ${active ? 'bg-[#1E222D]' : 'bg-transparent border-transparent hover:bg-[#181C27]'}"
+                style="border-color:${active ? it.color : 'transparent'}">
+                ${it.icon}
+                <span class="text-[8.5px] leading-none font-medium" style="color:${active ? it.color : '#868993'}">${it.label}</span>
+              </button>
+            `;
+          }).join('')}
+          ${anyActive ? `
+            <button data-action="toggle-tool" data-tool="clear" data-testid="tool-clear" title="清除繪圖工具"
+              class="w-[32px] py-0.5 mt-auto rounded flex flex-col items-center justify-center text-[#EF4444] hover:bg-[#181C27]">
+              ${ICONS.trash}
+              <span class="text-[8px] leading-none">清除</span>
+            </button>
+          ` : ''}
+        </aside>
+      `;
+    }
+
     /* --- Chart Panel Wrapper (HUD + Canvas + Sub-pane Switch Bar) --- */
     function renderChartPanel(compactMode) {
       const stock = STOCKS[state.selectedSymbol];
       const forecast = resolveHorizonForecast(stock, state.horizon, state.customDays);
       const up = stock.change >= 0;
       const horizonLabel = state.horizon === 'CUSTOM' ? `${state.customDays}D` : state.horizon;
+      const showInlineLeftRail = compactMode || getEffectiveDevice() === 'tablet';
 
       const scenarioPill = (key, label, color) => {
         const active = state.selectedScenario === key;
@@ -1932,11 +2411,15 @@
 
       return `
         <div class="flex flex-col w-full h-full min-h-0 bg-[#131722] relative select-none">
+          ${renderActiveToolBar()}
+          <div class="flex-1 min-h-0 flex">
+            ${showInlineLeftRail ? renderCompactChartLeftRail() : ''}
+            <div class="flex-1 min-w-0 flex flex-col min-h-0 relative">
           ${compactMode ? `
             <!-- Mobile compact HUD placed above canvas so it never obscures K-lines -->
-            <div class="px-2.5 py-1.5 border-b border-[#2A2E39] bg-[#131722] flex flex-col gap-1">
-              <div id="chart-live-hud" class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] leading-tight"></div>
-              <div class="flex items-center gap-1.5 overflow-x-auto">
+            <div class="px-2 py-1 border-b border-[#2A2E39] bg-[#131722] flex flex-col gap-1">
+              <div id="chart-live-hud" class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] leading-tight"></div>
+              <div class="flex items-center gap-1 overflow-x-auto">
                 ${scenarioPill('bull', '樂觀', '#10B981')}
                 ${scenarioPill('base', '中性', '#94A3B8')}
                 ${scenarioPill('bear', '悲觀', '#EF4444')}
@@ -1966,7 +2449,9 @@
           `}
 
           <div class="flex-1 min-h-0 w-full relative overflow-hidden">
-            <canvas id="superchart-canvas" class="block absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+            <canvas id="superchart-canvas" class="block absolute inset-0 w-full h-full touch-none cursor-crosshair"></canvas>
+          </div>
+            </div>
           </div>
 
           <!-- Chart Bottom Quick Sub-pane Bar -->
@@ -2764,10 +3249,33 @@
     }
 
     function renderLeftToolRail() {
+      const tools = getTools(state.selectedSymbol);
+      const anyTool = Object.values(tools).some(t => t.active);
       const btnCls = (active) => `w-8 h-8 rounded flex items-center justify-center transition-colors ${active ? 'bg-[#2962FF]/20 text-[#38BDF8] border border-[#2962FF]/50' : 'text-[#868993] hover:text-[#D1D4DC] hover:bg-[#1E222D] border border-transparent'}`;
+      const drawItems = [
+        { id: 'long', label: '多頭', title: '多頭倉位（P0 · AI 風報比）', icon: ICONS.longPos, color: '#10B981' },
+        { id: 'short', label: '空頭', title: '空頭倉位（P1 · 放空風報比）', icon: ICONS.shortPos, color: '#EF4444' },
+        { id: 'avwap', label: 'VWAP', title: '錨定 VWAP（P0 · 點K線改錨點）', icon: ICONS.avwap, color: '#F59E0B' },
+        { id: 'avp', label: '錨量', title: '錨定成交量分佈圖（P1 · POC）', icon: ICONS.avp, color: '#38BDF8' },
+        { id: 'frvp', label: '定區', title: '固定範圍成交量分佈圖（P1 · FRVP）', icon: ICONS.frvp, color: '#A78BFA' }
+      ];
       return `
-        <aside class="shrink-0 w-[46px] bg-[#131722] border-r border-[#2A2E39] flex flex-col items-center py-2 gap-1.5 select-none">
+        <aside data-testid="chart-left-rail" class="shrink-0 w-[46px] bg-[#131722] border-r border-[#2A2E39] flex flex-col items-center py-1.5 gap-1 select-none overflow-y-auto">
           <button data-action="toggle-layer" data-layer="crosshairEnabled" title="十字游標" class="${btnCls(state.crosshairEnabled)}">${ICONS.crosshair}</button>
+          <div class="w-6 h-px bg-[#2A2E39] my-0.5"></div>
+          <!-- P0 & P1 Forecasting & Volume Tools -->
+          ${drawItems.map(it => {
+            const active = tools[it.id].active;
+            return `
+              <button data-action="toggle-tool" data-tool="${it.id}" data-testid="tool-${it.id}" title="${it.title}"
+                class="w-9 py-1 rounded flex flex-col items-center justify-center gap-0.5 border transition-colors ${active ? 'bg-[#1E222D]' : 'bg-transparent border-transparent hover:bg-[#1E222D]'}"
+                style="border-color:${active ? it.color : 'transparent'}">
+                ${it.icon}
+                <span class="text-[8.5px] leading-none font-medium" style="color:${active ? it.color : '#868993'}">${it.label}</span>
+              </button>
+            `;
+          }).join('')}
+          ${anyTool ? `<button data-action="toggle-tool" data-tool="clear" data-testid="tool-clear" title="清除全部繪圖工具" class="w-8 h-7 rounded flex items-center justify-center text-[#EF4444] hover:bg-[#1E222D]">${ICONS.trash}</button>` : ''}
           <div class="w-6 h-px bg-[#2A2E39] my-0.5"></div>
           <button data-action="toggle-scenario" data-scenario="bull" title="聚焦樂觀情境 (Bull)" class="${btnCls(state.selectedScenario === 'bull')}" style="${state.selectedScenario === 'bull' ? 'color:#10B981;border-color:#10B981' : ''}">${ICONS.trendingUp}</button>
           <button data-action="toggle-scenario" data-scenario="base" title="聚焦中性基準 (Base)" class="${btnCls(state.selectedScenario === 'base')}">${ICONS.minus}</button>
@@ -3219,6 +3727,18 @@
           state.selectedScenario = null;
           render();
           break;
+        case 'toggle-tool':
+          toggleTool(target.dataset.tool);
+          break;
+        case 'sync-pos-ai':
+          syncPositionToAI(target.dataset.val);
+          render();
+          break;
+        case 'nudge-pos': {
+          const [type, field, dir] = target.dataset.val.split(':');
+          nudgePosition(type, field, parseInt(dir, 10));
+          break;
+        }
         case 'set-bottom-tab':
           if (state.bottomTab === target.dataset.tab && state.bottomDrawerOpen) {
             state.bottomDrawerOpen = false;
