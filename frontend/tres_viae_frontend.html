@@ -375,6 +375,20 @@
           largeOutflow: 119.2,
           retailInflow: 64.8,
           retailOutflow: 78.6,
+          inflowTop: [
+            { name: '摩根大通', tag: '外資', amount: 48.2 },
+            { name: '摩根士丹利', tag: '外資', amount: 36.5 },
+            { name: '凱基台北', tag: '主力分點', amount: 28.4 },
+            { name: '元大投信', tag: '投信', amount: 25.8 },
+            { name: '其他大戶席次', tag: '綜合大戶', amount: 29.5 }
+          ],
+          outflowTop: [
+            { name: '瑞銀證券', tag: '外資', amount: 34.6 },
+            { name: '高盛證券', tag: '外資', amount: 26.8 },
+            { name: '美林證券', tag: '外資', amount: 21.4 },
+            { name: '富邦總公司', tag: '主力分點', amount: 15.2 },
+            { name: '其他大戶席次', tag: '綜合大戶', amount: 21.2 }
+          ],
           interpretation: '大戶淨流入 +49.2 億、散戶趁高調節 -13.8 億，呈現典型「籌碼向機構集中」的多頭換手格局。'
         },
         chipsAndComposition: {
@@ -510,6 +524,20 @@
           largeOutflow: 985.2,
           retailInflow: 612.8,
           retailOutflow: 548.4,
+          inflowTop: [
+            { name: 'BlackRock Inst.', tag: '機構法人', amount: 412.0 },
+            { name: 'Citadel Securities', tag: '造市量化', amount: 326.5 },
+            { name: 'Morgan Stanley Desk', tag: '投行席次', amount: 255.8 },
+            { name: 'Jane Street', tag: '量化大單', amount: 198.2 },
+            { name: '其他機構大單', tag: '綜合機構', amount: 228.0 }
+          ],
+          outflowTop: [
+            { name: 'Goldman Sachs Prime', tag: '投行席次', amount: 295.6 },
+            { name: 'J.P. Morgan Desk', tag: '投行席次', amount: 226.4 },
+            { name: 'Two Sigma', tag: '量化基金', amount: 177.3 },
+            { name: 'BofA Securities', tag: '機構席次', amount: 138.0 },
+            { name: '其他機構大單', tag: '綜合機構', amount: 147.9 }
+          ],
           interpretation: '機構淨流入 +$435.3M 主導推升，散戶同步溫和淨流入 +$64.4M，買盤動能充沛，留意 $150 整數關卡掛單消化。'
         },
         chipsAndComposition: {
@@ -643,6 +671,20 @@
           largeOutflow: 618.5,
           retailInflow: 298.4,
           retailOutflow: 274.1,
+          inflowTop: [
+            { name: 'Vanguard Block', tag: '機構法人', amount: 162.6 },
+            { name: 'State Street Desk', tag: '機構法人', amount: 119.2 },
+            { name: 'Citadel Securities', tag: '造市量化', amount: 97.6 },
+            { name: 'Fidelity Inst.', tag: '資產管理', amount: 81.3 },
+            { name: '其他機構大單', tag: '綜合機構', amount: 81.3 }
+          ],
+          outflowTop: [
+            { name: 'Morgan Stanley Desk', tag: '投行席次', amount: 191.7 },
+            { name: 'Goldman Sachs Prime', tag: '投行席次', amount: 148.4 },
+            { name: 'UBS Securities', tag: '機構法人', amount: 111.3 },
+            { name: 'Barclays Capital', tag: '投行席次', amount: 86.6 },
+            { name: '其他機構大單', tag: '綜合機構', amount: 80.5 }
+          ],
           interpretation: '機構短線微幅調節 -$76.5M，散戶低接 +$24.3M；量能相對溫和，屬前高附近良性回測整理格局。'
         },
         chipsAndComposition: {
@@ -776,6 +818,20 @@
           largeOutflow: 38.2,
           retailInflow: 21.4,
           retailOutflow: 25.8,
+          inflowTop: [
+            { name: '國泰投信', tag: '投信', amount: 15.8 },
+            { name: '摩根士丹利', tag: '外資', amount: 12.6 },
+            { name: '凱基信義', tag: '主力分點', amount: 9.8 },
+            { name: '元大證券', tag: '自營主力', amount: 8.2 },
+            { name: '其他大戶席次', tag: '綜合大戶', amount: 8.2 }
+          ],
+          outflowTop: [
+            { name: '美林證券', tag: '外資', amount: 11.5 },
+            { name: '花旗環球', tag: '外資', amount: 8.8 },
+            { name: '瑞銀證券', tag: '外資', amount: 6.9 },
+            { name: '永豐金證券', tag: '主力分點', amount: 5.3 },
+            { name: '其他大戶席次', tag: '綜合大戶', amount: 5.7 }
+          ],
           interpretation: '大戶淨流入 +16.4 億搭配投信連續買超，散戶小幅調節 -4.4 億，籌碼結構偏多有利挑戰前高。'
         },
         chipsAndComposition: {
@@ -1066,6 +1122,7 @@
       bottomDrawerOpen: true,
       bottomTab: 'orderbook', // 'orderbook' | 'news' | 'company' | 'watchlist'
       orderBookMode: 'single', // 'single' | 'cumulative'
+      capitalFlowView: 'overview', // 'overview' | 'inflow' | 'outflow'
       tabletLeftTab: 'ai', // 'ai' | 'chips'
       tabletRightTab: 'orderbook', // 'orderbook' | 'news' | 'company' | 'watchlist'
       mobileNav: 'ai', // 'chart' | 'ai' | 'orderbook' | 'chips'
@@ -2744,49 +2801,103 @@
             </div>
           </div>
 
-          <!-- Column 3: 4-Way Capital Flow Distribution Ring Chart -->
+          <!-- Column 3: 4-Way Capital Flow Distribution & Major-Holder Inflow/Outflow Breakdown -->
           <div class="tv-card rounded-lg p-3 flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold text-[#D1D4DC]">四向資金分布</span>
-              <span class="text-[10px] text-[#6A6E7A]">${cf.threshold}</span>
+              <div class="inline-flex rounded bg-[#0B0E14] p-0.5 border border-[#2A2E39] text-[10.5px]">
+                <button data-action="set-cf-view" data-view="overview" data-testid="ob-view-book" class="px-1.5 py-0.5 rounded ${state.capitalFlowView === 'overview' ? 'bg-[#2962FF] text-white' : 'text-[#868993]'}">總覽</button>
+                <button data-action="set-cf-view" data-view="inflow" data-testid="ob-view-inflow" class="px-1.5 py-0.5 rounded ${state.capitalFlowView === 'inflow' ? 'bg-[#10B981]/25 text-[#10B981]' : 'text-[#868993]'}">大戶流入</button>
+                <button data-action="set-cf-view" data-view="outflow" data-testid="ob-view-outflow" class="px-1.5 py-0.5 rounded ${state.capitalFlowView === 'outflow' ? 'bg-[#EF4444]/25 text-[#EF4444]' : 'text-[#868993]'}">大戶流出</button>
+              </div>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="relative w-[116px] h-[116px] shrink-0">
-                <svg class="w-[116px] h-[116px] -rotate-90" viewBox="0 0 116 116">
-                  <circle cx="58" cy="58" r="${donutR}" fill="none" stroke="#0B0E14" stroke-width="13"/>
-                  ${donutArcs}
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span class="text-[10px] text-[#868993]">大戶淨流</span>
-                  <span class="font-num text-xs font-bold ${largeNet >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'}">${largeNet >= 0 ? '+' : ''}${largeNet.toFixed(1)}${cf.unit}</span>
+            ${state.capitalFlowView === 'overview' ? `
+              <div class="flex items-center gap-3">
+                <div class="relative w-[112px] h-[112px] shrink-0">
+                  <svg class="w-[112px] h-[112px] -rotate-90" viewBox="0 0 116 116">
+                    <circle cx="58" cy="58" r="${donutR}" fill="none" stroke="#0B0E14" stroke-width="13"/>
+                    ${donutArcs}
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="text-[10px] text-[#868993]">大戶淨流</span>
+                    <span class="font-num text-xs font-bold ${largeNet >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'}">${largeNet >= 0 ? '+' : ''}${largeNet.toFixed(1)}${cf.unit}</span>
+                  </div>
+                </div>
+                <div class="flex-1 space-y-1.5 text-xs min-w-0">
+                  ${segments.map((s, sIdx) => {
+                    const pct = (s.val / cfTotal) * 100;
+                    const drillView = sIdx === 0 ? 'inflow' : sIdx === 1 ? 'outflow' : null;
+                    return drillView ? `
+                      <button data-action="set-cf-view" data-view="${drillView}" class="w-full flex items-center justify-between gap-1 px-1 py-0.5 -mx-1 rounded hover:bg-[#1E222D] text-left">
+                        <span class="flex items-center gap-1.5 text-[#D1D4DC] truncate">
+                          <span class="w-2 h-2 rounded-full shrink-0" style="background:${s.color}"></span>
+                          ${s.label} <span class="text-[10px] text-[#38BDF8]">▸</span>
+                        </span>
+                        <span class="font-num text-[#D1D4DC] shrink-0">${s.val.toFixed(1)}${cf.unit} <span class="text-[#6A6E7A] text-[10px]">${pct.toFixed(0)}%</span></span>
+                      </button>
+                    ` : `
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="flex items-center gap-1.5 text-[#D1D4DC] truncate">
+                          <span class="w-2 h-2 rounded-full shrink-0" style="background:${s.color}"></span>
+                          ${s.label}
+                        </span>
+                        <span class="font-num text-[#D1D4DC] shrink-0">${s.val.toFixed(1)}${cf.unit} <span class="text-[#6A6E7A] text-[10px]">${pct.toFixed(0)}%</span></span>
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
               </div>
-              <div class="flex-1 space-y-1.5 text-xs min-w-0">
-                ${segments.map(s => {
-                  const pct = (s.val / cfTotal) * 100;
-                  return `
-                    <div class="flex items-center justify-between gap-1">
-                      <span class="flex items-center gap-1.5 text-[#D1D4DC] truncate">
-                        <span class="w-2 h-2 rounded-full shrink-0" style="background:${s.color}"></span>
-                        ${s.label}
-                      </span>
-                      <span class="font-num text-[#D1D4DC] shrink-0">${s.val.toFixed(1)}${cf.unit} <span class="text-[#6A6E7A] text-[10px]">${pct.toFixed(0)}%</span></span>
+              <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-[#2A2E39] text-[11px] font-num">
+                <div class="bg-[#131722] rounded px-2 py-1 flex justify-between">
+                  <span class="text-[#868993]">大戶淨差</span>
+                  <span class="${largeNet >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'} font-semibold">${largeNet >= 0 ? '+' : ''}${largeNet.toFixed(1)}${cf.unit}</span>
+                </div>
+                <div class="bg-[#131722] rounded px-2 py-1 flex justify-between">
+                  <span class="text-[#868993]">散戶淨差</span>
+                  <span class="${retailNet >= 0 ? 'text-[#38BDF8]' : 'text-[#F59E0B]'} font-semibold">${retailNet >= 0 ? '+' : ''}${retailNet.toFixed(1)}${cf.unit}</span>
+                </div>
+              </div>
+              <p class="text-[11px] text-[#868993] leading-relaxed">${cf.interpretation}</p>
+            ` : (() => {
+              const isIn = state.capitalFlowView === 'inflow';
+              const total = isIn ? cf.largeInflow : cf.largeOutflow;
+              const rawList = isIn ? cf.inflowTop : cf.outflowTop;
+              const rows = rawList.map(item => ({ ...item, pct: Number(((item.amount / total) * 100).toFixed(1)) }));
+              const sumOthers = rows.slice(0, -1).reduce((s, r) => s + r.pct, 0);
+              rows[rows.length - 1].pct = Number(Math.max(0, 100 - sumOthers).toFixed(1));
+              const col = isIn ? '#10B981' : '#EF4444';
+              const sign = isIn ? '+' : '-';
+              return `
+                <div data-testid="major-holders-panel" class="space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] text-[#868993]">
+                    <span>${isIn ? '各主力買入佔「總大戶流入」比例' : '各主力賣出佔「總大戶流出」比例'}</span>
+                    <span class="font-num font-bold" style="color:${col}">${sign}${total.toFixed(1)}${cf.unit} (100%)</span>
+                  </div>
+                  ${rows.map((r, idx) => `
+                    <div data-testid="holder-row" class="bg-[#131722] border border-[#2A2E39]/70 rounded px-2 py-1 space-y-0.5">
+                      <div class="flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          <span class="font-num text-[10px] text-[#6A6E7A] shrink-0">#${idx + 1}</span>
+                          <span class="font-semibold text-[#D1D4DC] truncate">${r.name}</span>
+                          <span class="px-1 rounded bg-[#181C27] text-[9.5px] text-[#868993] shrink-0">${r.tag}</span>
+                        </div>
+                        <div class="font-num shrink-0 flex items-center gap-2">
+                          <span style="color:${col}">${sign}${r.amount.toFixed(1)}${cf.unit}</span>
+                          <span data-testid="holder-pct" class="font-bold text-[#D1D4DC] w-11 text-right">${r.pct.toFixed(1)}%</span>
+                        </div>
+                      </div>
+                      <div class="h-1 rounded-full bg-[#0B0E14] overflow-hidden">
+                        <div class="h-full rounded-full" style="width:${r.pct}%;background:${col};opacity:0.85"></div>
+                      </div>
                     </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-[#2A2E39] text-[11px] font-num">
-              <div class="bg-[#131722] rounded px-2 py-1 flex justify-between">
-                <span class="text-[#868993]">大戶淨差</span>
-                <span class="${largeNet >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'} font-semibold">${largeNet >= 0 ? '+' : ''}${largeNet.toFixed(1)}${cf.unit}</span>
-              </div>
-              <div class="bg-[#131722] rounded px-2 py-1 flex justify-between">
-                <span class="text-[#868993]">散戶淨差</span>
-                <span class="${retailNet >= 0 ? 'text-[#38BDF8]' : 'text-[#F59E0B]'} font-semibold">${retailNet >= 0 ? '+' : ''}${retailNet.toFixed(1)}${cf.unit}</span>
-              </div>
-            </div>
-            <p class="text-[11px] text-[#868993] leading-relaxed">${cf.interpretation}</p>
+                  `).join('')}
+                  <div class="text-[10px] text-[#6A6E7A] flex justify-between">
+                    <span>${cf.threshold}</span>
+                    <span>模擬分點／機構席次明細</span>
+                  </div>
+                </div>
+              `;
+            })()}
           </div>
         </div>
       `;
@@ -3763,6 +3874,10 @@
           break;
         case 'set-ob-mode':
           state.orderBookMode = target.dataset.mode;
+          render();
+          break;
+        case 'set-cf-view':
+          state.capitalFlowView = target.dataset.view;
           render();
           break;
         case 'set-preview':

@@ -195,3 +195,45 @@ class TestLeftRailChartTools:
             assert errors == []
         finally:
             page.context.close()
+
+    def test_major_holder_inflow_and_outflow_breakdown_sums_to_100(
+        self, browser, static_server, filename, viewport
+    ):
+        """盤口資金可切換大戶流入與大戶流出明細，列出各主力名稱且買賣佔比合計恆為 100.0%。"""
+        page, errors = _new_page(browser, *viewport)
+        try:
+            page.goto(f"{static_server}/{filename}", wait_until="domcontentloaded")
+
+            # Open Order Book / Capital Flow tab on mobile views (already open in desktop bottom drawer)
+            if filename == "tres_viae_mobile_embed.html" or viewport[0] < 768:
+                page.get_by_test_id("judge-tab-orderbook").click()
+
+            # Check Large Inflow breakdown (2330.TW)
+            page.get_by_test_id("ob-view-inflow").click()
+            panel = page.get_by_test_id("major-holders-panel")
+            expect(panel).to_be_visible()
+            expect(panel).to_contain_text("摩根大通")
+            inflow_pcts = [
+                float(t.replace("%", "").strip())
+                for t in panel.get_by_test_id("holder-pct").all_inner_texts()
+            ]
+            assert len(inflow_pcts) == 5
+            assert abs(sum(inflow_pcts) - 100.0) < 0.05
+
+            # Check Large Outflow breakdown (2330.TW)
+            page.get_by_test_id("ob-view-outflow").click()
+            expect(panel).to_be_visible()
+            expect(panel).to_contain_text("瑞銀證券")
+            outflow_pcts = [
+                float(t.replace("%", "").strip())
+                for t in panel.get_by_test_id("holder-pct").all_inner_texts()
+            ]
+            assert len(outflow_pcts) == 5
+            assert abs(sum(outflow_pcts) - 100.0) < 0.05
+
+            # Switch back to overview/book cleanly
+            page.get_by_test_id("ob-view-book").click()
+            expect(panel).to_be_hidden()
+            assert errors == []
+        finally:
+            page.context.close()

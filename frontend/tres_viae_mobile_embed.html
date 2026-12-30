@@ -55,7 +55,23 @@
         },
         bidPct: 56.1, bids: [[1125, 642], [1120, 1285], [1115, 1940], [1110, 1520], [1105, 2180]],
         asks: [[1130, 785], [1135, 1410], [1140, 1120], [1145, 960], [1150, 1640]],
-        cf: { unit: '億', li: 168.4, lo: 119.2, ri: 64.8, ro: 78.6 },
+        cf: {
+          unit: '億', li: 168.4, lo: 119.2, ri: 64.8, ro: 78.6,
+          inflowTop: [
+            { name: '摩根大通', tag: '外資', amount: 48.2 },
+            { name: '摩根士丹利', tag: '外資', amount: 36.5 },
+            { name: '凱基台北', tag: '主力分點', amount: 28.4 },
+            { name: '元大投信', tag: '投信', amount: 25.8 },
+            { name: '其他大戶席次', tag: '綜合大戶', amount: 29.5 }
+          ],
+          outflowTop: [
+            { name: '瑞銀證券', tag: '外資', amount: 34.6 },
+            { name: '高盛證券', tag: '外資', amount: 26.8 },
+            { name: '美林證券', tag: '外資', amount: 21.4 },
+            { name: '富邦總公司', tag: '主力分點', amount: 15.2 },
+            { name: '其他大戶席次', tag: '綜合大戶', amount: 21.2 }
+          ]
+        },
         inst5d: [['12/18', 5430], ['12/19', -830], ['12/20', 7740], ['12/23', 10220], ['12/24', 13650]],
         kpis: [['千張大戶', '86.4%', '+0.38%'], ['5日外資', '+2.9萬張', '連3買'], ['融資使用', '1.84%', '-0.12%'], ['0050權重', '56.8%', '最大成分']]
       },
@@ -69,7 +85,23 @@
         },
         bidPct: 54.1, bids: [[148.60, 18400], [148.58, 32600], [148.55, 45200], [148.50, 68900], [148.45, 51300]],
         asks: [[148.62, 15200], [148.65, 27400], [148.70, 38900], [148.75, 42100], [148.80, 59800]],
-        cf: { unit: 'M', li: 1420.5, lo: 985.2, ri: 612.8, ro: 548.4 },
+        cf: {
+          unit: 'M', li: 1420.5, lo: 985.2, ri: 612.8, ro: 548.4,
+          inflowTop: [
+            { name: 'BlackRock Inst.', tag: '機構法人', amount: 412.0 },
+            { name: 'Citadel Securities', tag: '造市量化', amount: 326.5 },
+            { name: 'Morgan Stanley Desk', tag: '投行席次', amount: 255.8 },
+            { name: 'Jane Street', tag: '量化大單', amount: 198.2 },
+            { name: '其他機構大單', tag: '綜合機構', amount: 228.0 }
+          ],
+          outflowTop: [
+            { name: 'Goldman Sachs Prime', tag: '投行席次', amount: 295.6 },
+            { name: 'J.P. Morgan Desk', tag: '投行席次', amount: 226.4 },
+            { name: 'Two Sigma', tag: '量化基金', amount: 177.3 },
+            { name: 'BofA Securities', tag: '機構席次', amount: 138.0 },
+            { name: '其他機構大單', tag: '綜合機構', amount: 147.9 }
+          ]
+        },
         inst5d: [['12/18', 393], ['12/19', 2], ['12/20', 685], ['12/23', 793], ['12/24', 1067]],
         kpis: [['機構持股', '68.2%', '+0.64%'], ['空單比率', '1.12%', '-0.08%'], ['P/C 比', '0.68', '偏多結構'], ['SMH權重', '21.4%', '第一權重']]
       },
@@ -83,7 +115,23 @@
         },
         bidPct: 45.1, bids: [[244.78, 12400], [244.75, 21800], [244.70, 34500], [244.65, 28900], [244.60, 41200]],
         asks: [[244.80, 16800], [244.85, 29400], [244.90, 37600], [244.95, 31200], [245.00, 54000]],
-        cf: { unit: 'M', li: 542.0, lo: 618.5, ri: 298.4, ro: 274.1 },
+        cf: {
+          unit: 'M', li: 542.0, lo: 618.5, ri: 298.4, ro: 274.1,
+          inflowTop: [
+            { name: 'Vanguard Block', tag: '機構法人', amount: 162.6 },
+            { name: 'State Street Desk', tag: '機構法人', amount: 119.2 },
+            { name: 'Citadel Securities', tag: '造市量化', amount: 97.6 },
+            { name: 'Fidelity Inst.', tag: '資產管理', amount: 81.3 },
+            { name: '其他機構大單', tag: '綜合機構', amount: 81.3 }
+          ],
+          outflowTop: [
+            { name: 'Morgan Stanley Desk', tag: '投行席次', amount: 191.7 },
+            { name: 'Goldman Sachs Prime', tag: '投行席次', amount: 148.4 },
+            { name: 'UBS Securities', tag: '機構法人', amount: 111.3 },
+            { name: 'Barclays Capital', tag: '投行席次', amount: 86.6 },
+            { name: '其他機構大單', tag: '綜合機構', amount: 80.5 }
+          ]
+        },
         inst5d: [['12/18', 207], ['12/19', 105], ['12/20', -71], ['12/23', -20], ['12/24', -155]],
         kpis: [['機構持股', '61.5%', '-0.11%'], ['年度回購', '$95B', '強勁支撐'], ['空單比率', '0.78%', '極低空壓'], ['QQQ權重', '9.1%', '核心權重']]
       },
@@ -97,7 +145,23 @@
         },
         bidPct: 52.9, bids: [[1410, 186], [1405, 342], [1400, 590], [1395, 410], [1390, 485]],
         asks: [[1415, 224], [1420, 398], [1425, 460], [1430, 315], [1435, 390]],
-        cf: { unit: '億', li: 54.6, lo: 38.2, ri: 21.4, ro: 25.8 },
+        cf: {
+          unit: '億', li: 54.6, lo: 38.2, ri: 21.4, ro: 25.8,
+          inflowTop: [
+            { name: '國泰投信', tag: '投信', amount: 15.8 },
+            { name: '摩根士丹利', tag: '外資', amount: 12.6 },
+            { name: '凱基信義', tag: '主力分點', amount: 9.8 },
+            { name: '元大證券', tag: '自營主力', amount: 8.2 },
+            { name: '其他大戶席次', tag: '綜合大戶', amount: 8.2 }
+          ],
+          outflowTop: [
+            { name: '美林證券', tag: '外資', amount: 11.5 },
+            { name: '花旗環球', tag: '外資', amount: 8.8 },
+            { name: '瑞銀證券', tag: '外資', amount: 6.9 },
+            { name: '永豐金證券', tag: '主力分點', amount: 5.3 },
+            { name: '其他大戶席次', tag: '綜合大戶', amount: 5.7 }
+          ]
+        },
         inst5d: [['12/18', 1270], ['12/19', 855], ['12/20', 430], ['12/23', 1945], ['12/24', 2610]],
         kpis: [['千張大戶', '74.9%', '+0.42%'], ['5日投信', '+3,140張', '連5買'], ['融資使用', '2.65%', '-0.18%'], ['殖利率估', '4.18%', '下檔保護']]
       }
@@ -246,10 +310,22 @@
       };
     }
 
+    function computeHolderShares(list, total) {
+      if (!list || !list.length || !total) return [];
+      const rows = list.map(item => ({
+        ...item,
+        pct: Number(((item.amount / total) * 100).toFixed(1))
+      }));
+      const sumOthers = rows.slice(0, -1).reduce((s, r) => s + r.pct, 0);
+      rows[rows.length - 1].pct = Number(Math.max(0, 100 - sumOthers).toFixed(1));
+      return rows;
+    }
+
     const state = {
       symbol: '2330.TW',
       horizon: '1M',
       tab: 'ai',
+      obView: 'book', // 'book' | 'inflow' | 'outflow'
       scenario: null,
       watchlist: ['2330.TW', 'NVDA'],
       searchOpen: false,
@@ -1004,8 +1080,54 @@
         const largeNet = cf.li - cf.lo;
         const retailNet = cf.ri - cf.ro;
         const maxV = Math.max(...s.bids.slice(0, 3).map(x => x[1]), ...s.asks.slice(0, 3).map(x => x[1]));
+        const viewSwitch = `
+          <div class="grid grid-cols-3 gap-1 bg-[#131722] p-0.5 rounded border border-[#2A2E39] text-[10.5px]">
+            <button data-act="ob-view" data-val="book" data-testid="ob-view-book" class="py-0.5 rounded font-medium ${state.obView === 'book' ? 'bg-[#2962FF] text-white' : 'text-[#868993]'}">五檔盤口</button>
+            <button data-act="ob-view" data-val="inflow" data-testid="ob-view-inflow" class="py-0.5 rounded font-medium font-num ${state.obView === 'inflow' ? 'bg-[#10B981]/25 text-[#10B981] border border-[#10B981]/50' : 'text-[#868993]'}">大戶流入 ${cf.li.toFixed(1)}${cf.unit}</button>
+            <button data-act="ob-view" data-val="outflow" data-testid="ob-view-outflow" class="py-0.5 rounded font-medium font-num ${state.obView === 'outflow' ? 'bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/50' : 'text-[#868993]'}">大戶流出 ${cf.lo.toFixed(1)}${cf.unit}</button>
+          </div>
+        `;
+
+        if (state.obView === 'inflow' || state.obView === 'outflow') {
+          const isIn = state.obView === 'inflow';
+          const total = isIn ? cf.li : cf.lo;
+          const rows = computeHolderShares(isIn ? cf.inflowTop : cf.outflowTop, total);
+          const color = isIn ? '#10B981' : '#EF4444';
+          const sign = isIn ? '+' : '-';
+          return `
+            <div class="p-2 space-y-1.5 bg-[#0B0E14]">
+              ${viewSwitch}
+              <div data-testid="major-holders-panel" class="space-y-1">
+                <div class="flex items-center justify-between text-[10px] text-[#868993] px-0.5">
+                  <span>${isIn ? '大戶買入來源佔比（佔總大戶流入 100%）' : '大戶賣出來源佔比（佔總大戶流出 100%）'}</span>
+                  <span class="font-num font-bold" style="color:${color}">${sign}${total.toFixed(1)}${cf.unit}</span>
+                </div>
+                ${rows.map((r, idx) => `
+                  <div data-testid="holder-row" class="bg-[#181C27] border border-[#2A2E39]/80 rounded px-2 py-1 space-y-0.5">
+                    <div class="flex items-center justify-between gap-1.5 text-[10.5px]">
+                      <div class="flex items-center gap-1 min-w-0">
+                        <span class="font-num text-[9.5px] text-[#6A6E7A] shrink-0">#${idx + 1}</span>
+                        <span class="font-semibold text-[#D1D4DC] truncate">${r.name}</span>
+                        <span class="px-1 rounded bg-[#131722] text-[9px] text-[#868993] shrink-0">${r.tag}</span>
+                      </div>
+                      <div class="font-num shrink-0 flex items-center gap-1.5">
+                        <span style="color:${color}">${sign}${r.amount.toFixed(1)}${cf.unit}</span>
+                        <span data-testid="holder-pct" class="font-bold text-[#D1D4DC] w-10 text-right">${r.pct.toFixed(1)}%</span>
+                      </div>
+                    </div>
+                    <div class="h-1 rounded-full bg-[#0B0E14] overflow-hidden">
+                      <div class="h-full rounded-full" style="width:${r.pct}%;background:${color};opacity:0.85"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
         return `
           <div class="p-2 space-y-1.5 bg-[#0B0E14]">
+            ${viewSwitch}
             <div>
               <div class="flex justify-between text-[10.5px] font-num mb-0.5">
                 <span class="text-[#10B981]">委買 ${s.bidPct.toFixed(1)}%</span>
@@ -1025,8 +1147,8 @@
               </div>
             </div>
             <div class="grid grid-cols-2 gap-1.5 font-num text-[10.5px]">
-              <div class="bg-[#181C27] rounded px-2 py-1 flex justify-between"><span class="text-[#868993]">大戶淨流</span><span class="${largeNet >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'} font-bold">${largeNet >= 0 ? '+' : ''}${largeNet.toFixed(1)}${cf.unit}</span></div>
-              <div class="bg-[#181C27] rounded px-2 py-1 flex justify-between"><span class="text-[#868993]">散戶淨流</span><span class="${retailNet >= 0 ? 'text-[#38BDF8]' : 'text-[#F59E0B]'} font-bold">${retailNet >= 0 ? '+' : ''}${retailNet.toFixed(1)}${cf.unit}</span></div>
+              <button data-act="ob-view" data-val="inflow" class="bg-[#181C27] border border-[#2A2E39] hover:border-[#10B981] rounded px-2 py-1 flex justify-between"><span class="text-[#868993]">大戶淨流 ▸</span><span class="${largeNet >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'} font-bold">${largeNet >= 0 ? '+' : ''}${largeNet.toFixed(1)}${cf.unit}</span></button>
+              <div class="bg-[#181C27] border border-[#2A2E39] rounded px-2 py-1 flex justify-between"><span class="text-[#868993]">散戶淨流</span><span class="${retailNet >= 0 ? 'text-[#38BDF8]' : 'text-[#F59E0B]'} font-bold">${retailNet >= 0 ? '+' : ''}${retailNet.toFixed(1)}${cf.unit}</span></div>
             </div>
           </div>
         `;
@@ -1187,6 +1309,7 @@
         render();
       }
       else if (act === 'tab') { state.tab = val; render(); }
+      else if (act === 'ob-view') { state.obView = val; render(); }
       else if (act === 'scen') { state.scenario = state.scenario === val ? null : val; render(); }
       else if (act === 'tool') { toggleTool(val); }
       else if (act === 'sync-ai') { syncPositionToAI(val); render(); }
